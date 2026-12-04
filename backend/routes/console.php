@@ -1,0 +1,11 @@
+<?php
+
+use Illuminate\Foundation\Inspiring;
+use Illuminate\Support\Facades\Artisan;
+
+Artisan::command('inspire', function () {
+    $this->comment(Inspiring::quote());
+})->purpose('Display an inspiring quote');
+
+// Sur l'hébergement Business, une tâche planifiée Hostinger lance `schedule:run` chaque minute.
+\Illuminate\Support\Facades\Schedule::command('rhsoft:appliquer-avenants')->dailyAt('00:10');

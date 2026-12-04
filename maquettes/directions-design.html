@@ -1,0 +1,198 @@
+<title>Thèmes RH Soft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product proposal shown to the founder
+   IDEA the real app, running, re-skinned live by the theme an installer picks
+   PICTURE a full desktop mock of the HR dashboard plus a phone (Expo) beside it
+   COLOUR page neutral white/ink; each theme owns its colours inside the mock
+   TYPE Inter for the page; each theme brings its own face
+   LAYOUT title + theme picker on top, mock full width, phone right; phone stacks under on small screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141518,#ececef);--mute:light-dark(#5d6068,#a3a6ad);--line:light-dark(#e3e4e8,#2a2c31);--panel:light-dark(#f5f6f8,#1a1b1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:650}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 22px}
+.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:stretch}
+.pick{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;display:flex;gap:12px;align-items:center}
+.pick[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick b{display:block;font-size:15px}.pick span{display:block;font-size:13px;color:var(--mute)}
+.pick .sw{display:flex;flex:none}.sw i{width:18px;height:30px;display:block}.sw i:first-child{border-radius:6px 0 0 6px}.sw i:last-child{border-radius:0 6px 6px 0}
+.mode{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:0 16px;font:inherit;font-size:14px;cursor:pointer;min-height:44px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;margin-top:20px;align-items:start}
+/* ---- the mock app: every colour comes from theme tokens ---- */
+.app{--r:12px;font-family:var(--font);background:var(--a-bg);color:var(--a-ink);border:1px solid var(--a-line);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);min-height:560px}
+:is(.app,.phone)[data-t=clair]{--font:Inter,sans-serif;--r:12px;--a-bg:#ffffff;--a-ink:#17181c;--a-mute:#6b6f78;--a-line:#e7e8ec;--a-card:#ffffff;--a-side:#f6f6f9;--a-side-ink:#30323a;--a-pri:#4f46e5;--a-pri-ink:#fff;--a-soft:#eef0ff;--a-ok:#16a34a;--a-warn:#d97706}
+:is(.app,.phone)[data-t=clair][data-mode=dark]{--a-bg:#121318;--a-ink:#ecedf2;--a-mute:#9a9eaa;--a-line:#262833;--a-card:#181a21;--a-side:#0e0f13;--a-side-ink:#c9cbd4;--a-pri:#8b85ff;--a-pri-ink:#0e0f13;--a-soft:#24234a;--a-ok:#4ade80;--a-warn:#fbbf24}
+:is(.app,.phone)[data-t=corporate]{--font:'IBM Plex Sans',sans-serif;--r:6px;--a-bg:#f4f6f9;--a-ink:#0f1b2d;--a-mute:#5a6678;--a-line:#d9dee6;--a-card:#ffffff;--a-side:#0f2a4a;--a-side-ink:#c8d4e5;--a-pri:#0b7a52;--a-pri-ink:#fff;--a-soft:#e3f2ec;--a-ok:#0b7a52;--a-warn:#b45309}
+:is(.app,.phone)[data-t=corporate][data-mode=dark]{--a-bg:#0b1320;--a-ink:#e6ebf2;--a-mute:#93a0b4;--a-line:#1f2c40;--a-card:#111c2d;--a-side:#07101c;--a-side-ink:#a9b7cb;--a-pri:#2fbf86;--a-pri-ink:#07101c;--a-soft:#123326;--a-ok:#4ade80;--a-warn:#fbbf24}
+:is(.app,.phone)[data-t=vif]{--font:Outfit,sans-serif;--r:18px;--a-bg:#ffffff;--a-ink:#10201a;--a-mute:#5b6b64;--a-line:#e3ebe7;--a-card:#ffffff;--a-side:#0e6b45;--a-side-ink:#d8efe4;--a-pri:#0e6b45;--a-pri-ink:#fff;--a-soft:#fff4cc;--a-ok:#0e6b45;--a-warn:#c2410c}
+:is(.app,.phone)[data-t=vif][data-mode=dark]{--a-bg:#0d1512;--a-ink:#e7f1ec;--a-mute:#97aba2;--a-line:#1f2c27;--a-card:#131e1a;--a-side:#08311f;--a-side-ink:#bfe0d0;--a-pri:#f5c518;--a-pri-ink:#10201a;--a-soft:#2a2610;--a-ok:#4ade80;--a-warn:#fb923c}
+.side{background:var(--a-side);color:var(--a-side-ink);padding:18px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--a-line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;padding:4px 8px 16px;font-size:15px}
+.logo i{width:28px;height:28px;border-radius:calc(var(--r) - 4px);background:var(--a-pri);display:block;flex:none}
+.side a{color:inherit;text-decoration:none;padding:9px 10px;border-radius:calc(var(--r) - 2px);font-size:14px;opacity:.85}
+.side a.on{background:color-mix(in srgb,var(--a-pri) 18%,transparent);opacity:1;font-weight:600}
+:is(.app,.phone)[data-t=corporate] .side a.on,.app[data-t=vif] .side a.on{background:rgba(255,255,255,.14)}
+.main{padding:20px clamp(14px,2.4vw,26px);display:flex;flex-direction:column;gap:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top h2{margin:0;font-size:22px;letter-spacing:-.01em}.top p{margin:2px 0 0;color:var(--a-mute);font-size:14px}
+.btn{background:var(--a-pri);color:var(--a-pri-ink);border:0;border-radius:calc(var(--r) - 2px);padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--a-ink);border:1px solid var(--a-line)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--a-card);border:1px solid var(--a-line);border-radius:var(--r);padding:14px}
+.kpi small{color:var(--a-mute);font-size:13px;display:block}.kpi b{font-size:24px;display:block;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi em{font-style:normal;font-size:12.5px;color:var(--a-ok)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.card h3{margin:0 0 10px;font-size:15px}
+.req{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--a-line)}
+.req:first-of-type{border-top:0}
+.av{width:34px;height:34px;border-radius:50%;background:var(--a-soft);color:var(--a-ink);display:grid;place-items:center;font-size:12.5px;font-weight:700}
+.req b{display:block;font-size:14px;font-weight:600}.req span{font-size:13px;color:var(--a-mute)}
+.req .acts{display:flex;gap:6px}.req .btn{padding:6px 10px;font-size:13px}
+.done{font-size:13px;color:var(--a-ok);font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.6em;gap:10px;align-items:center;font-size:13.5px;padding:5px 0}
+.bar div{height:10px;border-radius:99px;background:color-mix(in srgb,var(--a-pri) 14%,transparent)}
+.bar div i{display:block;height:100%;border-radius:99px;background:var(--a-pri)}
+.bar span{text-align:right;font-variant-numeric:tabular-nums;color:var(--a-mute)}
+/* phone */
+.phone{border:10px solid #1b1c20;border-radius:36px;overflow:hidden;background:var(--a-bg);color:var(--a-ink);font-family:var(--font);aspect-ratio:9/18.5;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;font-size:12px;padding:8px 16px 4px;font-weight:600}
+.ph{padding:10px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.ph h4{margin:0;font-size:18px}
+.bal{background:var(--a-pri);color:var(--a-pri-ink);border-radius:var(--r);padding:14px}
+.bal small{opacity:.85;font-size:12.5px}.bal b{display:block;font-size:30px;line-height:1.1}
+.row{display:flex;justify-content:space-between;font-size:13.5px;padding:10px 12px;border:1px solid var(--a-line);border-radius:calc(var(--r) - 4px);background:var(--a-card)}
+.row span{color:var(--a-mute)}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid var(--a-line);padding:10px 0 14px;font-size:11.5px;color:var(--a-mute)}
+.tabs b{color:var(--a-pri)}
+.cap{font-size:13px;color:var(--mute);margin:8px 0 0;text-align:center}
+/* below */
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+h2.s{font-size:24px;letter-spacing:-.01em;margin:0 0 12px;line-height:1.2}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+ul.p{margin:0;padding-left:1.1em}ul.p li{margin:0 0 8px}
+.src{font-size:13px;color:var(--mute);margin-top:14px}.src a{color:inherit}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.phone{max-width:270px;margin:0 auto}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.picker{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:10px;gap:2px}.logo{padding:4px 8px}.side a,.logo{white-space:nowrap;flex:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Trois thèmes, une seule application</h1>
+  <p class="lead">À l'installation, chaque entreprise choisit un thème, en mode clair ou sombre. Les écrans ne changent pas : seuls les couleurs, la police et les arrondis suivent le thème. Clique sur un thème pour voir l'application changer.</p>
+  <div class="picker" role="group" aria-label="Choix du thème">
+    <button class="pick" id="t-clair" data-t="clair" aria-pressed="true"><span class="sw"><i style="background:#4f46e5"></i><i style="background:#eef0ff"></i><i style="background:#f6f6f9"></i></span><span><b>1. Clair et aéré</b><span>Indigo, Inter, coins arrondis</span></span></button>
+    <button class="pick" id="t-corporate" data-t="corporate" aria-pressed="false"><span class="sw"><i style="background:#0f2a4a"></i><i style="background:#0b7a52"></i><i style="background:#f4f6f9"></i></span><span><b>2. Corporate</b><span>Marine et vert, IBM Plex, angles nets</span></span></button>
+    <button class="pick" id="t-vif" data-t="vif" aria-pressed="false"><span class="sw"><i style="background:#0e6b45"></i><i style="background:#f5c518"></i><i style="background:#ffffff"></i></span><span><b>3. Vif</b><span>Vert et jaune, Outfit, très arrondi</span></span></button>
+    <button class="mode" id="mode">Mode sombre</button>
+  </div>
+
+  <div class="stage">
+    <div class="app" id="app" data-t="clair" data-mode="light">
+      <nav class="side" aria-label="Menu de l'application">
+        <div class="logo"><i></i>Société Exemple</div>
+        <a class="on" href="#">Tableau de bord</a><a href="#">Personnel</a><a href="#">Contrats</a><a href="#">Congés et absences</a><a href="#">Paie</a><a href="#">Rapports</a><a href="#">Paramètres</a>
+      </nav>
+      <div class="main">
+        <div class="top"><div><h2>Bonjour Aïcha</h2><p>Vendredi 4 décembre · Direction des ressources humaines</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost">Exporter</button><button class="btn">Nouvel agent</button></div></div>
+        <div class="kpis">
+          <div class="card kpi"><small>Effectif</small><b>248</b><em>+6 ce mois</em></div>
+          <div class="card kpi"><small>Congés à valider</small><b id="pending">3</b><em style="color:var(--a-warn)">dont 1 urgent</em></div>
+          <div class="card kpi"><small>Masse salariale nov.</small><b>86,4 M</b><em>FCFA, +1,2 %</em></div>
+          <div class="card kpi"><small>Contrats à échéance</small><b>5</b><em style="color:var(--a-warn)">sous 30 jours</em></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>Demandes à valider</h3><div id="reqs"></div></div>
+          <div class="card"><h3>Effectif par direction</h3><div id="bars"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="phone" id="phone" data-t="clair" data-mode="light">
+        <div class="status"><span>9:41</span><span>4G</span></div>
+        <div class="ph">
+          <h4>Mes congés</h4>
+          <div class="bal"><small>Solde disponible</small><b>18,5 jours</b><small>au 4 décembre 2026</small></div>
+          <div class="row">Congé annuel, 21 au 31 déc.<span>En attente</span></div>
+          <div class="row">Permission, 12 nov.<span>Validé</span></div>
+          <button class="btn" style="width:100%">Demander un congé</button>
+        </div>
+        <div class="tabs"><b>Congés</b><span>Bulletins</span><span>Profil</span></div>
+      </div>
+      <p class="cap">Appli mobile (Expo), même thème</p>
+    </div>
+  </div>
+  <p class="src">Données d'exemple (noms, chiffres et entreprise fictifs).</p>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap cols">
+  <div>
+    <h2 class="s">Ce qu'un thème contient</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Élément</th><th>Clair</th><th>Corporate</th><th>Vif</th></tr></thead>
+      <tbody>
+        <tr><td>Couleur principale</td><td>Indigo</td><td>Vert</td><td>Vert, jaune en sombre</td></tr>
+        <tr><td>Menu latéral</td><td>Gris très clair</td><td>Marine</td><td>Vert foncé</td></tr>
+        <tr><td>Police</td><td>Inter</td><td>IBM Plex Sans</td><td>Outfit</td></tr>
+        <tr><td>Arrondis</td><td>12 px</td><td>6 px</td><td>18 px</td></tr>
+        <tr><td>Logo du client</td><td>Oui</td><td>Oui</td><td>Oui</td></tr>
+        <tr><td>Mode sombre</td><td>Oui</td><td>Oui</td><td>Oui</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:14px;color:var(--mute)">Techniquement, un thème est un petit fichier de variables (couleurs, police, arrondi) lu par le site React et l'appli Expo. Ajouter un thème ou les couleurs d'un client ne touche aucun écran.</p>
+  </div>
+  <div>
+    <h2 class="s">Ce que la recherche retient</h2>
+    <ul class="p">
+      <li>Un tableau de bord par profil : tâches pour l'employé, validations pour le manager, indicateurs pour les RH.</li>
+      <li>Un menu latéral unique et la même structure dans tous les modules.</li>
+      <li>Beaucoup d'espace blanc, une seule couleur d'accent pour ce qui est cliquable.</li>
+      <li>Demandes de congé avec le solde visible, faciles à modifier ou annuler.</li>
+      <li>Le mobile fait les mêmes validations que le web, les actions courantes en premier.</li>
+      <li>À éviter : la navigation lourde d'outils comme Workday ou ADP, souvent critiquée.</li>
+    </ul>
+    <p class="src">Sources : <a href="https://www.hibob.com/blog/best-hris-ease-of-use/">HiBob, logiciels RH les plus simples</a> (blog d'éditeur), <a href="https://www.monterail.com/blog/good-practices-in-hr-apps-design">Monterail, bonnes pratiques de design RH</a>, <a href="https://adminlte.io/blog/hr-dashboard-design-examples/">AdminLTE, exemples de tableaux de bord RH</a>, <a href="https://ui.shadcn.com/docs/theming">shadcn/ui, thèmes par variables</a>.</p>
+  </div>
+</div></section>
+
+<script>
+{
+  const reqs = [
+    {i:'MN', n:'Marie Ngo Bassa', d:'Congé annuel, 21 au 31 déc. (9 j)'},
+    {i:'PE', n:'Paul Etoundi', d:'Permission exceptionnelle, 8 déc.'},
+    {i:'FA', n:'Fadimatou Abba', d:'Congé maladie, 7 au 11 déc.'}
+  ];
+  const dirs = [['Exploitation',92],['Commercial',61],['Finance',38],['Ressources humaines',22],['Informatique',35]];
+  const box = document.getElementById('reqs');
+  const draw = () => {
+    box.innerHTML = reqs.map((r,k) => `<div class="req"><div class="av">${r.i}</div><div><b>${r.n}</b><span>${r.d}</span></div>${r.ok ? '<span class="done">Validé</span>' : `<div class="acts"><button class="btn ghost" data-k="${k}" data-a="no">Refuser</button><button class="btn" data-k="${k}" data-a="ok">Valider</button></div>`}</div>`).join('');
+    document.getElementById('pending').textContent = reqs.filter(r => !r.ok).length;
+  };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    reqs[+b.dataset.k].ok = true; draw();
+  });
+  draw();
+  const max = Math.max(...dirs.map(d => d[1]));
+  document.getElementById('bars').innerHTML = dirs.map(d => `<div class="bar"><span style="text-align:left;color:inherit">${d[0]}</span><div><i style="width:${d[1]/max*100}%"></i></div><span>${d[1]}</span></div>`).join('');
+  const app = document.getElementById('app'), phone = document.getElementById('phone'), mode = document.getElementById('mode');
+  const picks = [...document.querySelectorAll('.pick')];
+  const set = (t, m) => {
+    [app, phone].forEach(el => { el.dataset.t = t; el.dataset.mode = m; });
+    picks.forEach(p => p.setAttribute('aria-pressed', p.dataset.t === t));
+    mode.textContent = m === 'dark' ? 'Mode clair' : 'Mode sombre';
+    try { localStorage.setItem('rh-theme', JSON.stringify([t, m])); } catch (e) {}
+  };
+  picks.forEach(p => p.addEventListener('click', () => set(p.dataset.t, app.dataset.mode)));
+  mode.addEventListener('click', () => set(app.dataset.t, app.dataset.mode === 'dark' ? 'light' : 'dark'));
+  try { const s = JSON.parse(localStorage.getItem('rh-theme') || 'null'); if (s) set(s[0], s[1]); } catch (e) {}
+}
+</script>

@@ -1,0 +1,835 @@
+<title>Maquettes RH Soft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: clickable mock-ups shown to the founder for approval
+   IDEA the shipped product itself, in its Corporate theme, one screen at a time
+   PICTURE the app frame (sidebar + screen) filling the width, switched by a tab row above
+   COLOUR page neutral; app = navy #0f2a4a sidebar, white cards on #f3f5f8, green #0b7a52 action, amber for warnings
+   TYPE IBM Plex Sans throughout, Plex Mono for matricules and amounts on the payslip
+   LAYOUT tab row of 6 screens, then the app frame; on phones the sidebar becomes a top strip and grids stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#141518,#ececef);--mute:light-dark(#5d6068,#a3a6ad);--line:light-dark(#e3e4e8,#2a2c31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs a{border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-size:14px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* ---------- app (Corporate theme tokens) ---------- */
+.app{--nav:#0f2a4a;--nav2:#163a63;--navink:#c4d1e3;--bg:#f3f5f8;--card:#fff;--ink:#0f1b2d;--mute:#5d6a7e;--line:#dfe4ec;--pri:#0b7a52;--pri2:#e4f3ec;--warn:#b45309;--warn2:#fdf1e2;--bad:#b42318;--bad2:#fdecea;--info:#1d4ed8;--info2:#e8eefc;--r:8px;
+  color-scheme:light;background:var(--bg);color:var(--ink);border:1px solid #d5dbe4;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:232px minmax(0,1fr);min-height:720px;font-size:14px}
+.side{background:var(--nav);color:var(--navink);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;gap:10px;align-items:center;padding:2px 8px 18px;color:#fff;font-weight:600;font-size:15px;line-height:1.2}
+.brand i{width:32px;height:32px;border-radius:8px;background:#fff;color:var(--nav);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;flex:none}
+.brand small{display:block;font-weight:400;color:var(--navink);font-size:12px}
+.side .grp{font-size:12px;color:#7f93b0;padding:14px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;padding:8px 10px;border-radius:6px}
+.side a:hover{background:var(--nav2)}
+.side a.on{background:var(--nav2);color:#fff;box-shadow:inset 3px 0 0 #3ecf8e}
+.side a .n{margin-left:auto;background:#3ecf8e;color:var(--nav);border-radius:99px;font-size:11.5px;font-weight:700;padding:0 7px}
+.side .me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:14px 8px 2px;border-top:1px solid var(--nav2);color:#fff;font-size:13px}
+.side .me span{color:var(--navink);font-size:12px;display:block}
+.side .me .av{display:grid;color:#0f2a4a;font-size:12px}
+svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.body{display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:6px;padding:7px 10px;color:var(--mute)}
+.bar .sp{flex:1}
+.iconbtn{position:relative;color:var(--mute);display:grid;place-items:center;width:34px;height:34px;border-radius:6px;border:1px solid var(--line);background:var(--card)}
+.iconbtn b{position:absolute;top:-4px;right:-4px;background:var(--bad);color:#fff;font-size:10.5px;border-radius:99px;padding:0 5px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12.5px;color:var(--mute);white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--pri)}
+.scr[hidden]{display:none}
+.scr{padding:22px 24px 28px;display:flex;flex-direction:column;gap:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.head h2{margin:0;font-size:22px;font-weight:600;letter-spacing:-.01em}.head p{margin:3px 0 0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--pri);color:#fff;border:1px solid var(--pri);border-radius:6px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.btn.sec{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h3 a{font-size:13px;font-weight:500;color:var(--pri);text-decoration:none}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kpi{display:flex;flex-direction:column;gap:6px}
+.kpi .t{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
+.kpi .t i{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;background:var(--pri2);color:var(--pri)}
+.kpi b{font-size:26px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.kpi small{font-size:12.5px;color:var(--mute)}
+.up{color:var(--pri);font-weight:600}.dn{color:var(--warn);font-weight:600}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-ok{background:var(--pri2);color:var(--pri)}.t-w{background:var(--warn2);color:var(--warn)}.t-b{background:var(--bad2);color:var(--bad)}.t-i{background:var(--info2);color:var(--info)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none;color:#0f2a4a}
+.li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0;padding-top:0}
+.li .x{flex:1}.li .x b{display:block;font-weight:600}.li .x span{color:var(--mute);font-size:13px}
+.steps{display:flex;gap:4px;margin:6px 0 2px}.steps i{height:6px;flex:1;border-radius:3px;background:var(--line)}.steps i.d{background:var(--pri)}.steps i.c{background:#7cc9a7}
+.hb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;padding:5px 0}
+.hb div{height:8px;border-radius:4px;background:#e9edf3}.hb div i{display:block;height:100%;border-radius:4px;background:var(--nav)}
+.hb span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%}
+.t th{font-size:12.5px;color:var(--mute);font-weight:500;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:#f8f9fb;white-space:nowrap}
+.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr:hover td{background:#fafbfc}
+.who{display:flex;gap:10px;align-items:center}.who b{display:block;font-weight:600}.who span{font-size:12.5px;color:var(--mute)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:13px;white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sel{border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:var(--card);font:inherit;color:var(--ink)}
+.prof{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.prof .av{width:72px;height:72px;font-size:22px}
+.prof h2{margin:0;font-size:22px;font-weight:600}.prof p{margin:2px 0 6px;color:var(--mute)}
+.ptabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto}
+.ptabs a{padding:10px 14px;color:var(--mute);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.ptabs a.on{color:var(--ink);border-color:var(--pri);font-weight:600}
+dl.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0}
+dl.kv dt{font-size:12.5px;color:var(--mute)}dl.kv dd{margin:2px 0 0;font-weight:500}
+.tl{list-style:none;margin:0;padding:0}.tl li{position:relative;padding:0 0 16px 22px;border-left:2px solid var(--line);margin-left:6px}
+.tl li::before{content:'';position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--pri)}
+.tl li:last-child{border-color:transparent}.tl b{display:block;font-weight:600}.tl span{color:var(--mute);font-size:13px}
+.field[hidden]{display:none}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:500;font-size:13px}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:var(--card);color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.form .full{grid-column:1/-1}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#f8f9fb;border:1px solid var(--line);border-radius:6px;padding:12px}
+.sum small{display:block;color:var(--mute);font-size:12.5px}.sum b{font-size:20px;font-weight:600}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.flow li{display:flex;gap:12px;padding-bottom:18px;position:relative}
+.flow li::after{content:'';position:absolute;left:15px;top:32px;bottom:2px;width:2px;background:var(--line)}
+.flow li:last-child::after{display:none}
+.flow .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--line);background:var(--card);color:var(--mute);font-weight:600;font-size:13px}
+.flow .dot.d{background:var(--pri);border-color:var(--pri);color:#fff}.flow .dot.c{border-color:var(--pri);color:var(--pri)}
+.flow b{display:block}.flow span{font-size:13px;color:var(--mute)}
+/* wizard */
+.wiz{max-width:880px;margin:0 auto;width:100%}
+.wsteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.wsteps div{border-top:3px solid var(--line);padding-top:8px;font-size:13px;color:var(--mute)}
+.wsteps div.d{border-color:var(--pri);color:var(--ink)}.wsteps div.c{border-color:var(--pri);color:var(--ink);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opt{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.opt.on{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri);background:#f6fbf9}
+.opt[disabled]{opacity:.55;cursor:not-allowed}
+.opt b{font-weight:600}.opt span{font-size:12.5px;color:var(--mute)}
+.flag{display:flex;height:16px;width:24px;border-radius:2px;overflow:hidden;margin-bottom:6px}.flag i{flex:1}
+.thm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mini{height:70px;border-radius:6px;display:grid;grid-template-columns:28% 1fr;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+.mini i{display:block}.mini em{display:flex;flex-direction:column;gap:5px;padding:9px}.mini em u{display:block;height:7px;border-radius:2px;text-decoration:none}
+/* payslip */
+.slip{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(14px,3vw,28px);max-width:860px;margin:0 auto;width:100%}
+.slip .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--nav);padding-bottom:12px;margin-bottom:14px}
+.slip h4{margin:0;font-size:18px;letter-spacing:.01em}.slip .top p{margin:2px 0 0;color:var(--mute);font-size:13px}
+.slip .ids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px;font-size:13px}
+.slip .ids small{display:block;color:var(--mute);font-size:12px}
+.slip table{width:100%;border-collapse:collapse;font-size:13px}
+.slip th{background:var(--nav);color:#fff;font-weight:500;padding:7px 9px;text-align:left;white-space:nowrap}
+.slip td{padding:6px 9px;border-bottom:1px solid var(--line)}
+.slip td.n,.slip th.n{text-align:right;font-family:'IBM Plex Mono',monospace;white-space:nowrap}
+.slip tr.s td{font-weight:600;background:#f3f5f8}
+.net{display:flex;justify-content:space-between;align-items:center;margin-top:14px;background:var(--pri2);border:1px solid #b9e0cd;border-radius:6px;padding:12px 16px;gap:10px;flex-wrap:wrap}
+.net b{font-size:24px;font-family:'IBM Plex Mono',monospace;color:var(--pri)}
+.ts{border-collapse:collapse;width:100%;min-width:760px}
+.ts th{font-size:12.5px;color:var(--mute);font-weight:500;padding:8px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.ts th:first-child,.ts td:first-child{text-align:left;padding-left:12px}
+.ts td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+.ts td b{display:block;font-weight:600}.ts td span{font-size:12.5px;color:var(--mute)}
+.ts input{width:52px;font:inherit;font-size:15px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:6px 2px;background:var(--card);color:var(--ink)}
+.ts input:focus{outline:2px solid var(--pri);border-color:var(--pri)}
+.ts .we{background:#f8f9fb}.ts .tot td{font-weight:600;background:#f8f9fb}
+.ts .over{color:var(--warn)}
+.ts td.rt{font-weight:600;font-variant-numeric:tabular-nums}
+.meter{height:10px;border-radius:5px;background:#e9edf3;overflow:hidden;display:flex}.meter i{display:block;height:100%}
+.cv{display:grid;grid-template-columns:260px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;max-width:960px;margin:0 auto;width:100%}
+.cv aside{background:var(--nav);color:#dbe4f0;padding:24px 20px;display:flex;flex-direction:column;gap:20px}
+.cv aside .av{width:96px;height:96px;font-size:30px;background:#d9e6f5}
+.cv aside h5{margin:0 0 8px;font-size:12.5px;color:#8fa6c4;font-weight:600;letter-spacing:.02em}
+.cv aside p{margin:0 0 4px;font-size:13px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:13px;margin-bottom:7px}
+.sk div{height:6px;border-radius:3px;background:#2a4a70}.sk div i{display:block;height:100%;border-radius:3px;background:#3ecf8e}
+.cv main{padding:24px clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:20px}
+.cv main h4{margin:0;font-size:26px;letter-spacing:-.01em}.cv main .role{color:var(--pri);font-weight:600;margin:2px 0 0}
+.cv section h5{margin:0 0 10px;font-size:13px;color:var(--nav);font-weight:700;border-bottom:2px solid var(--nav);padding-bottom:5px;display:flex;justify-content:space-between;align-items:center}
+.cv section h5 a{font-size:12.5px;font-weight:500;color:var(--pri);text-decoration:none}
+.xp{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding-bottom:12px}
+.xp small{color:var(--mute);font-size:12.5px}.xp b{display:block;font-weight:600}.xp span{color:var(--mute);font-size:13px}.xp p{margin:4px 0 0;font-size:13px}
+.src-i{font-size:11.5px;border-radius:4px;padding:0 6px;background:var(--pri2);color:var(--pri);font-weight:600;margin-left:6px;white-space:nowrap}
+.lang{border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--card);padding:8px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
+.seg button.on{background:var(--nav);color:#fff}
+.res{display:flex;flex-direction:column;gap:2px}
+.res .r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.res .r b{white-space:nowrap}.res .r.big{border:0;padding-top:12px;font-size:18px}.res .r.big b{color:var(--pri);font-size:24px}
+.stack{height:14px;border-radius:7px;overflow:hidden;display:flex;margin:12px 0 8px}.stack i{display:block;height:100%}
+.code{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:#f3f5f8;border:1px solid var(--line);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{font-family:'IBM Plex Mono',monospace;font-size:12px;border:1px dashed #9fb0c7;border-radius:4px;padding:2px 7px;color:var(--nav);cursor:pointer}
+.formula{font-family:'IBM Plex Mono',monospace;font-size:14px;border:1px solid var(--pri);border-radius:6px;padding:10px;width:100%;background:#fbfdfc;color:var(--ink)}
+.yes{color:var(--pri);font-weight:600}.no{color:var(--mute)}
+.wf{display:flex;flex-direction:column;gap:0}
+.wst{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;position:relative;padding-bottom:14px}
+.wst::after{content:'';position:absolute;left:15px;top:34px;bottom:0;width:2px;background:var(--line)}
+.wst:last-child::after{display:none}
+.wst .dot{width:32px;height:32px;border-radius:50%;background:var(--nav);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.wbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card)}
+.wbox b{display:block}.wbox .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.wbox .meta span{font-size:12px;border-radius:4px;padding:1px 7px;background:#f3f5f8;color:var(--mute);white-space:nowrap}
+.addst{border:1px dashed #9fb0c7;border-radius:8px;padding:9px;text-align:center;color:var(--nav);font-weight:500;margin-left:44px}
+.wl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:6px;cursor:pointer}
+.wl.on{background:var(--pri2)}.wl b{display:block;font-weight:600}.wl span{font-size:12.5px;color:var(--mute)}
+.org{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.org .n{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font-size:13px}.org .n b{display:block}.org .n span{color:var(--mute);font-size:12px}
+.org .n.me{border-color:var(--pri);background:#f6fbf9}
+.org i{color:var(--mute);font-style:normal}
+.pl{border-collapse:collapse;width:100%;min-width:820px}
+.pl th{font-size:12.5px;color:var(--mute);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.pl td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pl .today{background:#f2f8f5}
+.sh{display:block;border-radius:5px;padding:4px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.sh small{display:block;font-weight:400;font-size:11.5px}
+.s-m{background:#e3ecf7;color:#163a63}.s-s{background:#ece6f7;color:#4b2d84}.s-r{background:#f3f5f8;color:var(--mute)}.s-c{background:var(--warn2);color:var(--warn)}.s-f{background:var(--pri2);color:var(--pri)}
+.pt{display:block;font-size:11.5px;margin-top:4px;font-weight:600}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;min-width:760px;padding:6px 0 4px}
+.tree .nd{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;text-align:center;font-size:13px;min-width:140px}
+.tree .nd b{display:block}.tree .nd span{color:var(--mute);font-size:12px}
+.tree .nd.top{background:var(--nav);color:#fff;border-color:var(--nav)}.tree .nd.top span{color:var(--navink)}
+.tree .v{width:2px;height:16px;background:var(--line)}
+.tree .row{display:flex;gap:14px;position:relative;padding-top:16px}
+.tree .row::before{content:'';position:absolute;top:0;left:12%;right:12%;height:2px;background:var(--line)}
+.tree .col{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative}
+.tree .col::before{content:'';position:absolute;top:-16px;left:50%;width:2px;height:16px;background:var(--line)}
+.tree .sub{font-size:12px;border:1px dashed #b8c4d6;border-radius:6px;padding:4px 8px;color:var(--mute);background:var(--card)}
+.lv{display:inline-block;font-size:11.5px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.l0{background:#f3f5f8;color:#8a94a3}.l1{background:var(--info2);color:var(--info)}.l2{background:var(--pri2);color:var(--pri)}.l3{background:#ece6f7;color:#4b2d84}
+.fold{display:flex;justify-content:space-between;padding:9px 10px;border-radius:6px;cursor:pointer;font-size:14px}.fold.on{background:var(--pri2);font-weight:600}.fold span{color:var(--mute)}
+.drop{border:2px dashed #b8c4d6;border-radius:8px;padding:16px;text-align:center;color:var(--mute);font-size:13px}
+.tg{width:36px;height:20px;border-radius:10px;background:#cfd6e0;position:relative;display:inline-block;cursor:pointer;vertical-align:middle;border:0;padding:0}
+.tg::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}
+.tg.on{background:var(--pri)}.tg.on::after{left:18px}
+.nt{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.nt:first-of-type{border-top:0}.nt .u{width:8px;height:8px;border-radius:50%;background:var(--info);margin-top:7px}.nt .u.r{background:transparent}
+.nt b{display:block;font-weight:600}.nt span{font-size:13px;color:var(--mute)}.nt small{color:var(--mute);font-size:12px;white-space:nowrap}
+.qa{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--card);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.qa i{width:32px;height:32px;border-radius:6px;background:var(--pri2);color:var(--pri);display:grid;place-items:center}
+.qa b{font-weight:600}.qa span{font-size:12.5px;color:var(--mute)}
+.diff{font-family:'IBM Plex Mono',monospace;font-size:12px}.diff del{color:var(--bad);text-decoration:line-through}.diff ins{color:var(--pri);text-decoration:none}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.cv{grid-template-columns:minmax(0,1fr)}.xp{grid-template-columns:minmax(0,1fr);gap:2px}.app{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;overflow-x:auto;padding:10px;gap:4px;align-items:center}.side .grp,.side .me,.brand small{display:none}.brand{padding:0 8px 0 2px;flex:none}.side a{flex:none;white-space:nowrap}.g3{grid-template-columns:minmax(0,1fr)}.slip .ids{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .pill{display:none}}
+@media(max-width:600px){.g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form,dl.kv,.thm,.sum{grid-template-columns:minmax(0,1fr)}.scr{padding:16px 12px}.bar{padding:10px 12px}.wsteps div{font-size:11.5px}.t th,.t td{padding:8px 6px;font-size:13px}.hide-s{display:none}.kpi b{font-size:22px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Maquettes, thème Corporate</h1>
+  <p class="lead">Vingt et un écrans cliquables de la première version. Passe d'un écran à l'autre avec les onglets ou le menu de gauche, change la langue en haut à droite (FR, EN, ES), et modifie les montants de la simulation pour voir le calcul en direct.</p>
+  <nav class="tabs" id="tabs"></nav>
+
+  <div class="app">
+    <aside class="side" id="side"></aside>
+    <div class="body">
+      <div class="bar">
+        <div class="search"><svg class="ic"><use href="#i-search"/></svg><span data-i18n="search">Rechercher un employé, un matricule…</span></div>
+        <span class="sp"></span>
+        <span class="pill"><i></i>Cameroun · XAF</span>
+        <select class="lang" id="lang" aria-label="Langue"><option value="fr">FR · Français</option><option value="en">EN · English</option><option value="es">ES · Español</option></select>
+        <a class="iconbtn" href="#notifications" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><b>4</b></a>
+      </div>
+
+      <section class="scr" id="installation" hidden>
+        <div class="wiz">
+          <div class="wsteps"><div class="d">1. Entreprise</div><div class="c">2. Pays, langue et paie</div><div>3. Thème</div><div>4. Administrateur</div></div>
+          <div class="head" style="margin:18px 0 14px"><div><h2>Pays de l'entreprise</h2><p>Le pays fixe les règles de paie, les cotisations et les déclarations. Il ne peut changer qu'avec une migration accompagnée.</p></div></div>
+          <div class="opts" id="countries"></div>
+          <div class="card" style="margin-top:14px" id="pack"></div>
+          <h3 style="margin:22px 0 10px;font-size:15px">Langue par défaut</h3>
+          <div class="thm"><button class="opt on"><b>Français</b><span>Langue de l'entreprise et des bulletins</span></button><button class="opt"><b>English</b><span>Company and payslip language</span></button><button class="opt"><b>Español</b><span>Idioma de la empresa</span></button></div>
+          <p style="margin:8px 0 0;font-size:13px;color:var(--mute)">Chaque utilisateur peut ensuite choisir sa propre langue dans l'application et l'appli mobile.</p>
+          <h3 style="margin:22px 0 10px;font-size:15px">Thème de l'interface</h3>
+          <div class="thm">
+            <button class="opt on"><span class="mini"><i style="background:#0f2a4a"></i><em style="background:#f3f5f8"><u style="background:#0b7a52;width:40%"></u><u style="background:#dfe4ec"></u><u style="background:#dfe4ec;width:70%"></u></em></span><b>Corporate</b><span>Marine et vert</span></button>
+            <button class="opt"><span class="mini"><i style="background:#f6f6f9"></i><em style="background:#fff"><u style="background:#4f46e5;width:40%"></u><u style="background:#e7e8ec"></u><u style="background:#e7e8ec;width:70%"></u></em></span><b>Clair et aéré</b><span>Indigo</span></button>
+            <button class="opt"><span class="mini"><i style="background:#0e6b45"></i><em style="background:#fff"><u style="background:#f5c518;width:40%"></u><u style="background:#e3ebe7"></u><u style="background:#e3ebe7;width:70%"></u></em></span><b>Vif</b><span>Vert et jaune</span></button>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:20px;gap:10px"><button class="btn sec">Retour</button><button class="btn">Continuer</button></div>
+        </div>
+      </section>
+
+      <section class="scr" id="tableau-de-bord">
+        <div class="head"><div><h2 data-i18n="h-dash">Bonjour Aïcha</h2><p>Vendredi 4 décembre 2026 · Direction des ressources humaines</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="export">Exporter</span></button><button class="btn"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="new">Nouvel employé</span></button></div></div>
+        <div class="g4">
+          <div class="card kpi"><div class="t"><span data-i18n="k-head">Effectif actif</span><i><svg class="ic"><use href="#i-users"/></svg></i></div><b>248</b><small><span class="up">+6</span> depuis novembre</small></div>
+          <div class="card kpi"><div class="t"><span data-i18n="k-mass">Masse salariale nov.</span><i><svg class="ic"><use href="#i-wallet"/></svg></i></div><b>86,4 M</b><small>XAF · <span class="up">+1,2 %</span></small></div>
+          <div class="card kpi"><div class="t"><span data-i18n="k-abs">Absents aujourd'hui</span><i><svg class="ic"><use href="#i-cal"/></svg></i></div><b>11</b><small>4,4 % de l'effectif</small></div>
+          <div class="card kpi"><div class="t"><span data-i18n="k-end">Contrats à échéance</span><i style="background:var(--warn2);color:var(--warn)"><svg class="ic"><use href="#i-file"/></svg></i></div><b>5</b><small><span class="dn">sous 30 jours</span></small></div>
+        </div>
+        <div class="g2">
+          <div class="card"><h3><span data-i18n="c-req">Demandes à valider</span> <a href="#conge" data-i18n="all">Tout voir</a></h3><div id="reqs"></div></div>
+          <div class="card"><h3>Paie de décembre <span class="tag t-i">Étape 2 sur 4</span></h3>
+            <div class="steps"><i class="d"></i><i class="c"></i><i></i><i></i></div>
+            <p style="margin:8px 0 14px;color:var(--mute);font-size:13px">Variables saisies · <b style="color:var(--ink)">calcul en cours</b> · contrôle · clôture le 28 déc.</p>
+            <div class="li"><div class="x"><b>Bulletins calculés</b><span>sur 248 employés</span></div><b>212</b></div>
+            <div class="li"><div class="x"><b>Anomalies à vérifier</b><span>écart de plus de 10 % avec novembre</span></div><span class="tag t-w">3</span></div>
+            <div style="margin-top:12px"><a class="btn sec sm" href="#bulletin">Voir un bulletin</a></div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card"><h3 data-i18n="c-dir">Effectif par direction</h3><div id="dirs"></div></div>
+          <div class="card"><h3 data-i18n="c-next">À venir</h3>
+            <div class="li"><span class="tag t-w">7 déc.</span><div class="x"><b>Fin de CDD · Joël Mbarga</b><span>Renouveler ou clôturer</span></div></div>
+            <div class="li"><span class="tag t-i">10 déc.</span><div class="x"><b>Déclaration CNPS de novembre</b><span>Fichier prêt à générer</span></div></div>
+            <div class="li"><span class="tag t-ok">15 déc.</span><div class="x"><b>Fin de période d'essai · 2 employés</b><span>Confirmer l'embauche</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scr" id="personnel" hidden>
+        <div class="head"><div><h2 data-i18n="h-staff">Personnel</h2><p>248 employés actifs · 5 directions</p></div><button class="btn"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="new">Nouvel employé</span></button></div>
+        <div class="filters"><select class="sel"><option>Toutes les directions</option></select><select class="sel"><option>Tous les contrats</option></select><select class="sel"><option>Actifs</option></select><span class="pill">Trier : nom</span></div>
+        <div class="card" style="padding:0"><div class="scroll"><table class="t"><thead><tr><th data-i18n="t-emp">Employé</th><th data-i18n="t-mat">Matricule</th><th class="hide-s" data-i18n="t-dir">Direction</th><th data-i18n="t-con">Contrat</th><th class="hide-s" data-i18n="t-in">Entrée</th><th data-i18n="t-st">Statut</th></tr></thead><tbody id="staff"></tbody></table></div></div>
+      </section>
+
+      <section class="scr" id="fiche-employe" hidden>
+        <div class="card"><div class="prof"><div class="av" style="background:#d9e6f5">MN</div><div style="flex:1"><h2>Marie Ngo Bassa</h2><p>Chargée de clientèle senior · Direction commerciale · Douala</p><span class="tag t-ok">CDI</span> <span class="tag t-i">Cadre</span> <span class="mono" style="color:var(--mute)">MAT-00418</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec">Modifier</button><button class="btn">Nouvel avenant</button></div></div></div>
+        <nav class="ptabs"><a class="on" href="#fiche-employe">Identité</a><a href="#fiche-employe">Contrat</a><a href="#conge">Congés</a><a href="#bulletin">Paie</a><a href="#fiche-employe">Documents (12)</a><a href="#fiche-employe">Carrière</a><a href="#cv">CV</a><a href="#feuille-de-temps">Feuilles de temps</a></nav>
+        <div class="g2">
+          <div class="card"><h3>Informations personnelles</h3><dl class="kv">
+            <div><dt>Date de naissance</dt><dd>14 mars 1990</dd></div><div><dt>Situation familiale</dt><dd>Mariée, 2 enfants</dd></div>
+            <div><dt>Téléphone</dt><dd>+237 6 55 01 23 45</dd></div><div><dt>E-mail</dt><dd>m.ngobassa@exemple.cm</dd></div>
+            <div><dt>N° CNPS</dt><dd class="mono">101-4471-208-3</dd></div><div><dt>NIU</dt><dd class="mono">P019012345678X</dd></div>
+            <div><dt>Banque</dt><dd>Banque Exemple, Douala Akwa</dd></div><div><dt>Manager</dt><dd>Paul Etoundi</dd></div>
+          </dl></div>
+          <div class="card"><h3>Parcours</h3><ul class="tl">
+            <li><b>Chargée de clientèle senior</b><span>Depuis janv. 2024 · promotion</span></li>
+            <li><b>Chargée de clientèle</b><span>Mars 2020 à déc. 2023 · passage en CDI en 2021</span></li>
+            <li><b>Entrée dans l'entreprise</b><span>Mars 2020 · CDD 12 mois</span></li>
+          </ul></div>
+        </div>
+      </section>
+
+      <section class="scr" id="feuille-de-temps" hidden>
+        <div class="head"><div><h2 data-i18n="h-ts">Feuille de temps</h2><p>Marie Ngo Bassa · semaine du 30 novembre au 6 décembre 2026</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec">Semaine précédente</button><button class="btn sec">Copier la semaine dernière</button><button class="btn" id="tsSend">Soumettre au manager</button></div></div>
+        <div class="g4">
+          <div class="card kpi"><div class="t">Heures saisies</div><b id="tsTot">40 h</b><small>sur 40 h prévues</small></div>
+          <div class="card kpi"><div class="t">Heures supplémentaires</div><b id="tsOver">0 h</b><small>payées si validées</small></div>
+          <div class="card kpi"><div class="t">Absences</div><b>4 h</b><small>permission du mardi</small></div>
+          <div class="card kpi"><div class="t">Statut</div><b style="font-size:18px" id="tsStat"><span class="tag t-w">Brouillon</span></b><small>à soumettre avant lundi 9 h</small></div>
+        </div>
+        <div class="card" style="padding:0"><div class="scroll"><table class="ts"><thead><tr><th>Activité</th><th>Lun 30</th><th>Mar 1</th><th>Mer 2</th><th>Jeu 3</th><th>Ven 4</th><th class="we">Sam 5</th><th class="we">Dim 6</th><th>Total</th></tr></thead><tbody id="tsBody"></tbody></table></div></div>
+        <div class="g2">
+          <div class="card"><h3>Répartition de la semaine</h3><div class="meter" id="tsMeter"></div><div id="tsLeg" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)"></div></div>
+          <div class="card"><h3>Règles appliquées</h3><p style="margin:0;font-size:13px;color:var(--mute)">40 h par semaine et 8 h par jour selon le contrat. Au-delà, les heures sont comptées en heures supplémentaires et partent dans la paie après validation du manager. Les absences validées se remplissent seules.</p></div>
+        </div>
+      </section>
+
+      <section class="scr" id="cv" hidden>
+        <div class="head"><div><h2 data-i18n="h-cv">CV de l'employé</h2><p>Rempli à partir de la fiche, du parcours dans l'entreprise et des formations ; l'employé complète le reste depuis son espace.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec">Modifier</button><button class="btn"><svg class="ic"><use href="#i-download"/></svg>Télécharger en PDF</button></div></div>
+        <div class="cv">
+          <aside>
+            <div class="av">MN</div>
+            <div><h5>Contact</h5><p>+237 6 55 01 23 45</p><p>m.ngobassa@exemple.cm</p><p>Douala, Cameroun</p></div>
+            <div><h5>Compétences</h5><div id="skills"></div></div>
+            <div><h5>Langues</h5><p>Français · langue maternelle</p><p>Anglais · courant (B2)</p><p>Duala · courant</p></div>
+          </aside>
+          <main>
+            <div><h4>Marie Ngo Bassa</h4><p class="role">Chargée de clientèle senior</p><p style="margin:8px 0 0;font-size:14px;color:var(--mute)">Six ans de relation client en agence bancaire, dont trois sur un portefeuille de PME. Habituée à piloter des objectifs commerciaux et à former les nouveaux conseillers.</p></div>
+            <section><h5>Expérience <a href="#cv">+ Ajouter</a></h5>
+              <div class="xp"><small>Janv. 2024 à auj.</small><div><b>Chargée de clientèle senior<span class="src-i">Dans l'entreprise</span></b><span>Société Exemple SA, Douala</span><p>Portefeuille de 180 PME ; encadrement de 3 conseillers.</p></div></div>
+              <div class="xp"><small>Mars 2020 à déc. 2023</small><div><b>Chargée de clientèle<span class="src-i">Dans l'entreprise</span></b><span>Société Exemple SA, Douala</span><p>Accueil, ouverture de comptes, crédits aux particuliers.</p></div></div>
+              <div class="xp"><small>2017 à 2020</small><div><b>Conseillère commerciale</b><span>Opérateur télécom, Yaoundé</span><p>Vente d'offres entreprises.</p></div></div>
+            </section>
+            <section><h5>Formation <a href="#cv">+ Ajouter</a></h5>
+              <div class="xp"><small>2017</small><div><b>Master en sciences de gestion</b><span>Université de Douala</span></div></div>
+              <div class="xp"><small>Mai 2025</small><div><b>Analyse du risque crédit PME<span class="src-i">Plan de formation</span></b><span>Formation interne, 24 h · validée</span></div></div>
+            </section>
+            <section><h5>Certifications <a href="#cv">+ Ajouter</a></h5>
+              <div class="xp"><small>2023</small><div><b>Conformité anti-blanchiment</b><span>Expire en 2026 · rappel envoyé</span></div></div>
+            </section>
+          </main>
+        </div>
+      </section>
+
+      <section class="scr" id="simulation" hidden>
+        <div class="head"><div><h2 data-i18n="h-sim">Simulation de paie</h2><p>Recrutement ou augmentation : voir le net, le brut et le coût employeur avant de décider.</p></div><div class="seg" id="simMode"><button class="on" data-m="b2n">Du brut vers le net</button><button data-m="n2b">Valeur cible : du net vers le brut</button></div></div>
+        <div class="g2">
+          <div class="card"><div class="form">
+            <div class="field full"><label for="simType">Scénario</label><select id="simType"><option value="rec">Recrutement : chargé de clientèle, Douala</option><option value="aug">Augmentation : Marie Ngo Bassa (base actuelle 650 000)</option></select></div>
+            <div class="field" id="fBase"><label for="simBase">Salaire de base (XAF)</label><input type="number" id="simBase" value="450000" step="5000"></div>
+            <div class="field" id="fNet" hidden><label for="simNet">Net mensuel souhaité (XAF)</label><input type="number" id="simNet" value="400000" step="5000"></div>
+            <div class="field"><label for="simLog">Indemnité de logement</label><input type="number" id="simLog" value="60000" step="5000"></div>
+            <div class="field"><label for="simTr">Indemnité de transport (non imposable)</label><input type="number" id="simTr" value="25000" step="5000"></div>
+            <div class="field"><label for="simPr">Prime mensuelle fixe</label><input type="number" id="simPr" value="0" step="5000"></div>
+          </div><p style="margin:12px 0 0;font-size:12.5px;color:var(--mute)">Calcul fait par le même moteur que la paie réelle, avec le pack Cameroun. Rien n'est enregistré tant que tu ne cliques pas sur « Appliquer ».</p></div>
+          <div class="card"><h3>Résultat mensuel</h3>
+            <div class="stack" id="simBar"></div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)"><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#0b7a52;margin-right:5px"></i>Net</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#7c9cc4;margin-right:5px"></i>Retenues salariales</span><span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#0f2a4a;margin-right:5px"></i>Charges patronales</span></div>
+            <div class="res" id="simRes" style="margin-top:10px"></div>
+            <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn sec">Comparer un 2e scénario</button><button class="btn">Appliquer au contrat</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scr" id="rubriques" hidden>
+        <div class="head"><div><h2 data-i18n="h-rub">Rubriques de paie</h2><p>Gains, retenues et cotisations, paramétrés sans développement. Les rubriques du pack pays sont verrouillées ; l'entreprise ajoute les siennes.</p></div><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Nouvelle rubrique</button></div>
+        <div class="g2">
+          <div class="card" style="padding:0"><div class="scroll"><table class="t"><thead><tr><th>Code</th><th>Libellé</th><th>Type</th><th class="hide-s">Imposable</th><th class="hide-s">Cotisable</th><th>Origine</th></tr></thead><tbody id="rubs"></tbody></table></div></div>
+          <div class="card"><h3>Formule · <span id="rubName">Prime d'ancienneté</span> <span class="tag t-ok">Code unique</span></h3>
+            <input class="formula" id="rubF" aria-label="Formule" value="SALAIRE_BASE * TAUX_ANCIENNETE(ANCIENNETE_ANS)">
+            <p style="margin:12px 0 6px;font-size:13px;font-weight:500">Variables disponibles</p>
+            <div class="chips"><span>SALAIRE_BASE</span><span>ANCIENNETE_ANS</span><span>BRUT_FISCAL</span><span>BRUT_COTISABLE</span><span>PLAFOND_CNPS</span><span>JOURS_CONGE_PRIS</span><span>SALAIRE_MOYEN_JOUR</span><span>HEURES_SUP</span></div>
+            <div class="sum" style="margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))"><div><small>Test sur Marie Ngo Bassa</small><b>78 000</b></div><div><small>Ancienneté</small><b>6 ans · 12 %</b></div></div>
+            <p style="margin:12px 0 0;font-size:12.5px;color:var(--mute)">Chaque code est unique : le reporting ne compte jamais deux fois la même rubrique.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scr" id="circuits" hidden>
+        <div class="head"><div><h2 data-i18n="h-wf">Circuits de validation</h2><p>Chaque étape suit l'organigramme : si un employé change de manager, ses demandes suivent sans rien reconfigurer.</p></div><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Nouveau circuit</button></div>
+        <div class="g2" style="grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)">
+          <div class="card" style="padding:8px"><div id="wfList"></div></div>
+          <div class="card"><h3><span id="wfName">Congé annuel</span> <span class="tag t-ok">Actif</span></h3><div class="wf" id="wfSteps"></div><div class="addst">+ Ajouter une étape</div></div>
+        </div>
+        <div class="card"><h3>Appliqué à Marie Ngo Bassa, d'après l'organigramme</h3>
+          <div class="org"><div class="n me"><b>Marie Ngo Bassa</b><span>demande</span></div><i>→</i><div class="n"><b>Paul Etoundi</b><span>N+1 · chef d'agence Akwa</span></div><i>→</i><div class="n"><b>Jean-Claude Fotso</b><span>N+2 · directeur commercial · si plus de 5 j</span></div><i>→</i><div class="n"><b>Aïcha Kamga</b><span>Responsable RH</span></div><i>→</i><div class="n"><b>Paie</b><span>prise en compte</span></div></div>
+        </div>
+        <div class="card" style="padding:0"><h3 style="padding:14px 16px 0">Historique complet</h3><div class="scroll"><table class="t"><thead><tr><th>Date</th><th>Demande</th><th>Action</th><th>Par</th><th class="hide-s">Détail</th></tr></thead><tbody id="wfLog"></tbody></table></div></div>
+      </section>
+
+      <section class="scr" id="presence" hidden>
+        <div class="head"><div><h2 data-i18n="h-pr">Présence et planning</h2><p>Agence Akwa · semaine du 30 novembre · pointage par badge, appli mobile ou saisie manuelle</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="sel" aria-label="Équipe"><option>Équipe : Agence Akwa</option><option>Équipe : Exploitation</option></select><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Affecter un horaire</button></div></div>
+        <div class="g4">
+          <div class="card kpi"><div class="t">Présents aujourd'hui</div><b>231</b><small>sur 248 · 93 %</small></div>
+          <div class="card kpi"><div class="t">Retards</div><b>6</b><small><span class="dn">dont 2 de plus de 30 min</span></small></div>
+          <div class="card kpi"><div class="t">Absents</div><b>11</b><small>9 justifiés · 2 à justifier</small></div>
+          <div class="card kpi"><div class="t">Heures sup. de novembre</div><b>142 h</b><small>envoyées à la paie</small></div>
+        </div>
+        <div class="card" style="padding:0"><h3 style="padding:14px 16px 0">Planning de la semaine</h3><div class="scroll"><table class="pl"><thead><tr><th>Employé</th><th>Lun 30</th><th>Mar 1</th><th>Mer 2</th><th>Jeu 3</th><th class="today">Ven 4 · aujourd'hui</th><th>Sam 5</th><th>Dim 6</th></tr></thead><tbody id="plan"></tbody></table></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;padding:10px 16px 14px;font-size:12.5px;color:var(--mute)"><span><span class="sh s-m" style="display:inline-block">Matin</span> 7 h à 15 h</span><span><span class="sh s-s" style="display:inline-block">Soir</span> 13 h à 21 h</span><span><span class="sh s-f" style="display:inline-block">Formation</span></span><span><span class="sh s-c" style="display:inline-block">Congé</span></span><span><span class="sh s-r" style="display:inline-block">Repos</span></span></div></div>
+        <div class="card" style="padding:0"><h3 style="padding:14px 16px 0">Compteurs au 4 décembre <a href="#bulletin">Voir l'impact paie</a></h3><div class="scroll"><table class="t"><thead><tr><th>Employé</th><th>Congés acquis</th><th>Pris</th><th>Solde</th><th>Heures sup. (mois)</th><th class="hide-s">Récupération</th><th class="hide-s">Retards cumulés</th></tr></thead><tbody id="cnt"></tbody></table></div><p style="margin:0;padding:10px 16px 14px;font-size:12.5px;color:var(--mute)">Les compteurs se mettent à jour à chaque pointage, congé validé ou feuille de temps validée, et sont lus par le moteur de paie au moment du calcul.</p></div>
+      </section>
+
+      <section class="scr" id="organisation" hidden>
+        <div class="head"><div><h2 data-i18n="h-org">Organigramme et référentiels</h2><p>Structure de l'entreprise, établissements et emplois, gérés sans développement. Les circuits de validation s'appuient dessus.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec">Importer depuis Excel</button><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Ajouter une entité</button></div></div>
+        <div class="card"><h3>Organigramme · 248 employés</h3><div class="scroll"><div class="tree">
+          <div class="nd top"><b>Direction générale</b><span>Samuel Nkodo · DG</span></div><div class="v"></div>
+          <div class="row">
+            <div class="col"><div class="nd"><b>Exploitation</b><span>92 · M. Ateba</span></div><span class="sub">Logistique · 48</span><span class="sub">Maintenance · 44</span></div>
+            <div class="col"><div class="nd" style="border-color:var(--pri)"><b>Commerciale</b><span>61 · J.-C. Fotso</span></div><span class="sub" style="border-color:var(--pri);color:var(--pri)">Agence Akwa · 24</span><span class="sub">Agence Yaoundé · 37</span></div>
+            <div class="col"><div class="nd"><b>Finance</b><span>38 · R. Mvondo</span></div><span class="sub">Comptabilité · 21</span><span class="sub">Trésorerie · 17</span></div>
+            <div class="col"><div class="nd"><b>Informatique</b><span>35 · E. Nana</span></div><span class="sub">Réseaux · 20</span></div>
+            <div class="col"><div class="nd"><b>Ressources humaines</b><span>22 · A. Kamga</span></div><span class="sub">Paie · 8</span></div>
+          </div></div></div></div>
+        <div class="g2">
+          <div class="card" style="padding:0"><h3 style="padding:14px 16px 0">Établissements</h3><div class="scroll"><table class="t"><thead><tr><th>Code</th><th>Nom</th><th>Ville</th><th>N° CNPS</th><th>Effectif</th></tr></thead><tbody>
+            <tr><td><span class="code">SIEGE</span></td><td>Siège social</td><td>Douala</td><td class="mono">000-0000000-X</td><td>121</td></tr>
+            <tr><td><span class="code">AKWA</span></td><td>Agence Akwa</td><td>Douala</td><td class="mono">000-0000001-X</td><td>24</td></tr>
+            <tr><td><span class="code">YDE</span></td><td>Agence Yaoundé</td><td>Yaoundé</td><td class="mono">000-0000002-X</td><td>103</td></tr></tbody></table></div></div>
+          <div class="card" style="padding:0"><h3 style="padding:14px 16px 0">Emplois <a href="#organisation">Voir les 46</a></h3><div class="scroll"><table class="t"><thead><tr><th>Code</th><th>Intitulé</th><th>Catégorie</th><th>Postes</th></tr></thead><tbody>
+            <tr><td><span class="code">COM-03</span></td><td>Chargé de clientèle senior</td><td>Cadre · 10e cat.</td><td>14</td></tr>
+            <tr><td><span class="code">COM-05</span></td><td>Chef d'agence</td><td>Cadre · 12e cat.</td><td>2</td></tr>
+            <tr><td><span class="code">IT-02</span></td><td>Technicien réseau</td><td>Agent de maîtrise · 7e cat.</td><td>9</td></tr>
+            <tr><td><span class="code">EXP-01</span></td><td>Agent d'exploitation</td><td>Employé · 4e cat.</td><td>61</td></tr></tbody></table></div></div>
+        </div>
+        <p style="margin:0;font-size:13px;color:var(--mute)">Autres référentiels : catégories et échelons de la convention collective, motifs d'absence, jours fériés, banques, centres de coûts.</p>
+      </section>
+
+      <section class="scr" id="contrat" hidden>
+        <div class="head"><div><h2 data-i18n="h-con">Contrat de travail</h2><p>Marie Ngo Bassa · MAT-00418</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec"><svg class="ic"><use href="#i-download"/></svg>Contrat en PDF</button><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Nouvel avenant</button></div></div>
+        <div class="g2">
+          <div class="card"><h3>Contrat en vigueur <span class="tag t-ok">CDI · actif</span></h3><dl class="kv">
+            <div><dt>Type</dt><dd>Contrat à durée indéterminée</dd></div><div><dt>Depuis</dt><dd>1er mars 2021 (CDD du 1er mars 2020)</dd></div>
+            <div><dt>Emploi</dt><dd>Chargé de clientèle senior · COM-03</dd></div><div><dt>Catégorie</dt><dd>Cadre, 10e catégorie, échelon B</dd></div>
+            <div><dt>Salaire de base</dt><dd class="mono">650 000 XAF</dd></div><div><dt>Temps de travail</dt><dd>40 h par semaine</dd></div>
+            <div><dt>Établissement</dt><dd>Agence Akwa, Douala</dd></div><div><dt>Préavis</dt><dd>3 mois</dd></div>
+          </dl></div>
+          <div class="card"><h3>Échéances et alertes</h3>
+            <div class="li"><span class="tag t-ok">OK</span><div class="x"><b>Période d'essai</b><span>Terminée le 31 mai 2020</span></div></div>
+            <div class="li"><span class="tag t-w">2027</span><div class="x"><b>Révision du salaire</b><span>Prévue au 1er janvier 2027 · rappel 30 j avant</span></div></div>
+            <div class="li"><span class="tag t-i">Info</span><div class="x"><b>Visite médicale annuelle</b><span>Le 15 février 2027</span></div></div>
+          </div>
+        </div>
+        <div class="card" style="padding:0"><h3 style="padding:14px 16px 0">Avenants et historique</h3><div class="scroll"><table class="t"><thead><tr><th>N°</th><th>Date d'effet</th><th>Objet</th><th class="hide-s">Changement</th><th>Signature</th></tr></thead><tbody>
+          <tr><td>3</td><td>01/01/2024</td><td>Promotion</td><td class="hide-s diff"><del>COM-02</del> → <ins>COM-03</ins>, <del>520 000</del> → <ins>650 000</ins></td><td><span class="tag t-ok">Signé des deux parties</span></td></tr>
+          <tr><td>2</td><td>01/07/2022</td><td>Mutation</td><td class="hide-s diff"><del>Siège</del> → <ins>Agence Akwa</ins></td><td><span class="tag t-ok">Signé</span></td></tr>
+          <tr><td>1</td><td>01/03/2021</td><td>Passage en CDI</td><td class="hide-s diff"><del>CDD</del> → <ins>CDI</ins></td><td><span class="tag t-ok">Signé</span></td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="scr" id="documents" hidden>
+        <div class="head"><div><h2 data-i18n="h-doc">Documents de l'employé</h2><p>Marie Ngo Bassa · classés, versionnés et visibles selon les droits de chacun</p></div><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Ajouter un document</button></div>
+        <div class="g2" style="grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)">
+          <div class="card" style="padding:8px"><div class="fold on">Contrats et avenants<span>4</span></div><div class="fold">Pièces d'identité<span>2</span></div><div class="fold">Diplômes et certificats<span>3</span></div><div class="fold">Attestations<span>2</span></div><div class="fold">Bulletins de paie<span>80</span></div><div class="fold">Évaluations<span>3</span></div><div class="fold">Médical (accès restreint)<span>1</span></div></div>
+          <div class="card" style="padding:0"><div class="scroll"><table class="t"><thead><tr><th>Document</th><th>Version</th><th class="hide-s">Ajouté par</th><th>Validité</th><th></th></tr></thead><tbody>
+            <tr><td><b>Avenant n° 3 · promotion</b><br><span style="font-size:12.5px;color:var(--mute)">PDF · signé électroniquement</span></td><td>v2</td><td class="hide-s">Aïcha Kamga</td><td>–</td><td><button class="btn sec sm">Ouvrir</button></td></tr>
+            <tr><td><b>Avenant n° 2 · mutation</b><br><span style="font-size:12.5px;color:var(--mute)">PDF</span></td><td>v1</td><td class="hide-s">Brigitte Ewane</td><td>–</td><td><button class="btn sec sm">Ouvrir</button></td></tr>
+            <tr><td><b>Contrat CDI</b><br><span style="font-size:12.5px;color:var(--mute)">PDF · scanné</span></td><td>v1</td><td class="hide-s">Brigitte Ewane</td><td>–</td><td><button class="btn sec sm">Ouvrir</button></td></tr>
+            <tr><td><b>Carte nationale d'identité</b><br><span style="font-size:12.5px;color:var(--mute)">Dossier Pièces d'identité</span></td><td>v2</td><td class="hide-s">Marie Ngo Bassa</td><td><span class="tag t-w">Expire le 12/02/2027</span></td><td><button class="btn sec sm">Ouvrir</button></td></tr></tbody></table></div>
+            <div style="padding:12px 16px 16px"><div class="drop">Dépose un fichier ici ou clique pour choisir · PDF, JPG, PNG · 20 Mo max</div></div></div>
+        </div>
+      </section>
+
+      <section class="scr" id="roles" hidden>
+        <div class="head"><div><h2 data-i18n="h-roles">Rôles et accès</h2><p>Droits par profil, par module et par périmètre. Un manager ne voit que son équipe, un employé que lui-même.</p></div><button class="btn"><svg class="ic"><use href="#i-plus"/></svg>Nouveau rôle</button></div>
+        <div class="card" style="padding:0"><div class="scroll"><table class="t" style="min-width:820px"><thead><tr><th>Rôle</th><th>Périmètre</th><th>Personnel</th><th>Contrats</th><th>Temps et congés</th><th>Paie</th><th>Rapports</th><th>Paramètres</th><th>Utilisateurs</th></tr></thead><tbody id="matrix"></tbody></table></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;padding:10px 16px 14px;font-size:12.5px;color:var(--mute)"><span class="lv l0">Aucun</span><span class="lv l1">Lecture</span><span class="lv l2">Écriture</span><span class="lv l3">Validation</span></div></div>
+        <div class="g2">
+          <div class="card"><h3>Sécurité de connexion</h3>
+            <div class="li"><div class="x"><b>Double authentification obligatoire</b><span>Pour les rôles RH, paie et administrateur</span></div><button class="tg on" aria-label="Double authentification"></button></div>
+            <div class="li"><div class="x"><b>Mots de passe</b><span>12 caractères minimum, changement tous les 180 jours</span></div><button class="tg on" aria-label="Règles de mot de passe"></button></div>
+            <div class="li"><div class="x"><b>Déconnexion automatique</b><span>Après 30 minutes d'inactivité</span></div><button class="tg on" aria-label="Déconnexion automatique"></button></div>
+            <div class="li"><div class="x"><b>Connexion unique (SSO)</b><span>Avec Keycloak, sur serveur VPS</span></div><span class="tag t-i">Plus tard</span></div>
+          </div>
+          <div class="card"><h3>Données sensibles</h3><p style="margin:0 0 10px;font-size:13px;color:var(--mute)">Salaires, numéros CNPS et NIU, et dossiers médicaux sont chiffrés en base et masqués pour les rôles sans droit Paie.</p>
+            <div class="li"><div class="x"><b>Manager</b><span>Voit le poste et les absences de son équipe, jamais les salaires</span></div></div>
+            <div class="li"><div class="x"><b>Employé</b><span>Voit et télécharge uniquement ses propres documents</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scr" id="audit" hidden>
+        <div class="head"><div><h2 data-i18n="h-audit">Journal d'audit</h2><p>Chaque action est enregistrée : qui, quand, quoi, avant et après. Le journal ne peut pas être modifié.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="sel" aria-label="Module"><option>Tous les modules</option><option>Paie</option><option>Contrats</option></select><select class="sel" aria-label="Période"><option>7 derniers jours</option></select><button class="btn sec"><svg class="ic"><use href="#i-download"/></svg>Exporter</button></div></div>
+        <div class="card" style="padding:0"><div class="scroll"><table class="t" style="min-width:760px"><thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Objet</th><th>Avant → après</th><th class="hide-s">Adresse IP</th></tr></thead><tbody>
+          <tr><td class="mono">04/12 18:40</td><td>Brigitte Ewane</td><td><span class="tag t-w">Modification</span></td><td>Variable de paie · Joël Mbarga</td><td class="diff">Heures sup. <del>4</del> → <ins>6</ins></td><td class="hide-s mono">41.202.x.x</td></tr>
+          <tr><td class="mono">04/12 17:05</td><td>Aïcha Kamga</td><td><span class="tag t-ok">Validation</span></td><td>Congé · Fadimatou Abba</td><td class="diff">Statut <del>en attente</del> → <ins>validé</ins></td><td class="hide-s mono">41.202.x.x</td></tr>
+          <tr><td class="mono">04/12 15:22</td><td>Aïcha Kamga</td><td><span class="tag t-i">Consultation</span></td><td>Bulletin nov. · Marie Ngo Bassa</td><td>–</td><td class="hide-s mono">41.202.x.x</td></tr>
+          <tr><td class="mono">04/12 10:13</td><td>Système</td><td><span class="tag t-b">Connexion refusée</span></td><td>Compte p.etoundi</td><td>3 mots de passe erronés, compte bloqué 15 min</td><td class="hide-s mono">102.244.x.x</td></tr>
+          <tr><td class="mono">03/12 16:48</td><td>Samuel Nkodo</td><td><span class="tag t-w">Modification</span></td><td>Rubrique 1200 · logement</td><td class="diff">Plafond <del>75 000</del> → <ins>80 000</ins></td><td class="hide-s mono">41.202.x.x</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="scr" id="espace-employe" hidden>
+        <div class="head"><div><h2 data-i18n="h-me">Bonjour Marie</h2><p>Ton espace personnel · aussi disponible dans l'appli mobile</p></div></div>
+        <div class="g4">
+          <div class="card kpi"><div class="t">Solde de congés<i><svg class="ic"><use href="#i-cal"/></svg></i></div><b>18,5 j</b><small>dont 8 j demandés pour décembre</small></div>
+          <div class="card kpi"><div class="t">Dernier bulletin<i><svg class="ic"><use href="#i-wallet"/></svg></i></div><b>Novembre</b><small><a href="#bulletin" style="color:var(--pri)">Télécharger le PDF</a></small></div>
+          <div class="card kpi"><div class="t">Cette semaine<i><svg class="ic"><use href="#i-clock"/></svg></i></div><b>40 h</b><small>feuille de temps à soumettre</small></div>
+          <div class="card kpi"><div class="t">Mes demandes<i><svg class="ic"><use href="#i-flow"/></svg></i></div><b>1</b><small>congé en attente du manager</small></div>
+        </div>
+        <div class="g3">
+          <a class="qa" href="#conge" style="text-decoration:none"><i><svg class="ic"><use href="#i-cal"/></svg></i><b>Demander un congé</b><span>Ton solde se met à jour seul</span></a>
+          <button class="qa"><i><svg class="ic"><use href="#i-file"/></svg></i><b>Attestation de travail</b><span>Générée tout de suite en PDF</span></button>
+          <a class="qa" href="#cv" style="text-decoration:none"><i><svg class="ic"><use href="#i-cv"/></svg></i><b>Mettre à jour mon CV</b><span>Compétences, diplômes, langues</span></a>
+        </div>
+        <div class="g2">
+          <div class="card"><h3>Mon planning</h3><div class="li"><span class="tag t-i">Lun 7</span><div class="x"><b>Matin · 7 h à 15 h</b><span>Agence Akwa</span></div></div><div class="li"><span class="tag t-ok">Mer 9</span><div class="x"><b>Formation · produits PME</b><span>Siège, salle 2</span></div></div><div class="li"><span class="tag t-w">21 déc.</span><div class="x"><b>Début de congé</b><span>Jusqu'au 31 décembre</span></div></div></div>
+          <div class="card"><h3>Mes informations <a href="#fiche-employe">Modifier</a></h3><dl class="kv"><div><dt>Téléphone</dt><dd>+237 6 55 01 23 45</dd></div><div><dt>Banque</dt><dd>Banque Exemple</dd></div><div><dt>Manager</dt><dd>Paul Etoundi</dd></div><div><dt>Pièce d'identité</dt><dd><span class="tag t-w">Expire en février</span></dd></div></dl></div>
+        </div>
+      </section>
+
+      <section class="scr" id="manager" hidden>
+        <div class="head"><div><h2 data-i18n="h-mgr">Mon équipe</h2><p>Paul Etoundi · Agence Akwa · 24 personnes</p></div><a class="btn sec" href="#presence">Voir le planning</a></div>
+        <div class="g4">
+          <div class="card kpi"><div class="t">Présents aujourd'hui</div><b>21 / 24</b><small>1 congé · 1 formation · 1 retard</small></div>
+          <div class="card kpi"><div class="t">À valider</div><b>4</b><small><span class="dn">dont 1 depuis plus de 48 h</span></small></div>
+          <div class="card kpi"><div class="t">Absentéisme du mois</div><b>2,1 %</b><small>entreprise : 3,4 %</small></div>
+          <div class="card kpi"><div class="t">Heures sup. du mois</div><b>18 h</b><small>budget : 30 h</small></div>
+        </div>
+        <div class="g2">
+          <div class="card"><h3>À valider</h3>
+            <div class="li"><span class="av" style="background:#d9e6f5">MN</span><div class="x"><b>Marie Ngo Bassa · congé</b><span>21 au 31 déc. · 8 j · solde après : 10,5 j</span></div><button class="btn sm">Valider</button></div>
+            <div class="li"><span class="av" style="background:#fdf1e2">JM</span><div class="x"><b>Joël Mbarga · heures sup.</b><span>6 h, semaine du 30 nov.</span></div><button class="btn sm">Valider</button></div>
+            <div class="li"><span class="av" style="background:#e4f3ec">ST</span><div class="x"><b>Serge Tchoumi · feuille de temps</b><span>40 h · rien à signaler</span></div><button class="btn sm">Valider</button></div>
+            <div class="li"><span class="av" style="background:#f5e1e1">BE</span><div class="x"><b>Brigitte Ewane · absence à justifier</b><span>Aujourd'hui · relance envoyée</span></div><button class="btn sec sm">Relancer</button></div>
+          </div>
+          <div class="card"><h3>Congés de l'équipe en décembre</h3><div id="teamCal"></div><p style="margin:10px 0 0;font-size:12.5px;color:var(--mute)">Alerte si plus de 3 personnes absentes le même jour.</p></div>
+        </div>
+      </section>
+
+      <section class="scr" id="notifications" hidden>
+        <div class="head"><div><h2 data-i18n="h-notif">Notifications</h2><p>Échéances, validations et seuils, envoyés à la bonne personne.</p></div><button class="btn sec">Tout marquer comme lu</button></div>
+        <div class="g2">
+          <div class="card"><div class="filters" style="margin-bottom:10px"><span class="tag t-i">Tout · 4 non lues</span><span class="pill">Validations</span><span class="pill">Échéances</span><span class="pill">Paie</span><span class="pill">Système</span></div>
+            <div class="nt"><span class="u"></span><div><b>3 demandes de congé attendent ta validation</b><span>Dont celle de Fadimatou Abba depuis 2 jours</span></div><small>il y a 10 min</small></div>
+            <div class="nt"><span class="u"></span><div><b>Fin de CDD dans 3 jours · Joël Mbarga</b><span>Renouveler ou clôturer avant le 7 déc.</span></div><small>9 h 00</small></div>
+            <div class="nt"><span class="u"></span><div><b>3 anomalies dans la paie de décembre</b><span>Écart de plus de 10 % avec novembre</span></div><small>8 h 30</small></div>
+            <div class="nt"><span class="u"></span><div><b>Déclaration CNPS à déposer avant le 15 déc.</b><span>Le fichier est prêt</span></div><small>hier</small></div>
+            <div class="nt"><span class="u r"></span><div><b>Avenant signé · Serge Tchoumi</b><span>Ajouté à ses documents</span></div><small>03/12</small></div>
+          </div>
+          <div class="card"><h3>Mes préférences</h3><div class="scroll"><table class="t"><thead><tr><th>Type</th><th>Appli</th><th>E-mail</th><th>SMS</th></tr></thead><tbody id="prefs"></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section class="scr" id="echanges" hidden>
+        <div class="head"><div><h2 data-i18n="h-io">Imports et exports</h2><p>Échanges avec la banque, la comptabilité, la CNPS et les autres outils, sans ressaisie.</p></div></div>
+        <div class="g3">
+          <div class="card"><h3>Virement des salaires</h3><p style="margin:0 0 12px;font-size:13px;color:var(--mute)">Fichier au format de ta banque, prêt à charger dans la banque en ligne.</p><div class="li"><div class="x"><b>Novembre 2026</b><span>248 virements · 159,8 M XAF</span></div><button class="btn sm">Générer</button></div></div>
+          <div class="card"><h3>Écritures comptables</h3><p style="margin:0 0 12px;font-size:13px;color:var(--mute)">Journal de paie selon le plan SYSCOHADA, export Excel ou format de ton logiciel.</p><div class="li"><div class="x"><b>Novembre 2026</b><span>36 lignes · équilibré</span></div><button class="btn sm">Exporter</button></div></div>
+          <div class="card"><h3>Déclarations</h3><p style="margin:0 0 12px;font-size:13px;color:var(--mute)">DIPE et état CNPS du mois, générés par le pack Cameroun.</p><div class="li"><div class="x"><b>Novembre 2026</b><span>À déposer avant le 15 déc.</span></div><button class="btn sm">Générer</button></div></div>
+        </div>
+        <div class="g2">
+          <div class="card" style="padding:0"><h3 style="padding:14px 16px 0">Correspondance rubriques et comptes</h3><div class="scroll"><table class="t"><thead><tr><th>Rubrique</th><th>Compte débit</th><th>Compte crédit</th></tr></thead><tbody>
+            <tr><td>Salaires et primes</td><td class="mono">661</td><td class="mono">422</td></tr><tr><td>CNPS (part salarié)</td><td class="mono">422</td><td class="mono">431</td></tr><tr><td>CNPS (part patronale)</td><td class="mono">664</td><td class="mono">431</td></tr><tr><td>IRPP et CAC retenus</td><td class="mono">422</td><td class="mono">447</td></tr><tr><td>Avances sur salaire</td><td class="mono">422</td><td class="mono">421</td></tr></tbody></table></div><p style="margin:0;padding:10px 16px 14px;font-size:12.5px;color:var(--mute)">Comptes d'exemple, à valider avec le comptable de chaque client.</p></div>
+          <div class="card"><h3>Imports</h3><div class="drop" style="margin-bottom:12px">Dépose un fichier Excel ou CSV · un modèle est fourni pour chaque import</div>
+            <div class="li"><span class="tag t-ok">OK</span><div class="x"><b>Employés · reprise initiale</b><span>248 lignes · 0 erreur · 02/12</span></div></div>
+            <div class="li"><span class="tag t-w">2 erreurs</span><div class="x"><b>Variables de paie de décembre</b><span>Ligne 14 et 87 : matricule inconnu</span></div></div>
+            <div class="li"><span class="tag t-i">Auto</span><div class="x"><b>Pointages des badgeuses</b><span>Toutes les heures · dernier à 18 h 00</span></div></div></div>
+        </div>
+      </section>
+
+      <section class="scr" id="conge" hidden>
+        <div class="head"><div><h2 data-i18n="h-leave">Demander un congé</h2><p>La demande part à ton manager, puis aux RH.</p></div></div>
+        <div class="g2">
+          <div class="card"><div class="form">
+            <div class="field full"><label for="ltype">Type de congé</label><select id="ltype"><option>Congé annuel</option><option>Permission exceptionnelle</option><option>Congé maladie</option><option>Congé maternité</option></select></div>
+            <div class="field"><label for="d1">Du</label><input type="date" id="d1" value="2026-12-21"></div>
+            <div class="field"><label for="d2">Au (inclus)</label><input type="date" id="d2" value="2026-12-31"></div>
+            <div class="field full"><label for="lmsg">Commentaire (facultatif)</label><textarea id="lmsg" rows="2">Fêtes de fin d'année en famille à Kribi.</textarea></div>
+            <div class="full sum"><div><small>Solde actuel</small><b>18,5 j</b></div><div><small>Jours ouvrés demandés</small><b id="ask">9 j</b></div><div><small>Solde après</small><b id="after">9,5 j</b></div></div>
+            <p id="warn" class="full" style="margin:0;font-size:13px;color:var(--mute)">Le 25 décembre est férié et n'est pas décompté.</p>
+            <div class="full" style="display:flex;gap:8px;justify-content:flex-end"><button class="btn sec">Annuler</button><button class="btn" id="send" data-i18n="send">Envoyer la demande</button></div>
+          </div></div>
+          <div class="card"><h3>Circuit de validation</h3><ol class="flow" id="flow"></ol></div>
+        </div>
+      </section>
+
+      <section class="scr" id="bulletin" hidden>
+        <div class="head"><div><h2 data-i18n="h-slip">Bulletin de paie</h2><p>Novembre 2026 · Marie Ngo Bassa</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="sel" aria-label="Modèle de bulletin"><option>Modèle : Standard Cameroun</option><option>Modèle : Détaillé avec cumuls</option><option>Modèle : Bilingue FR / EN</option></select><button class="btn sec">Envoyer par e-mail</button><button class="btn"><svg class="ic"><use href="#i-download"/></svg>PDF</button></div></div>
+        <div class="slip">
+          <div class="top"><div><h4>SOCIÉTÉ EXEMPLE SA</h4><p>Douala, Cameroun · N° employeur CNPS 000-0000000-X</p></div><div style="text-align:right"><h4>BULLETIN DE PAIE</h4><p>Période du 01/11/2026 au 30/11/2026</p></div></div>
+          <div class="ids"><div><small>Matricule</small><span class="mono">MAT-00418</span></div><div><small>Catégorie</small>Cadre, 10e cat. éch. B</div><div><small>Ancienneté</small>6 ans 8 mois</div><div><small>Mode de paiement</small>Virement</div></div>
+          <div class="scroll"><table><thead><tr><th>Rubrique</th><th class="n">Base</th><th class="n">Taux</th><th class="n">Gain</th><th class="n">Retenue</th></tr></thead><tbody id="slip"></tbody></table></div>
+          <div class="ids" style="margin:14px 0 0" id="bases"></div>
+          <div class="net"><span>Net à payer</span><b id="net"></b></div>
+          <p style="font-size:12px;color:var(--mute);margin:10px 0 0">Maquette : montants et taux d'illustration, les règles officielles du Cameroun seront vérifiées en phase 4.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+  <p class="note">Données d'exemple : personnes, entreprise, numéros et montants fictifs.</p>
+</div></section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7h18v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 7l2-3h14l2 3M16 13.5h2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16M21 21l-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M12 6v6l4 2"/></symbol>
+  <symbol id="i-cv" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0M7 15c.5-1.5 1.5-2 2.5-2s2 .5 2.5 2M14 9h3M14 12h3M14 15h3"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><path d="M4 2h16v20H4zM8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></symbol>
+  <symbol id="i-formula" viewBox="0 0 24 24"><path d="M18 4H8l5 8-5 8h10M4 9h2M4 15h2"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><path d="M6 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6M18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
+  <symbol id="i-badge" viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 2h6v4H9zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4M8.5 18c.6-1.6 2-2.4 3.5-2.4s2.9.8 3.5 2.4"/></symbol>
+  <symbol id="i-org" viewBox="0 0 24 24"><path d="M9 2h6v5H9zM3 17h6v5H3zM15 17h6v5h-6zM12 7v5M6 17v-5h12v5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
+
+<script>
+{
+  const screens = [
+    ['installation','Installation','i-globe'],['tableau-de-bord','Tableau de bord','i-home'],['personnel','Personnel','i-users'],
+    ['fiche-employe','Fiche employé','i-user'],['cv','CV','i-cv'],['feuille-de-temps','Feuille de temps','i-clock'],['conge','Demande de congé','i-cal'],['bulletin','Bulletin de paie','i-wallet'],['simulation','Simulation de paie','i-sim'],['rubriques','Rubriques de paie','i-formula'],['circuits','Circuits de validation','i-flow'],['presence','Présence et planning','i-badge'],['organisation','Organigramme','i-org'],['contrat','Contrat','i-file'],['documents','Documents','i-folder'],['roles','Rôles et accès','i-lock'],['audit','Journal d\'audit','i-list'],['espace-employe','Espace employé','i-user'],['manager','Espace manager','i-users'],['notifications','Notifications','i-bell'],['echanges','Imports et exports','i-swap']];
+  const ic = id => `<svg class="ic"><use href="#${id}"/></svg>`;
+  document.getElementById('tabs').innerHTML = screens.map(s => `<a href="#${s[0]}" data-s="${s[0]}">${s[1]}</a>`).join('');
+  const nav = [['Pilotage'],['tableau-de-bord','Tableau de bord','i-home'],['manager','Mon équipe','i-users'],['espace-employe','Mon espace','i-user'],['notifications','Notifications','i-bell',4],['rapports','Rapports','i-chart'],['Personnel'],['personnel','Employés','i-users'],['contrat','Contrats','i-file'],['documents','Documents','i-folder'],['presence','Présence et planning','i-badge'],['feuille-de-temps','Feuilles de temps','i-clock'],['cv','CV et compétences','i-cv'],['conge','Congés et absences','i-cal',3],['Paie'],['bulletin','Paie et bulletins','i-wallet'],['simulation','Simulation','i-sim'],['rubriques','Rubriques','i-formula'],['Configuration'],['circuits','Circuits de validation','i-flow'],['organisation','Organigramme','i-org'],['roles','Rôles et accès','i-lock'],['audit','Journal d\'audit','i-list'],['echanges','Imports et exports','i-swap'],['installation','Paramètres','i-set']];
+  document.getElementById('side').innerHTML = `<div class="brand"><i>SE</i><div>Société Exemple<small>RH Soft</small></div></div>` +
+    nav.map(n => n.length === 1 ? `<div class="grp">${n[0]}</div>` : `<a href="#${n[0]}" data-s="${n[0]}">${ic(n[2])}${n[1]}${n[3] ? `<span class="n">${n[3]}</span>` : ''}</a>`).join('') +
+    `<div class="me"><span class="av" style="background:#3ecf8e">AK</span><div>Aïcha Kamga<span>Responsable RH</span></div></div>`;
+  const show = () => {
+    let h = location.hash.slice(1);
+    if (!screens.some(s => s[0] === h)) h = 'tableau-de-bord';
+    screens.forEach(s => { document.getElementById(s[0]).hidden = s[0] !== h; });
+    document.querySelectorAll('[data-s]').forEach(a => a.classList.toggle('on', a.dataset.s === h));
+  };
+  addEventListener('hashchange', show); show();
+
+  const tints = ['#d9e6f5','#e4f3ec','#fdf1e2','#ece6f7','#f5e1e1','#e0f0f4'];
+  const reqs = [['Marie Ngo Bassa','Congé annuel · 21 au 31 déc. · 8 j'],['Paul Etoundi','Permission · 8 déc. · 1 j'],['Fadimatou Abba','Congé maladie · 7 au 11 déc. · 5 j']];
+  const ini = n => n.split(' ').map(w => w[0]).slice(0, 2).join('');
+  const rbox = document.getElementById('reqs');
+  const drawReqs = () => { rbox.innerHTML = reqs.map((r, k) => `<div class="li"><span class="av" style="background:${tints.at(k)}">${ini(r[0])}</span><div class="x"><b>${r[0]}</b><span>${r[1]}</span></div>${r[2] ? `<span class="tag t-ok">${r[2]}</span>` : `<button class="btn sec sm" data-k="${k}" data-v="Refusé">Refuser</button><button class="btn sm" data-k="${k}" data-v="Validé">Valider</button>`}</div>`).join(''); };
+  rbox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; reqs[+b.dataset.k][2] = b.dataset.v; drawReqs(); });
+  drawReqs();
+  const dirs = [['Exploitation',92],['Commercial',61],['Finance',38],['Informatique',35],['Ressources humaines',22]];
+  document.getElementById('dirs').innerHTML = dirs.map(d => `<div class="hb"><span>${d[0]}</span><div><i style="width:${d[1] / 92 * 100}%"></i></div><span>${d[1]}</span></div>`).join('');
+
+  const staff = [['Marie Ngo Bassa','Chargée de clientèle senior','MAT-00418','Commercial','CDI','03/2020','Actif'],['Paul Etoundi','Chef d\'agence','MAT-00122','Commercial','CDI','09/2014','Actif'],['Joël Mbarga','Technicien réseau','MAT-00731','Informatique','CDD','12/2025','Fin le 7 déc.'],['Fadimatou Abba','Comptable','MAT-00559','Finance','CDI','02/2022','En congé'],['Serge Tchoumi','Agent d\'exploitation','MAT-00806','Exploitation','Essai','09/2026','Essai'],['Brigitte Ewane','Gestionnaire paie','MAT-00305','Ressources humaines','CDI','06/2017','Actif']];
+  const st = {'Actif':'t-ok','En congé':'t-i','Essai':'t-i'};
+  document.getElementById('staff').innerHTML = staff.map((p, k) => `<tr><td><div class="who"><span class="av" style="background:${tints.at(k)}">${ini(p[0])}</span><div><b>${p[0]}</b><span>${p[1]}</span></div></div></td><td class="mono">${p[2]}</td><td class="hide-s">${p[3]}</td><td><span class="tag ${p[4] === 'CDI' ? 't-ok' : 't-w'}">${p[4]}</span></td><td class="hide-s">${p[5]}</td><td><span class="tag ${st[p[6]] || 't-w'}">${p[6]}</span></td></tr>`).join('');
+
+  const countries = [['Cameroun','XAF · pack 2026.1',['#007a5e','#ce1126','#fcd116'],1],['Sénégal','XOF · prochain pack',['#00853f','#fdef42','#e31b23'],0],['Côte d\'Ivoire','XOF · prochain pack',['#f77f00','#ffffff','#009e60'],0],['Gabon','XAF · à venir',['#009e60','#fcd116','#3a75c4'],0]];
+  document.getElementById('countries').innerHTML = countries.map(c => `<button class="opt${c[3] ? ' on' : ''}"${c[3] ? '' : ' disabled'}><span class="flag">${c[2].map(x => `<i style="background:${x}"></i>`).join('')}</span><b>${c[0]}</b><span>${c[1]}</span></button>`).join('');
+  document.getElementById('pack').innerHTML = `<h3>Pack Cameroun 2026.1 <span class="tag t-ok">${ic('i-check').replace('class="ic"','class="ic" style="width:12px;height:12px;vertical-align:-1px"')} Tests validés</span></h3><div class="g3" style="gap:10px;font-size:13px"><div><b>Cotisations</b><br><span style="color:var(--mute)">CNPS, Crédit Foncier, FNE</span></div><div><b>Impôts et taxes</b><br><span style="color:var(--mute)">IRPP, CAC, RAV, TDL</span></div><div><b>Déclarations</b><br><span style="color:var(--mute)">DIPE, état CNPS, fichier de virement</span></div></div>`;
+
+  const acts = [['Clientèle agence Akwa','Portefeuille PME','#0f2a4a',[7,4,8,8,6,0,0]],['Formation des conseillers','Projet interne','#0b7a52',[1,0,0,0,2,0,0]],['Réunions d\'équipe','Interne','#7c9cc4',[0,0,0,0,0,0,0]],['Permission','Absence validée','#e0a85a',[0,4,0,0,0,0,0]]];
+  const tsBody = document.getElementById('tsBody');
+  tsBody.innerHTML = acts.map((a, r) => `<tr><td><b>${a[0]}</b><span>${a[1]}</span></td>${a[3].map((h, d) => `<td${d > 4 ? ' class="we"' : ''}><input type="number" min="0" max="24" step="0.5" id="ts-${r}-${d}" aria-label="${a[0]}, jour ${d + 1}" value="${h || ''}"${r === 3 ? ' readonly' : ''}></td>`).join('')}<td class="rt" id="tr-${r}"></td></tr>`).join('') + `<tr class="tot"><td>Total du jour</td>${[0,1,2,3,4,5,6].map(d => `<td id="td-${d}"></td>`).join('')}<td id="tall"></td></tr>`;
+  const tsCalc = () => {
+    acts.forEach((a, r) => a[3] = a[3].map((_, d) => +document.getElementById(`ts-${r}-${d}`).value || 0));
+    let all = 0;
+    [0,1,2,3,4,5,6].forEach(d => { const t = acts.reduce((s, a) => s + a[3].at(d), 0); all += t; const c = document.getElementById(`td-${d}`); c.textContent = t ? `${t} h` : ''; c.className = t > 8 ? 'over' : ''; });
+    acts.forEach((a, r) => { document.getElementById(`tr-${r}`).textContent = `${a[3].reduce((s, h) => s + h, 0)} h`; });
+    document.getElementById('tall').textContent = `${all} h`;
+    document.getElementById('tsTot').textContent = `${all} h`;
+    document.getElementById('tsOver').textContent = `${Math.max(0, all - 40)} h`;
+    document.getElementById('tsMeter').innerHTML = acts.map(a => { const t = a[3].reduce((s, h) => s + h, 0); return t ? `<i style="width:${t / all * 100}%;background:${a[2]}"></i>` : ''; }).join('');
+    document.getElementById('tsLeg').innerHTML = acts.map(a => `<span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${a[2]};margin-right:5px"></i>${a[0]} ${a[3].reduce((s, h) => s + h, 0)} h</span>`).join('');
+  };
+  tsBody.addEventListener('input', tsCalc); tsCalc();
+  document.getElementById('tsSend').addEventListener('click', e => { e.currentTarget.textContent = 'Soumise'; document.getElementById('tsStat').innerHTML = '<span class="tag t-i">En validation</span>'; });
+  const skills = [['Relation client',95],['Analyse crédit PME',80],['Négociation',75],['Excel',70],['Encadrement',60]];
+  document.getElementById('skills').innerHTML = skills.map(k => `<div class="sk"><span>${k[0]}</span><div><i style="width:${k[1]}%"></i></div></div>`).join('');
+
+  const hol = ['2026-12-25'];
+  const d1 = document.getElementById('d1'), d2 = document.getElementById('d2');
+  const calc = () => {
+    const a = new Date(d1.value + 'T12:00'), b = new Date(d2.value + 'T12:00');
+    let n = 0, hit = [];
+    for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
+      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      if (d.getDay() === 0 || d.getDay() === 6) continue;
+      if (hol.includes(k)) { hit.push(k); continue; }
+      n++;
+    }
+    const left = 18.5 - n;
+    document.getElementById('ask').textContent = isNaN(n) ? '–' : `${n} j`;
+    const af = document.getElementById('after');
+    af.textContent = `${String(left).replace('.', ',')} j`;
+    af.style.color = left < 0 ? 'var(--bad)' : '';
+    document.getElementById('warn').textContent = b < a ? 'La date de fin est avant la date de début.' : left < 0 ? 'Solde insuffisant : la demande sera signalée aux RH.' : hit.length ? 'Le 25 décembre est férié et n\'est pas décompté.' : 'Samedis et dimanches ne sont pas décomptés.';
+  };
+  d1.addEventListener('input', calc); d2.addEventListener('input', calc); calc();
+  const flowEl = document.getElementById('flow');
+  let sent = false;
+  const drawFlow = () => {
+    const f = [['Marie Ngo Bassa','Demande créée', sent ? 'd' : 'c', sent ? 'aujourd\'hui, 18 h 52' : 'brouillon'],['Paul Etoundi, manager','Validation du manager', sent ? 'c' : '', sent ? 'en attente · rappel dans 48 h' : 'après envoi'],['Service RH','Contrôle du solde et du planning','', 'après le manager'],['Paie','Prise en compte automatique','', 'paie de décembre']];
+    flowEl.innerHTML = f.map((s, k) => `<li><span class="dot ${s[2]}">${s[2] === 'd' ? ic('i-check') : k + 1}</span><div><b>${s[1]}</b><span>${s[0]} · ${s[3]}</span></div></li>`).join('');
+  };
+  document.getElementById('send').addEventListener('click', () => { sent = true; drawFlow(); document.getElementById('send').textContent = 'Demande envoyée'; });
+  drawFlow();
+
+  const fmt = n => n ? Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ') : '';
+  // Moteur de paie d'illustration (pack Cameroun, taux à vérifier en phase 4)
+  const irppMensuel = (fiscal, cnps) => {
+    let a = (fiscal * 0.7 - cnps) * 12 - 500000, t = 0;
+    const tr = [[2000000, .10], [1000000, .15], [2000000, .25], [Infinity, .35]];
+    for (const [w, r] of tr) { const x = Math.max(0, Math.min(a, w)); t += x * r; a -= x; if (a <= 0) break; }
+    return t / 12;
+  };
+  const payroll = g => {
+    const brut = g.reduce((s, x) => s + x.v, 0);
+    const fiscal = g.filter(x => x.imp).reduce((s, x) => s + x.v, 0);
+    const cotis = Math.min(fiscal, 750000);
+    const cnps = cotis * .042, cfc = fiscal * .01, irpp = irppMensuel(fiscal, cnps), cac = irpp * .1;
+    const rav = fiscal > 500000 ? 9750 : fiscal > 300000 ? 5850 : 2600, tdl = fiscal > 500000 ? 2500 : 1500;
+    const ret = [['CNPS pension (salarié)', cotis, '4,2 %', cnps], ['Crédit Foncier (salarié)', fiscal, '1 %', cfc], ['IRPP', fiscal, 'barème', irpp], ['CAC (10 % de l\'IRPP)', irpp, '10 %', cac], ['Redevance audiovisuelle', '', '', rav], ['Taxe de développement local', '', '', tdl]];
+    const pat = cotis * (.042 + .07 + .0175) + fiscal * (.015 + .01);
+    const totRet = ret.reduce((s, r) => s + r[3], 0);
+    return {brut, fiscal, cotis, ret, totRet, net: brut - totRet, pat, cost: brut + pat};
+  };
+  const base = 650000;
+  const gains = [{l: 'Salaire de base', b: base, t: '', v: base, imp: 1}, {l: 'Prime d\'ancienneté', b: base, t: '12 %', v: base * .12, imp: 1}, {l: 'Indemnité de logement', v: 80000, imp: 1}, {l: 'Indemnité de transport (non imposable)', v: 35000, imp: 0}, {l: 'Prime de rendement', v: 50000, imp: 1}, {l: 'Avance sur allocation de congé (21 au 31 déc.)', t: '8 j', v: 196000, imp: 1}];
+  const P = payroll(gains);
+  const others = [['Avance sur salaire', '', '', 50000]];
+  const totRet = P.totRet + 50000;
+  const row = (r, g) => `<tr><td>${r[0]}</td><td class="n">${fmt(r[1])}</td><td class="n">${r[2]}</td><td class="n">${g ? fmt(r[3]) : ''}</td><td class="n">${g ? '' : fmt(r[3])}</td></tr>`;
+  const sumRow = (l, v, col) => `<tr class="s"><td>${l}</td><td class="n"></td><td class="n"></td><td class="n">${col === 3 ? fmt(v) : ''}</td><td class="n">${col === 4 ? fmt(v) : ''}</td></tr>`;
+  document.getElementById('slip').innerHTML = gains.map(x => row([x.l, x.b || '', x.t || '', x.v], 1)).join('') + sumRow('Salaire brut', P.brut, 3) + P.ret.map(r => row(r, 0)).join('') + others.map(r => row(r, 0)).join('') + sumRow('Total des retenues', totRet, 4);
+  document.getElementById('net').textContent = `${fmt(P.brut - totRet)} XAF`;
+  document.getElementById('bases').innerHTML = `<div><small>Brut fiscal (imposable)</small><span class="mono">${fmt(P.fiscal)}</span></div><div><small>Brut cotisable CNPS</small><span class="mono">${fmt(P.cotis)}</span></div><div><small>Cumul brut fiscal 2026</small><span class="mono">${fmt(P.fiscal + 10 * 851000)}</span></div><div><small>Charges patronales</small><span class="mono">${fmt(P.pat)}</span></div>`;
+
+  // Simulation
+  let mode = 'b2n';
+  const $ = id => document.getElementById(id);
+  const simGains = b => [{v: b, imp: 1}, {v: +$('simLog').value || 0, imp: 1}, {v: +$('simTr').value || 0, imp: 0}, {v: +$('simPr').value || 0, imp: 1}];
+  const sim = () => {
+    let b = +$('simBase').value || 0;
+    if (mode === 'n2b') {
+      const target = +$('simNet').value || 0; let lo = 0, hi = 10000000;
+      for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; payroll(simGains(m)).net < target ? lo = m : hi = m; }
+      b = Math.round(hi / 100) * 100;
+    }
+    const R = payroll(simGains(b)), tot = R.net + R.totRet + R.pat;
+    $('simBar').innerHTML = `<i style="width:${R.net / tot * 100}%;background:#0b7a52"></i><i style="width:${R.totRet / tot * 100}%;background:#7c9cc4"></i><i style="width:${R.pat / tot * 100}%;background:#0f2a4a"></i>`;
+    const cur = $('simType').value === 'aug' ? payroll(gains.slice(0, 5)) : null;
+    $('simRes').innerHTML = (mode === 'n2b' ? `<div class="r"><span>Salaire de base nécessaire</span><b>${fmt(b)} XAF</b></div>` : '') +
+      `<div class="r"><span>Salaire brut</span><b>${fmt(R.brut)}</b></div><div class="r"><span>Brut fiscal</span><b>${fmt(R.fiscal)}</b></div><div class="r"><span>Retenues salariales (CNPS, IRPP, CAC, CFC…)</span><b>− ${fmt(R.totRet)}</b></div><div class="r"><span>Charges patronales</span><b>${fmt(R.pat)}</b></div><div class="r"><span>Coût employeur annuel</span><b>${fmt(R.cost * 12)}</b></div>` +
+      (cur ? `<div class="r"><span>Écart de net avec aujourd'hui</span><b class="${R.net >= cur.net ? 'yes' : 'no'}">${R.net >= cur.net ? '+' : '−'} ${fmt(Math.abs(R.net - cur.net)) || 0}</b></div>` : '') +
+      `<div class="r big"><span>Net à payer</span><b>${fmt(R.net)} XAF</b></div>`;
+  };
+  $('simMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; [...$('simMode').children].forEach(x => x.classList.toggle('on', x === b)); $('fBase').hidden = mode === 'n2b'; $('fNet').hidden = mode !== 'n2b'; sim(); });
+  $('simType').addEventListener('change', () => { if ($('simType').value === 'aug') { $('simBase').value = 700000; $('simLog').value = 80000; $('simTr').value = 35000; $('simPr').value = 50000; } else { $('simBase').value = 450000; $('simLog').value = 60000; $('simTr').value = 25000; $('simPr').value = 0; } sim(); });
+  ['simBase', 'simNet', 'simLog', 'simTr', 'simPr'].forEach(id => $(id).addEventListener('input', sim));
+  sim();
+
+  // Rubriques
+  const rubs = [['1000', 'Salaire de base', 'Gain', 1, 1, 'Pack', 'SALAIRE_BASE'], ['1010', 'Prime d\'ancienneté', 'Gain', 1, 1, 'Pack', 'SALAIRE_BASE * TAUX_ANCIENNETE(ANCIENNETE_ANS)'], ['1200', 'Indemnité de logement', 'Gain', 1, 1, 'Entreprise', 'MONTANT_CONTRAT("LOGEMENT")'], ['1300', 'Indemnité de transport', 'Gain', 0, 0, 'Entreprise', 'MIN(MONTANT_CONTRAT("TRANSPORT"); 35000)'], ['1500', 'Avance sur allocation de congé', 'Gain', 1, 1, 'Pack', 'SALAIRE_MOYEN_JOUR * JOURS_CONGE_PRIS'], ['1600', 'Heures supplémentaires', 'Gain', 1, 1, 'Pack', 'TAUX_HORAIRE * HEURES_SUP * 1,2'], ['3000', 'CNPS pension (salarié)', 'Retenue', 0, 0, 'Pack', 'MIN(BRUT_COTISABLE; PLAFOND_CNPS) * 4,2 %'], ['3100', 'Crédit Foncier (salarié)', 'Retenue', 0, 0, 'Pack', 'BRUT_FISCAL * 1 %'], ['3200', 'IRPP', 'Retenue', 0, 0, 'Pack', 'BAREME_IRPP(BRUT_FISCAL * 70 % - CNPS)'], ['3210', 'CAC', 'Retenue', 0, 0, 'Pack', 'IRPP * 10 %'], ['5000', 'Allocations familiales (patronal)', 'Patronale', 0, 0, 'Pack', 'MIN(BRUT_COTISABLE; PLAFOND_CNPS) * 7 %']];
+  const tagT = {Gain: 't-ok', Retenue: 't-w', Patronale: 't-i'};
+  $('rubs').innerHTML = rubs.map((r, k) => `<tr data-k="${k}" style="cursor:pointer"><td><span class="code">${r[0]}</span></td><td>${r[1]}</td><td><span class="tag ${tagT[r[2]]}">${r[2]}</span></td><td class="hide-s ${r[3] ? 'yes' : 'no'}">${r[3] ? 'Oui' : 'Non'}</td><td class="hide-s ${r[4] ? 'yes' : 'no'}">${r[4] ? 'Oui' : 'Non'}</td><td>${r[5] === 'Pack' ? '<span class="tag t-i">Pack pays</span>' : '<span class="tag t-ok">Entreprise</span>'}</td></tr>`).join('');
+  $('rubs').addEventListener('click', e => { const tr = e.target.closest('tr'); if (!tr) return; const r = rubs.at(+tr.dataset.k); $('rubName').textContent = r[1]; $('rubF').value = r[6]; $('rubF').readOnly = r[5] === 'Pack'; });
+
+  // Circuits
+  const wfs = [
+    ['Congé annuel', 'Employés de toutes les directions', [['Manager direct (N+1)', ['Délai 48 h, puis relance', 'Absent : son délégué', 'E-mail + appli']], ['Directeur de la direction (N+2)', ['Seulement si plus de 5 jours', 'Délai 72 h', 'Appli']], ['Responsable RH', ['Contrôle du solde et du planning', 'Délai 24 h', 'E-mail + appli']], ['Paie', ['Automatique : entre dans la paie du mois', 'Notification à l\'employé']]]],
+    ['Permission exceptionnelle', 'Validation rapide', [['Manager direct (N+1)', ['Délai 24 h', 'SMS + appli']], ['Paie', ['Automatique']]]],
+    ['Heures supplémentaires', 'Depuis la feuille de temps', [['Manager direct (N+1)', ['Valide la feuille de temps', 'Délai 48 h']], ['Responsable RH', ['Contrôle du plafond mensuel', 'Puis paie']]]],
+    ['Avenant au contrat', 'Avec signature électronique', [['Responsable RH', ['Prépare l\'avenant']], ['Directeur général', ['Signature électronique']], ['Employé', ['Signature électronique', 'Copie dans ses documents']]]],
+    ['Recrutement', 'Du besoin à l\'offre', [['Manager demandeur', ['Exprime le besoin']], ['Directeur de la direction', ['Valide le budget']], ['Responsable RH', ['Publie l\'offre']], ['Directeur général', ['Si poste cadre']]]]
+  ];
+  const drawWf = k => {
+    $('wfList').innerHTML = wfs.map((w, i) => `<div class="wl${i === k ? ' on' : ''}" data-k="${i}"><div><b>${w[0]}</b><span>${w[1]}</span></div><span>${w[2].length} étapes</span></div>`).join('');
+    $('wfName').textContent = wfs.at(k)[0];
+    $('wfSteps').innerHTML = wfs.at(k)[2].map((st, i) => `<div class="wst"><span class="dot">${i + 1}</span><div class="wbox"><b>${st[0]}</b><div class="meta">${st[1].map(m => `<span>${m}</span>`).join('')}</div></div></div>`).join('');
+  };
+  $('wfList').addEventListener('click', e => { const r = e.target.closest('.wl'); if (r) drawWf(+r.dataset.k); });
+  drawWf(0);
+  const log = [['04/12 18:52', 'Congé · Marie Ngo Bassa', 'Créée', 'Marie Ngo Bassa', '21 au 31 déc., 8 j'], ['04/12 16:10', 'Heures sup. · Joël Mbarga', 'Validée', 'Aïcha Kamga', '6 h, envoyées à la paie'], ['04/12 11:02', 'Permission · Paul Etoundi', 'Relance envoyée', 'Système', 'Délai de 24 h dépassé'], ['03/12 09:45', 'Avenant · Serge Tchoumi', 'Signé', 'Serge Tchoumi', 'Signature électronique'], ['02/12 14:30', 'Congé · Fadimatou Abba', 'Refusée', 'Paul Etoundi', 'Clôture comptable ce jour-là']];
+  const lt = {'Créée': 't-i', 'Validée': 't-ok', 'Signé': 't-ok', 'Refusée': 't-b', 'Relance envoyée': 't-w'};
+  $('wfLog').innerHTML = log.map(l => `<tr><td class="mono">${l[0]}</td><td>${l[1]}</td><td><span class="tag ${lt[l[2]]}">${l[2]}</span></td><td>${l[3]}</td><td class="hide-s" style="color:var(--mute)">${l[4]}</td></tr>`).join('');
+
+  // Présence et planning
+  const SH = {M: ['s-m', 'Matin', '7 h à 15 h'], S: ['s-s', 'Soir', '13 h à 21 h'], R: ['s-r', 'Repos', ''], C: ['s-c', 'Congé', ''], F: ['s-f', 'Formation', '']};
+  const team = [['Marie Ngo Bassa', 'MMMMMRR', ['ok', '07:52']], ['Paul Etoundi', 'MMSSMRR', ['ok', '07:40']], ['Joël Mbarga', 'SSSMFRR', ['late', '08:24']], ['Fadimatou Abba', 'CCCCCRR', ['off', '']], ['Serge Tchoumi', 'SMMSSMR', ['ok', '12:55']], ['Brigitte Ewane', 'MMMMMRR', ['abs', '']]];
+  const ptx = {ok: ['up', 'Pointé'], late: ['dn', 'Retard'], abs: ['dn', 'Absent, à justifier'], off: ['', '']};
+  $('plan').innerHTML = team.map(t => `<tr><td><b style="white-space:nowrap">${t[0]}</b></td>${[...t[1]].map((c, d) => { const x = SH[c]; const today = d === 4; const p = ptx[t[2][0]]; return `<td${today ? ' class="today"' : ''}><span class="sh ${x[0]}">${x[1]}${x[2] ? `<small>${x[2]}</small>` : ''}</span>${today && p[1] ? `<span class="pt ${p[0]}">${p[1]}${t[2][1] ? ' ' + t[2][1] : ''}</span>` : ''}</td>`; }).join('')}</tr>`).join('');
+  const cnt = [['Marie Ngo Bassa', 27.5, 9, 18.5, 0, 0, '0 min'], ['Paul Etoundi', 30, 22, 8, 4, 0, '15 min'], ['Joël Mbarga', 18, 6, 12, 6, 2, '1 h 10'], ['Fadimatou Abba', 24, 19, 5, 0, 0, '0 min'], ['Serge Tchoumi', 4, 0, 4, 3, 0, '25 min'], ['Brigitte Ewane', 27, 15, 12, 0, 1, '0 min']];
+  const dj = n => `${String(n).replace('.', ',')} j`;
+  $('cnt').innerHTML = cnt.map(c => `<tr><td><b>${c[0]}</b></td><td>${dj(c[1])}</td><td>${dj(c[2])}</td><td><b>${dj(c[3])}</b></td><td>${c[4] ? c[4] + ' h' : '–'}</td><td class="hide-s">${c[5] ? c[5] + ' h' : '–'}</td><td class="hide-s">${c[6]}</td></tr>`).join('');
+
+  // Rôles
+  const L = ['l0 Aucun', 'l1 Lecture', 'l2 Écriture', 'l3 Validation'];
+  const roles = [['Administrateur', 'Toute l\'entreprise', [2, 2, 2, 2, 2, 2, 2]], ['Responsable RH', 'Toute l\'entreprise', [2, 3, 3, 3, 1, 2, 1]], ['Gestionnaire paie', 'Toute l\'entreprise', [1, 1, 1, 2, 1, 0, 0]], ['Manager', 'Son équipe', [1, 1, 3, 0, 1, 0, 0]], ['Employé', 'Lui-même', [1, 1, 2, 1, 0, 0, 0]]];
+  $('matrix').innerHTML = roles.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td>${r[2].map(v => { const [c, t] = L.at(v).split(' '); return `<td><span class="lv ${c}">${t}</span></td>`; }).join('')}</tr>`).join('');
+  // Équipe
+  const days = Array.from({length: 23}, (_, i) => i + 1);
+  const off = [['Marie N.', 21, 31], ['Joël M.', 24, 31], ['Serge T.', 28, 31], ['Paul E.', 26, 31]];
+  $('teamCal').innerHTML = off.map(o => `<div class="hb" style="grid-template-columns:minmax(0,5em) minmax(0,1fr) 3.4em"><span>${o[0]}</span><div style="position:relative"><i style="position:absolute;left:${(o[1] - 1) / 31 * 100}%;width:${(o[2] - o[1] + 1) / 31 * 100}%;background:var(--warn)"></i></div><span>${o[1]}–${o[2]}</span></div>`).join('') + '<div class="hb" style="grid-template-columns:minmax(0,5em) minmax(0,1fr) 3.4em"><span></span><div style="background:none;display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);height:auto"><span>1</span><span>15</span><span>31</span></div><span></span></div><p style="margin:8px 0 0;font-size:12.5px;color:var(--warn);font-weight:600">4 absents du 28 au 31 déc. : au-dessus du seuil de 3</p>';
+  // Préférences de notification
+  const prefs = [['Demandes à valider', 1, 1, 0], ['Échéances de contrat', 1, 1, 0], ['Paie et anomalies', 1, 1, 0], ['Mes demandes (réponses)', 1, 0, 1], ['Sécurité du compte', 1, 1, 1]];
+  $('prefs').innerHTML = prefs.map(p => `<tr><td>${p[0]}</td>${[1, 2, 3].map(k => `<td><button class="tg${p[k] ? ' on' : ''}" aria-label="${p[0]}"></button></td>`).join('')}</tr>`).join('');
+  document.addEventListener('click', e => { const t = e.target.closest('.tg'); if (t) t.classList.toggle('on'); });
+
+  // Langues
+  const T = {
+    en: {search: 'Search an employee or ID…', 'h-dash': 'Hello Aïcha', 'h-staff': 'Staff', 'h-ts': 'Timesheet', 'h-cv': 'Employee résumé', 'h-leave': 'Request leave', 'h-slip': 'Payslip', 'h-sim': 'Payroll simulation', 'h-rub': 'Pay items', 'h-wf': 'Approval workflows', 'h-pr': 'Attendance and scheduling', 'h-org': 'Org chart and reference data', 'h-con': 'Employment contract', 'h-doc': 'Employee documents', 'h-roles': 'Roles and access', 'h-audit': 'Audit log', 'h-me': 'Hello Marie', 'h-mgr': 'My team', 'h-notif': 'Notifications', 'h-io': 'Imports and exports', 'k-head': 'Active headcount', 'k-mass': 'Payroll Nov.', 'k-abs': 'Absent today', 'k-end': 'Contracts ending', 'c-req': 'Pending approvals', all: 'See all', 'c-dir': 'Headcount by department', 'c-next': 'Coming up', new: 'New employee', export: 'Export', 't-emp': 'Employee', 't-mat': 'ID', 't-dir': 'Department', 't-con': 'Contract', 't-in': 'Hired', 't-st': 'Status', send: 'Send request'},
+    es: {search: 'Buscar un empleado o matrícula…', 'h-dash': 'Hola Aïcha', 'h-staff': 'Personal', 'h-ts': 'Hoja de horas', 'h-cv': 'CV del empleado', 'h-leave': 'Solicitar vacaciones', 'h-slip': 'Recibo de nómina', 'h-sim': 'Simulación de nómina', 'h-rub': 'Conceptos de nómina', 'h-wf': 'Circuitos de aprobación', 'h-pr': 'Asistencia y planificación', 'h-org': 'Organigrama y referenciales', 'h-con': 'Contrato de trabajo', 'h-doc': 'Documentos del empleado', 'h-roles': 'Roles y accesos', 'h-audit': 'Registro de auditoría', 'h-me': 'Hola Marie', 'h-mgr': 'Mi equipo', 'h-notif': 'Notificaciones', 'h-io': 'Importaciones y exportaciones', 'k-head': 'Plantilla activa', 'k-mass': 'Masa salarial nov.', 'k-abs': 'Ausentes hoy', 'k-end': 'Contratos por vencer', 'c-req': 'Solicitudes por validar', all: 'Ver todo', 'c-dir': 'Plantilla por dirección', 'c-next': 'Próximamente', new: 'Nuevo empleado', export: 'Exportar', 't-emp': 'Empleado', 't-mat': 'Matrícula', 't-dir': 'Dirección', 't-con': 'Contrato', 't-in': 'Ingreso', 't-st': 'Estado', send: 'Enviar solicitud'}
+  };
+  const NAV = {
+    en: {Pilotage: 'Overview', Personnel: 'People', Paie: 'Payroll', 'tableau-de-bord': 'Dashboard', rapports: 'Reports', personnel: 'Employees', 'fiche-employe': 'Contracts', 'feuille-de-temps': 'Timesheets', cv: 'Résumés and skills', conge: 'Leave and absences', bulletin: 'Payroll and payslips', simulation: 'Simulation', rubriques: 'Pay items', installation: 'Settings', circuits: 'Approval workflows', presence: 'Attendance and scheduling', Configuration: 'Configuration', manager: 'My team', 'espace-employe': 'My space', notifications: 'Notifications', contrat: 'Contracts', documents: 'Documents', organisation: 'Org chart', roles: 'Roles and access', audit: 'Audit log', echanges: 'Imports and exports'},
+    es: {Pilotage: 'Dirección', Personnel: 'Personal', Paie: 'Nómina', 'tableau-de-bord': 'Panel', rapports: 'Informes', personnel: 'Empleados', 'fiche-employe': 'Contratos', 'feuille-de-temps': 'Hojas de horas', cv: 'CV y competencias', conge: 'Vacaciones y ausencias', bulletin: 'Nómina y recibos', simulation: 'Simulación', rubriques: 'Conceptos', installation: 'Ajustes', circuits: 'Circuitos de aprobación', presence: 'Asistencia y planificación', Configuration: 'Configuración', manager: 'Mi equipo', 'espace-employe': 'Mi espacio', notifications: 'Notificaciones', contrat: 'Contratos', documents: 'Documentos', organisation: 'Organigrama', roles: 'Roles y accesos', audit: 'Auditoría', echanges: 'Importar y exportar'}
+  };
+  const FR = {};
+  document.querySelectorAll('[data-i18n]').forEach(el => { FR[el.dataset.i18n] = el.textContent; });
+  const sideLinks = [...document.querySelectorAll('#side a[data-s], #side .grp')];
+  sideLinks.forEach(el => { el.dataset.fr = el.dataset.s ? el.childNodes[1].textContent : el.textContent; });
+  const setLang = l => {
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = l === 'fr' ? FR[el.dataset.i18n] : T[l][el.dataset.i18n] || FR[el.dataset.i18n]; });
+    sideLinks.forEach(el => { const k = el.dataset.s || el.dataset.fr; const v = l === 'fr' ? el.dataset.fr : (NAV[l][k] || el.dataset.fr); if (el.dataset.s) el.childNodes[1].textContent = v; else el.textContent = v; });
+    document.querySelector('.app').setAttribute('lang', l);
+  };
+  $('lang').addEventListener('change', e => setLang(e.target.value));
+}
+</script>

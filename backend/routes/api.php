@@ -1,0 +1,100 @@
+<?php
+
+use App\Http\Controllers\Api\AccesController;
+use App\Http\Controllers\Api\AuditController;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ContratController;
+use App\Http\Controllers\Api\EmployeController;
+use App\Http\Controllers\Api\EntrepriseController;
+use App\Http\Controllers\Api\OrganisationController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1')->group(function () {
+    Route::get('/health', fn () => ['statut' => 'ok', 'version' => 'v1']);
+
+    // Connexion (publique, limitée en fréquence)
+    Route::middleware('throttle:connexion')->prefix('auth')->group(function () {
+        Route::post('/connexion', [AuthController::class, 'connexion']);
+        Route::post('/2fa/verifier', [AuthController::class, 'verifier2fa']);
+        Route::get('/entreprise/{code}', [AuthController::class, 'entreprisePublique']);
+    });
+
+    // Jeton restreint autorisé : configuration de la double authentification
+    Route::middleware('auth:sanctum')->prefix('auth')->group(function () {
+        Route::post('/2fa/preparer', [AuthController::class, 'preparer2fa']);
+        Route::post('/2fa/confirmer', [AuthController::class, 'confirmer2fa']);
+        Route::post('/deconnexion', [AuthController::class, 'deconnexion']);
+    });
+
+    // Routes métier : jeton complet, entreprise courante posée, droits contrôlés
+    Route::middleware(['auth:sanctum', 'jeton.complet', 'contexte.entreprise'])->group(function () {
+        Route::get('/auth/moi', [AuthController::class, 'moi']);
+        Route::get('/tableau-de-bord', \App\Http\Controllers\Api\TableauDeBordController::class);
+
+        Route::get('/plateforme/entreprises', [EntrepriseController::class, 'index']);
+        Route::post('/plateforme/entreprises', [EntrepriseController::class, 'creer']);
+
+        Route::prefix('acces')->group(function () {
+            Route::get('/roles', [AccesController::class, 'roles'])->middleware('droit:acces,lecture');
+            Route::post('/roles', [AccesController::class, 'creerRole'])->middleware('droit:acces,ecriture');
+            Route::put('/roles/{id}/permissions', [AccesController::class, 'modifierPermissions'])->middleware('droit:acces,ecriture');
+            Route::get('/utilisateurs', [AccesController::class, 'utilisateurs'])->middleware('droit:acces,lecture');
+            Route::post('/utilisateurs', [AccesController::class, 'creerUtilisateur'])->middleware('droit:acces,ecriture');
+            Route::put('/utilisateurs/{id}/roles', [AccesController::class, 'changerRoles'])->middleware('droit:acces,ecriture');
+        });
+
+        Route::prefix('organisation')->controller(OrganisationController::class)->group(function () {
+            Route::middleware('droit:organisation,lecture')->group(function () {
+                Route::get('/arbre', 'arbre');
+                Route::get('/unites', 'unites');
+                Route::get('/etablissements', 'etablissements');
+                Route::get('/emplois', 'emplois');
+                Route::get('/referentiels', 'referentiels');
+            });
+            Route::middleware('droit:organisation,ecriture')->group(function () {
+                Route::post('/unites', 'creerUnite');
+                Route::put('/unites/{id}', 'modifierUnite');
+                Route::post('/unites/{id}/fermer', 'fermerUnite');
+                Route::post('/etablissements', 'creerEtablissement');
+                Route::put('/etablissements/{id}', 'modifierEtablissement');
+                Route::delete('/etablissements/{id}', 'supprimerEtablissement');
+                Route::post('/emplois', 'creerEmploi');
+                Route::put('/emplois/{id}', 'modifierEmploi');
+                Route::delete('/emplois/{id}', 'supprimerEmploi');
+                Route::post('/referentiels', 'creerReferentiel');
+                Route::put('/referentiels/{id}', 'modifierReferentiel');
+                Route::delete('/referentiels/{id}', 'supprimerReferentiel');
+            });
+        });
+
+        Route::controller(EmployeController::class)->group(function () {
+            Route::middleware('droit:employes,lecture')->group(function () {
+                Route::get('/employes', 'index');
+                Route::get('/employes/{id}', 'show');
+                Route::get('/employes/{id}/parcours', 'parcours');
+            });
+            Route::middleware('droit:employes,ecriture')->group(function () {
+                Route::post('/employes', 'creer');
+                Route::put('/employes/{id}', 'modifier');
+                Route::post('/employes/{id}/sortie', 'sortie');
+            });
+        });
+
+        Route::controller(ContratController::class)->group(function () {
+            Route::middleware('droit:contrats,lecture')->group(function () {
+                Route::get('/contrats/alertes', 'alertes');
+                Route::get('/contrats/{id}', 'show');
+                Route::get('/employes/{employeId}/contrats', 'parEmploye');
+            });
+            Route::middleware('droit:contrats,ecriture')->group(function () {
+                Route::post('/employes/{employeId}/contrats', 'creer');
+                Route::put('/contrats/{id}', 'modifier');
+                Route::post('/contrats/{id}/activer', 'activer');
+                Route::post('/contrats/{id}/clore', 'clore');
+                Route::post('/contrats/{id}/avenants', 'avenant');
+            });
+        });
+
+        Route::get('/audit', [AuditController::class, 'index'])->middleware('droit:audit,lecture');
+    });
+});

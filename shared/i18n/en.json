@@ -1,0 +1,492 @@
+{
+ "app": {
+  "nom": "RH Soft",
+  "deconnexion": "Log out",
+  "chargement": "Loading…",
+  "enregistrer": "Save",
+  "annuler": "Cancel",
+  "creer": "Create",
+  "modifier": "Edit",
+  "rechercher": "Search",
+  "aucun": "No results",
+  "oui": "Yes",
+  "non": "No",
+  "langue": "Language",
+  "theme": "Theme",
+  "mode": "Mode",
+  "clair": "Light",
+  "sombre": "Dark",
+  "actions": "Actions",
+  "retour": "Back",
+  "precedent": "Previous",
+  "suivant": "Next",
+  "erreur": "Something went wrong"
+ },
+ "themes": {
+  "corporate": "Corporate",
+  "clair": "Light and airy",
+  "vif": "Vivid"
+ },
+ "nav": {
+  "accueil": "Dashboard",
+  "organisation": "Org chart",
+  "employes": "Employees",
+  "alertes": "Contract alerts",
+  "acces": "Roles and access",
+  "audit": "Audit log",
+  "entreprises": "Companies",
+  "contrats": "Contracts",
+  "g_pilotage": "Overview",
+  "g_personnel": "People",
+  "g_paie": "Payroll",
+  "g_config": "Configuration",
+  "g_plateforme": "Platform",
+  "equipe": "My team",
+  "espace": "My space",
+  "notifications": "Notifications",
+  "rapports": "Reports",
+  "documents": "Documents",
+  "presence": "Attendance and planning",
+  "feuilles": "Timesheets",
+  "cv": "CV and skills",
+  "conges": "Leave and absences",
+  "bulletins": "Payroll and payslips",
+  "simulation": "Simulation",
+  "rubriques": "Pay items",
+  "circuits": "Approval workflows",
+  "imports": "Imports and exports",
+  "parametres": "Settings",
+  "bientot": "Soon"
+ },
+ "connexion": {
+  "titre": "Sign in",
+  "entreprise": "Company identifier",
+  "entrepriseAide": "Provided by your administrator (example: littoral). Leave empty for the publisher account.",
+  "email": "Email address",
+  "mdp": "Password",
+  "valider": "Sign in",
+  "code2fa": "6-digit code",
+  "verifier": "Verify",
+  "titre2fa": "Two-factor authentication",
+  "aide2fa": "Enter the code from your authenticator app.",
+  "config2fa": "Set up two-factor authentication",
+  "aideConfig": "It is mandatory for your role. Scan this QR code with an authenticator app (Google Authenticator, Microsoft Authenticator, Authy…), or type the key by hand, then enter the 6-digit code shown.",
+  "cle": "Secret key",
+  "confirmer": "Confirm",
+  "preparer": "Generate my key",
+  "slogan": "Human resources and payroll management, made simple.",
+  "p1": "Employee records, contracts and org chart",
+  "p2": "Role-based secure access with two-factor authentication",
+  "p3": "Français, English, Español",
+  "bienvenue": "Welcome",
+  "bienvenueAide": "Enter your company identifier to see its logo",
+  "entrepriseTrouvee": "Company found",
+  "afficher": "Show password",
+  "masquer": "Hide password",
+  "qr": "QR code to scan with the authenticator app"
+ },
+ "erreurs": {
+  "identifiants_invalides": "Invalid credentials.",
+  "compte_bloque": "Account locked after too many failures. Try again in 15 minutes.",
+  "code_invalide": "Invalid code.",
+  "defi_expire": "Verification expired, sign in again.",
+  "acces_refuse": "Access denied.",
+  "2fa_a_configurer": "Set up two-factor authentication first.",
+  "contrat_actif_existant": "This employee already has an active contract.",
+  "date_fin_requise": "An end date is required for this contract type.",
+  "cdi_sans_date_fin": "A permanent contract has no end date.",
+  "code_unite_deja_utilise": "This unit code already exists for this start date.",
+  "unite_avec_enfants_actifs": "This unit still has active sub-units.",
+  "boucle_dans_organigramme": "This link would create a loop.",
+  "contrat_non_modifiable": "An active contract can only be changed by amendment.",
+  "contrat_non_actif": "The contract is not active.",
+  "contrat_non_brouillon": "The contract is not a draft.",
+  "employe_sorti": "This employee has left.",
+  "role_livre_non_modifiable": "Built-in roles cannot be edited.",
+  "session_expiree": "Session expired, sign in again.",
+  "trop_de_tentatives": "Too many attempts. Please wait a minute."
+ },
+ "accueil": {
+  "bienvenue": "Welcome",
+  "aide": "Pick a module in the menu.",
+  "alertes": "Contracts to watch (60 days)",
+  "effectif": "Visible employees"
+ },
+ "org": {
+  "titre": "Organisation chart",
+  "nouvelle": "New unit",
+  "code": "Code",
+  "libelle": "Label",
+  "type": "Type",
+  "parent": "Reports to",
+  "debut": "Start date",
+  "fermer": "Close unit",
+  "racine": "(none, root)",
+  "etablissements": "Sites",
+  "nom": "Name",
+  "ville": "City",
+  "cnps": "CNPS employer no.",
+  "emplois": "Jobs",
+  "intitule": "Title",
+  "categorie": "Category",
+  "echelon": "Grade",
+  "salaireMin": "Minimum salary",
+  "referentiels": "Reference data",
+  "types": {
+   "direction": "Division",
+   "departement": "Department",
+   "service": "Service",
+   "equipe": "Team"
+  }
+ },
+ "emp": {
+  "titre": "Employees",
+  "nouveau": "New employee",
+  "matricule": "Employee ID",
+  "nom": "Last name",
+  "prenoms": "First names",
+  "email": "Email",
+  "telephone": "Phone",
+  "dateEmbauche": "Hire date",
+  "statut": "Status",
+  "unite": "Unit",
+  "emploi": "Job",
+  "manager": "Manager",
+  "cnps": "CNPS no.",
+  "niu": "Tax ID (NIU)",
+  "rib": "Bank account",
+  "fiche": "Employee record",
+  "parcours": "Career history",
+  "contrats": "Contracts",
+  "sortie": "Record departure",
+  "dateSortie": "Departure date",
+  "motif": "Reason",
+  "statuts": {
+   "actif": "Active",
+   "suspendu": "Suspended",
+   "sorti": "Left"
+  },
+  "evenements": {
+   "embauche": "Hire",
+   "mutation": "Transfer",
+   "promotion": "Promotion",
+   "sortie": "Departure"
+  }
+ },
+ "ctr": {
+  "nouveau": "New contract",
+  "type": "Type",
+  "debut": "Start",
+  "fin": "End",
+  "finEssai": "Probation end",
+  "salaire": "Base salary",
+  "heures": "Hours per week",
+  "statut": "Status",
+  "activer": "Activate",
+  "clore": "Close",
+  "avenant": "Amendment",
+  "objet": "Subject",
+  "effet": "Effective date",
+  "avant": "Before",
+  "apres": "After",
+  "statuts": {
+   "brouillon": "Draft",
+   "actif": "Active",
+   "clos": "Closed"
+  },
+  "types": {
+   "CDI": "Permanent",
+   "CDD": "Fixed-term",
+   "essai": "Probation",
+   "stage": "Internship"
+  },
+  "alertes": {
+   "fin_essai": "Probation ending",
+   "fin_cdd": "Fixed-term ending",
+   "fin_contrat": "Contract ending"
+  },
+  "jours": "days left",
+  "aucuneAlerte": "No deadline in the period."
+ },
+ "acces": {
+  "roles": "Roles",
+  "utilisateurs": "Users",
+  "module": "Module",
+  "niveau": "Level",
+  "perimetre": "Scope",
+  "nouvelUtilisateur": "New user",
+  "roleLabel": "Role",
+  "niveaux": {
+   "aucun": "None",
+   "lecture": "Read",
+   "ecriture": "Write",
+   "validation": "Approve"
+  },
+  "perimetres": {
+   "soi": "Self",
+   "equipe": "Team",
+   "direction": "Division",
+   "entreprise": "Company"
+  },
+  "modules": {
+   "parametres": "Settings",
+   "organisation": "Organisation",
+   "employes": "Employees",
+   "remuneration": "Compensation",
+   "cv": "CV",
+   "contrats": "Contracts",
+   "documents": "Documents",
+   "acces": "Access",
+   "audit": "Audit",
+   "temps": "Time",
+   "conges": "Leave",
+   "paie": "Payroll"
+  },
+  "mdpAide": "At least 12 characters, letters and digits"
+ },
+ "audit": {
+  "quand": "When",
+  "qui": "Who",
+  "action": "Action",
+  "cible": "Target",
+  "detail": "Detail",
+  "filtreAction": "Action",
+  "filtreTable": "Table"
+ },
+ "ent": {
+  "titre": "Companies",
+  "nouvelle": "New company",
+  "code": "Code",
+  "raison": "Company name",
+  "pays": "Country (2 letters)",
+  "devise": "Currency",
+  "langue": "Default language",
+  "themeDefaut": "Theme",
+  "adminEmail": "Administrator email",
+  "adminMdp": "Administrator password"
+ },
+ "bt": {
+  "titre": "Upcoming module",
+  "livraison": "Delivery {{n}}",
+  "aide": "This module is planned for delivery {{n}}. It already appears in the menu to show the whole product.",
+  "prevu": "Planned in this module",
+  "retour": "Back to dashboard",
+  "equipe": [
+   "Manager's team overview",
+   "Requests to approve",
+   "Team absences and attendance"
+  ],
+  "espace": [
+   "My record and payslips",
+   "My leave requests",
+   "My timesheets"
+  ],
+  "notifications": [
+   "Approval, deadline and payroll alerts",
+   "Preferences per channel",
+   "Read status and follow-up"
+  ],
+  "rapports": [
+   "Standard reports (headcount, payroll cost, absenteeism)",
+   "Customisable reports",
+   "Excel and PDF export"
+  ],
+  "documents": [
+   "Employee documents by type",
+   "Expiry dates and alerts",
+   "Access rights per document"
+  ],
+  "presence": [
+   "Team planning",
+   "Clocking and attendance",
+   "Public holidays of the country"
+  ],
+  "feuilles": [
+   "Weekly entry by activity",
+   "Manager approval",
+   "Export to payroll"
+  ],
+  "cv": [
+   "Employee CV: education, experience, languages",
+   "Skills and certifications",
+   "Search by skill"
+  ],
+  "conges": [
+   "Leave requests with automatic balances",
+   "Leave advances settled on return",
+   "Absence calendar"
+  ],
+  "bulletins": [
+   "Monthly calculation per country (country pack)",
+   "PDF payslips in configured templates",
+   "Taxable gross, contributions, net, employer costs"
+  ],
+  "simulation": [
+   "Net and gross simulation",
+   "Target value: net to gross",
+   "Scenario comparison"
+  ],
+  "rubriques": [
+   "Pay items with unique codes and configurable formulas",
+   "Test on an employee",
+   "Country-pack items locked"
+  ],
+  "circuits": [
+   "Approval workflows per request type",
+   "Delegation and escalation",
+   "Decision history"
+  ],
+  "imports": [
+   "Excel import with line-by-line report",
+   "Accounting exports and declarations",
+   "Downloadable templates"
+  ],
+  "parametres": [
+   "Company identity and logo",
+   "Theme and colours",
+   "Country, currency and language"
+  ]
+ },
+ "tb": {
+  "rechercher": "Search an employee or employee number…",
+  "notifications": "Notifications (soon)",
+  "role": "Role"
+ },
+ "dash": {
+  "bonjour": "Hello {{nom}}",
+  "exporter": "Export",
+  "nouvel": "New employee",
+  "effectif": "Active headcount",
+  "entrees": "+{{n}} in 30 days",
+  "masse": "Monthly payroll cost",
+  "masseAide": "active contracts · {{devise}}",
+  "absents": "Absent today",
+  "absentsAide": "Leave and attendance: delivery 7",
+  "echeance": "Contracts ending soon",
+  "echeanceAide": "within 30 days",
+  "demandes": "Requests to approve",
+  "demandesAide": "Leave, permissions and timesheets arrive with delivery 7.",
+  "paie": "Payroll of the month",
+  "paieAide": "Payroll calculation arrives with delivery 8.",
+  "parDirection": "Headcount by division",
+  "aVenir": "Coming up",
+  "rienAVenir": "No deadline in the next 60 days.",
+  "toutVoir": "See all",
+  "perimetre": "Figures limited to your scope: {{p}}",
+  "p_soi": "yourself",
+  "p_equipe": "your team",
+  "p_direction": "your division",
+  "p_entreprise": "the whole company",
+  "jours": "{{n}} d"
+ },
+ "pers": {
+  "sous": "{{n}} employees · {{d}} divisions",
+  "toutesDirections": "All divisions",
+  "tousContrats": "All contracts",
+  "tousStatuts": "All statuses",
+  "trie": "Sorted by name",
+  "direction": "Division",
+  "contrat": "Contract",
+  "entree": "Hired",
+  "finLe": "Ends {{d}}",
+  "essai": "Trial",
+  "rechercherPlaceholder": "Name, first name or number",
+  "modifier": "Edit"
+ },
+ "fiche": {
+  "identite": "Identity",
+  "contratOnglet": "Contracts",
+  "parcours": "History",
+  "conges": "Leave",
+  "paie": "Payroll",
+  "documents": "Documents",
+  "cv": "CV",
+  "feuilles": "Timesheets",
+  "infos": "Personal information",
+  "naissance": "Date of birth",
+  "famille": "Marital status",
+  "banque": "Bank (RIB)",
+  "manager": "Manager",
+  "nouvelAvenant": "New amendment",
+  "etab": "Site",
+  "sit": {
+   "celibataire": "Single",
+   "marie": "Married",
+   "divorce": "Divorced",
+   "veuf": "Widowed"
+  },
+  "enfants": "{{n}} children",
+  "depuis": "Since {{d}}",
+  "bientot": "Soon"
+ },
+ "ctr2": {
+  "enVigueur": "Current contract",
+  "echeances": "Deadlines and alerts",
+  "avenants": "Amendments and history",
+  "aucunContrat": "No active contract.",
+  "type": "Type",
+  "depuis": "Since",
+  "emploi": "Job",
+  "categorie": "Category",
+  "salaire": "Base salary",
+  "temps": "Working time",
+  "tempsVal": "{{h}} h per week",
+  "essaiFin": "End of trial period",
+  "finCdd": "End of contract",
+  "pdf": "Contract as PDF (soon)",
+  "n": "No.",
+  "date": "Effective date",
+  "objet": "Subject",
+  "changement": "Change",
+  "signature": "Signature",
+  "aucuneEcheance": "No upcoming deadline.",
+  "cat": "{{c}}, step {{e}}",
+  "nouveauContrat": "New contract"
+ },
+ "org2": {
+  "titre": "Org chart and reference data",
+  "sous": "Company structure, sites and jobs. Approval workflows rely on it.",
+  "importer": "Import from Excel (soon)",
+  "ajouter": "Add a unit",
+  "chart": "Org chart · {{n}} employees",
+  "etab": "Sites",
+  "emplois": "Jobs",
+  "ajouterEtab": "Add a site",
+  "ajouterEmploi": "Add a job",
+  "effectif": "Headcount",
+  "postes": "Positions",
+  "autres": "Other reference data: collective agreement categories and steps, absence reasons, public holidays, banks, cost centres (coming soon).",
+  "code": "Code",
+  "cnps": "CNPS no."
+ },
+ "inst": {
+  "titre": "Installation and companies",
+  "sous": "Create a company: country, currency, language and theme, then its administrator. The country sets the payroll pack.",
+  "liste": "Installed companies",
+  "nouvelle": "New company",
+  "theme": "Company theme",
+  "statut": "Status"
+ },
+ "audit2": {
+  "titre": "Audit log",
+  "sous": "Every action is recorded and can be neither edited nor deleted."
+ },
+ "acces2": {
+  "titre": "Roles and access",
+  "sous": "Built-in and custom roles, rights per module and scope, user accounts."
+ },
+ "ct2": {
+  "titre": "Contracts and deadlines",
+  "sous": "Upcoming end of trial periods and contracts. Details and amendments are in each employee record.",
+  "jours": "Horizon",
+  "jrs": "{{n}} days"
+ },
+ "roleNoms": {
+  "super_admin": "Super administrator",
+  "administrateur": "Administrator",
+  "rh": "HR manager",
+  "paie": "Payroll officer",
+  "manager": "Manager",
+  "employe": "Employee"
+ }
+}

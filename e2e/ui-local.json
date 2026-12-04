@@ -1,0 +1,121 @@
+{
+ "base": "http://127.0.0.1:5173",
+ "date": "2026-12-04T20:27:06.198Z",
+ "resultats": [
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "La page de connexion s’affiche en français par défaut",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Bascule FR → EN → ES sur la page de connexion",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Identifiants invalides : message d’erreur affiché",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Connexion super-administrateur avec code 2FA",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Le super-admin sans entreprise choisie ne voit que « Entreprises »",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "La liste des entreprises affiche les deux entreprises de test",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Créer une entreprise depuis l’interface",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Choisir une entreprise débloque les modules métier",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Organigramme : l’arbre créé par l’API s’affiche, création d’une unité via l’interface",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Établissements (n° CNPS) et emplois affichés",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Employés : liste paginée, recherche, création, fiche",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Fiche : contrat CDI créé, activé, avenant de salaire",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Parcours de l’employé affiche l’embauche",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Alertes contrats : écran accessible",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Rôles et accès : 6 rôles livrés et création d’un utilisateur",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Journal d’audit : lignes visibles et filtre par action",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Langues : navigation en anglais puis espagnol, persistante après rechargement",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Thèmes Corporate, Clair, Vif × clair/sombre : variables CSS appliquées",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Thème conservé après rechargement",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Mobile 375 px : pas de défilement horizontal sur les écrans principaux",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Déconnexion : retour à la connexion, jeton supprimé",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Session expirée (jeton invalide) : retour à la connexion",
+   "ok": true
+  },
+  {
+   "groupe": "12. Interface web : connexion, langues, thèmes",
+   "nom": "Aucune erreur JavaScript en console pendant le parcours",
+   "ok": true
+  }
+ ]
+}

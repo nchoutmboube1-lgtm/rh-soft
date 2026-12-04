@@ -1,0 +1,492 @@
+{
+ "app": {
+  "nom": "RH Soft",
+  "deconnexion": "Déconnexion",
+  "chargement": "Chargement…",
+  "enregistrer": "Enregistrer",
+  "annuler": "Annuler",
+  "creer": "Créer",
+  "modifier": "Modifier",
+  "rechercher": "Rechercher",
+  "aucun": "Aucun résultat",
+  "oui": "Oui",
+  "non": "Non",
+  "langue": "Langue",
+  "theme": "Thème",
+  "mode": "Mode",
+  "clair": "Clair",
+  "sombre": "Sombre",
+  "actions": "Actions",
+  "retour": "Retour",
+  "precedent": "Précédent",
+  "suivant": "Suivant",
+  "erreur": "Une erreur est survenue"
+ },
+ "themes": {
+  "corporate": "Corporate",
+  "clair": "Clair et aéré",
+  "vif": "Vif"
+ },
+ "nav": {
+  "accueil": "Tableau de bord",
+  "organisation": "Organigramme",
+  "employes": "Employés",
+  "alertes": "Alertes contrats",
+  "acces": "Rôles et accès",
+  "audit": "Journal d'audit",
+  "entreprises": "Entreprises",
+  "contrats": "Contrats",
+  "g_pilotage": "Pilotage",
+  "g_personnel": "Personnel",
+  "g_paie": "Paie",
+  "g_config": "Configuration",
+  "g_plateforme": "Plateforme",
+  "equipe": "Mon équipe",
+  "espace": "Mon espace",
+  "notifications": "Notifications",
+  "rapports": "Rapports",
+  "documents": "Documents",
+  "presence": "Présence et planning",
+  "feuilles": "Feuilles de temps",
+  "cv": "CV et compétences",
+  "conges": "Congés et absences",
+  "bulletins": "Paie et bulletins",
+  "simulation": "Simulation",
+  "rubriques": "Rubriques",
+  "circuits": "Circuits de validation",
+  "imports": "Imports et exports",
+  "parametres": "Paramètres",
+  "bientot": "Bientôt"
+ },
+ "connexion": {
+  "titre": "Connexion",
+  "entreprise": "Identifiant de l'entreprise",
+  "entrepriseAide": "Fourni par votre administrateur (exemple : littoral). Laissez vide pour le compte éditeur.",
+  "email": "Adresse e-mail",
+  "mdp": "Mot de passe",
+  "valider": "Se connecter",
+  "code2fa": "Code à 6 chiffres",
+  "verifier": "Vérifier",
+  "titre2fa": "Double authentification",
+  "aide2fa": "Saisissez le code de votre application d'authentification.",
+  "config2fa": "Configurez la double authentification",
+  "aideConfig": "Elle est obligatoire pour votre rôle. Scannez ce QR code avec une application d'authentification (Google Authenticator, Microsoft Authenticator, Authy…), ou saisissez la clé à la main, puis entrez le code à 6 chiffres affiché.",
+  "cle": "Clé secrète",
+  "confirmer": "Confirmer",
+  "preparer": "Générer ma clé",
+  "slogan": "La gestion des ressources humaines et de la paie, simplement.",
+  "p1": "Dossier employé, contrats et organigramme",
+  "p2": "Accès sécurisés par rôle, avec double authentification",
+  "p3": "Français, English, Español",
+  "bienvenue": "Bienvenue",
+  "bienvenueAide": "Saisissez l'identifiant de votre entreprise pour voir son logo",
+  "entrepriseTrouvee": "Entreprise reconnue",
+  "afficher": "Afficher le mot de passe",
+  "masquer": "Masquer le mot de passe",
+  "qr": "QR code à scanner avec l'application d'authentification"
+ },
+ "erreurs": {
+  "identifiants_invalides": "Identifiants invalides.",
+  "compte_bloque": "Compte bloqué après trop d'échecs. Réessayez dans 15 minutes.",
+  "code_invalide": "Code invalide.",
+  "defi_expire": "La vérification a expiré, reconnectez-vous.",
+  "acces_refuse": "Accès refusé.",
+  "2fa_a_configurer": "Configurez d'abord la double authentification.",
+  "contrat_actif_existant": "Cet employé a déjà un contrat actif.",
+  "date_fin_requise": "Une date de fin est requise pour ce type de contrat.",
+  "cdi_sans_date_fin": "Un CDI n'a pas de date de fin.",
+  "code_unite_deja_utilise": "Ce code d’unité existe déjà pour cette date de début.",
+  "unite_avec_enfants_actifs": "Cette unité a encore des sous-unités actives.",
+  "boucle_dans_organigramme": "Ce rattachement créerait une boucle.",
+  "contrat_non_modifiable": "Un contrat actif ne se modifie que par avenant.",
+  "contrat_non_actif": "Le contrat n'est pas actif.",
+  "contrat_non_brouillon": "Le contrat n'est pas un brouillon.",
+  "employe_sorti": "Cet employé est sorti.",
+  "role_livre_non_modifiable": "Les rôles livrés ne sont pas modifiables.",
+  "session_expiree": "Session expirée, reconnectez-vous.",
+  "trop_de_tentatives": "Trop de tentatives. Patientez une minute."
+ },
+ "accueil": {
+  "bienvenue": "Bienvenue",
+  "aide": "Choisissez un module dans le menu.",
+  "alertes": "Contrats à surveiller (60 jours)",
+  "effectif": "Employés visibles"
+ },
+ "org": {
+  "titre": "Organigramme",
+  "nouvelle": "Nouvelle unité",
+  "code": "Code",
+  "libelle": "Libellé",
+  "type": "Type",
+  "parent": "Rattachée à",
+  "debut": "Date de début",
+  "fermer": "Fermer l'unité",
+  "racine": "(aucune, racine)",
+  "etablissements": "Établissements",
+  "nom": "Nom",
+  "ville": "Ville",
+  "cnps": "N° employeur CNPS",
+  "emplois": "Emplois",
+  "intitule": "Intitulé",
+  "categorie": "Catégorie",
+  "echelon": "Échelon",
+  "salaireMin": "Salaire minimum",
+  "referentiels": "Référentiels",
+  "types": {
+   "direction": "Direction",
+   "departement": "Département",
+   "service": "Service",
+   "equipe": "Équipe"
+  }
+ },
+ "emp": {
+  "titre": "Employés",
+  "nouveau": "Nouvel employé",
+  "matricule": "Matricule",
+  "nom": "Nom",
+  "prenoms": "Prénoms",
+  "email": "E-mail",
+  "telephone": "Téléphone",
+  "dateEmbauche": "Date d'embauche",
+  "statut": "Statut",
+  "unite": "Unité",
+  "emploi": "Emploi",
+  "manager": "Manager",
+  "cnps": "N° CNPS",
+  "niu": "NIU",
+  "rib": "RIB",
+  "fiche": "Fiche employé",
+  "parcours": "Parcours",
+  "contrats": "Contrats",
+  "sortie": "Enregistrer la sortie",
+  "dateSortie": "Date de sortie",
+  "motif": "Motif",
+  "statuts": {
+   "actif": "Actif",
+   "suspendu": "Suspendu",
+   "sorti": "Sorti"
+  },
+  "evenements": {
+   "embauche": "Embauche",
+   "mutation": "Mutation",
+   "promotion": "Promotion",
+   "sortie": "Sortie"
+  }
+ },
+ "ctr": {
+  "nouveau": "Nouveau contrat",
+  "type": "Type",
+  "debut": "Début",
+  "fin": "Fin",
+  "finEssai": "Fin d'essai",
+  "salaire": "Salaire de base",
+  "heures": "Heures par semaine",
+  "statut": "Statut",
+  "activer": "Activer",
+  "clore": "Clore",
+  "avenant": "Avenant",
+  "objet": "Objet",
+  "effet": "Date d'effet",
+  "avant": "Avant",
+  "apres": "Après",
+  "statuts": {
+   "brouillon": "Brouillon",
+   "actif": "Actif",
+   "clos": "Clos"
+  },
+  "types": {
+   "CDI": "CDI",
+   "CDD": "CDD",
+   "essai": "Période d'essai",
+   "stage": "Stage"
+  },
+  "alertes": {
+   "fin_essai": "Fin de période d'essai",
+   "fin_cdd": "Fin de CDD",
+   "fin_contrat": "Fin de contrat"
+  },
+  "jours": "jours restants",
+  "aucuneAlerte": "Aucune échéance dans la période."
+ },
+ "acces": {
+  "roles": "Rôles",
+  "utilisateurs": "Utilisateurs",
+  "module": "Module",
+  "niveau": "Niveau",
+  "perimetre": "Périmètre",
+  "nouvelUtilisateur": "Nouvel utilisateur",
+  "roleLabel": "Rôle",
+  "niveaux": {
+   "aucun": "Aucun",
+   "lecture": "Lecture",
+   "ecriture": "Écriture",
+   "validation": "Validation"
+  },
+  "perimetres": {
+   "soi": "Soi-même",
+   "equipe": "Équipe",
+   "direction": "Direction",
+   "entreprise": "Entreprise"
+  },
+  "modules": {
+   "parametres": "Paramètres",
+   "organisation": "Organisation",
+   "employes": "Employés",
+   "remuneration": "Rémunération",
+   "cv": "CV",
+   "contrats": "Contrats",
+   "documents": "Documents",
+   "acces": "Accès",
+   "audit": "Audit",
+   "temps": "Temps",
+   "conges": "Congés",
+   "paie": "Paie"
+  },
+  "mdpAide": "12 caractères minimum, lettres et chiffres"
+ },
+ "audit": {
+  "quand": "Quand",
+  "qui": "Qui",
+  "action": "Action",
+  "cible": "Cible",
+  "detail": "Détail",
+  "filtreAction": "Action",
+  "filtreTable": "Table"
+ },
+ "ent": {
+  "titre": "Entreprises",
+  "nouvelle": "Nouvelle entreprise",
+  "code": "Code",
+  "raison": "Raison sociale",
+  "pays": "Pays (2 lettres)",
+  "devise": "Devise",
+  "langue": "Langue par défaut",
+  "themeDefaut": "Thème",
+  "adminEmail": "E-mail de l'administrateur",
+  "adminMdp": "Mot de passe de l'administrateur"
+ },
+ "bt": {
+  "titre": "Module à venir",
+  "livraison": "Livraison {{n}}",
+  "aide": "Ce module est prévu dans la livraison {{n}}. Il apparaît déjà dans le menu pour montrer l'ensemble du produit.",
+  "prevu": "Prévu dans ce module",
+  "retour": "Retour au tableau de bord",
+  "equipe": [
+   "Vue de l'équipe du manager",
+   "Demandes à valider",
+   "Absences et présences de l'équipe"
+  ],
+  "espace": [
+   "Mon dossier et mes bulletins",
+   "Mes demandes de congé",
+   "Mes feuilles de temps"
+  ],
+  "notifications": [
+   "Alertes de validation, d'échéance et de paie",
+   "Préférences par canal",
+   "Lecture et suivi"
+  ],
+  "rapports": [
+   "Rapports prédéfinis (effectif, masse salariale, absentéisme)",
+   "Rapports personnalisables",
+   "Export Excel et PDF"
+  ],
+  "documents": [
+   "Documents de l'employé classés par type",
+   "Dates d'expiration et alertes",
+   "Droits d'accès par document"
+  ],
+  "presence": [
+   "Planning des équipes",
+   "Pointage et présence",
+   "Jours fériés du pays"
+  ],
+  "feuilles": [
+   "Saisie hebdomadaire par activité",
+   "Validation par le manager",
+   "Export vers la paie"
+  ],
+  "cv": [
+   "CV de l'employé : formations, expériences, langues",
+   "Compétences et certifications",
+   "Recherche par compétence"
+  ],
+  "conges": [
+   "Demande de congé et soldes automatiques",
+   "Avances de congés régularisées au retour",
+   "Calendrier des absences"
+  ],
+  "bulletins": [
+   "Calcul mensuel par pays (pack pays)",
+   "Bulletins PDF dans les modèles configurés",
+   "Brut fiscal, cotisations, net, charges patronales"
+  ],
+  "simulation": [
+   "Simulation du net et du brut",
+   "Valeur cible : net vers brut",
+   "Comparaison de scénarios"
+  ],
+  "rubriques": [
+   "Rubriques à code unique, formules paramétrables",
+   "Test sur un employé",
+   "Rubriques du pack pays verrouillées"
+  ],
+  "circuits": [
+   "Circuits de validation par type de demande",
+   "Délégation et escalade",
+   "Historique des décisions"
+  ],
+  "imports": [
+   "Import Excel avec rapport ligne par ligne",
+   "Exports comptables et déclarations",
+   "Modèles téléchargeables"
+  ],
+  "parametres": [
+   "Identité et logo de l'entreprise",
+   "Thème et couleurs",
+   "Pays, devise et langue"
+  ]
+ },
+ "tb": {
+  "rechercher": "Rechercher un employé, un matricule…",
+  "notifications": "Notifications (bientôt)",
+  "role": "Rôle"
+ },
+ "dash": {
+  "bonjour": "Bonjour {{nom}}",
+  "exporter": "Exporter",
+  "nouvel": "Nouvel employé",
+  "effectif": "Effectif actif",
+  "entrees": "+{{n}} sur 30 jours",
+  "masse": "Masse salariale mensuelle",
+  "masseAide": "contrats actifs · {{devise}}",
+  "absents": "Absents aujourd'hui",
+  "absentsAide": "Congés et présence : livraison 7",
+  "echeance": "Contrats à échéance",
+  "echeanceAide": "sous 30 jours",
+  "demandes": "Demandes à valider",
+  "demandesAide": "Congés, permissions et feuilles de temps arrivent avec la livraison 7.",
+  "paie": "Paie du mois",
+  "paieAide": "Le calcul de la paie arrive avec la livraison 8.",
+  "parDirection": "Effectif par direction",
+  "aVenir": "À venir",
+  "rienAVenir": "Aucune échéance dans les 60 jours.",
+  "toutVoir": "Tout voir",
+  "perimetre": "Chiffres limités à votre périmètre : {{p}}",
+  "p_soi": "vous-même",
+  "p_equipe": "votre équipe",
+  "p_direction": "votre direction",
+  "p_entreprise": "toute l’entreprise",
+  "jours": "{{n}} j"
+ },
+ "pers": {
+  "sous": "{{n}} employés · {{d}} directions",
+  "toutesDirections": "Toutes les directions",
+  "tousContrats": "Tous les contrats",
+  "tousStatuts": "Tous les statuts",
+  "trie": "Tri : nom",
+  "direction": "Direction",
+  "contrat": "Contrat",
+  "entree": "Entrée",
+  "finLe": "Fin le {{d}}",
+  "essai": "Essai",
+  "rechercherPlaceholder": "Nom, prénom ou matricule",
+  "modifier": "Modifier"
+ },
+ "fiche": {
+  "identite": "Identité",
+  "contratOnglet": "Contrats",
+  "parcours": "Parcours",
+  "conges": "Congés",
+  "paie": "Paie",
+  "documents": "Documents",
+  "cv": "CV",
+  "feuilles": "Feuilles de temps",
+  "infos": "Informations personnelles",
+  "naissance": "Date de naissance",
+  "famille": "Situation familiale",
+  "banque": "Banque (RIB)",
+  "manager": "Manager",
+  "nouvelAvenant": "Nouvel avenant",
+  "etab": "Établissement",
+  "sit": {
+   "celibataire": "Célibataire",
+   "marie": "Marié(e)",
+   "divorce": "Divorcé(e)",
+   "veuf": "Veuf / veuve"
+  },
+  "enfants": "{{n}} enfants",
+  "depuis": "Depuis {{d}}",
+  "bientot": "Bientôt"
+ },
+ "ctr2": {
+  "enVigueur": "Contrat en vigueur",
+  "echeances": "Échéances et alertes",
+  "avenants": "Avenants et historique",
+  "aucunContrat": "Aucun contrat actif.",
+  "type": "Type",
+  "depuis": "Depuis",
+  "emploi": "Emploi",
+  "categorie": "Catégorie",
+  "salaire": "Salaire de base",
+  "temps": "Temps de travail",
+  "tempsVal": "{{h}} h par semaine",
+  "essaiFin": "Fin de période d'essai",
+  "finCdd": "Fin du contrat",
+  "pdf": "Contrat en PDF (bientôt)",
+  "n": "N°",
+  "date": "Date d’effet",
+  "objet": "Objet",
+  "changement": "Changement",
+  "signature": "Signature",
+  "aucuneEcheance": "Aucune échéance à venir.",
+  "cat": "{{c}}, échelon {{e}}",
+  "nouveauContrat": "Nouveau contrat"
+ },
+ "org2": {
+  "titre": "Organigramme et référentiels",
+  "sous": "Structure de l'entreprise, établissements et emplois. Les circuits de validation s'appuient dessus.",
+  "importer": "Importer depuis Excel (bientôt)",
+  "ajouter": "Ajouter une entité",
+  "chart": "Organigramme · {{n}} employés",
+  "etab": "Établissements",
+  "emplois": "Emplois",
+  "ajouterEtab": "Ajouter un établissement",
+  "ajouterEmploi": "Ajouter un emploi",
+  "effectif": "Effectif",
+  "postes": "Postes",
+  "autres": "Autres référentiels : catégories et échelons de la convention collective, motifs d’absence, jours fériés, banques, centres de coûts (prochainement).",
+  "code": "Code",
+  "cnps": "N° CNPS"
+ },
+ "inst": {
+  "titre": "Installation et entreprises",
+  "sous": "Créez une entreprise : pays, devise, langue et thème, puis son administrateur. Le pays fixe le pack de paie.",
+  "liste": "Entreprises installées",
+  "nouvelle": "Nouvelle entreprise",
+  "theme": "Thème de l’entreprise",
+  "statut": "Statut"
+ },
+ "audit2": {
+  "titre": "Journal d'audit",
+  "sous": "Toutes les actions sont tracées et ne peuvent être ni modifiées ni supprimées."
+ },
+ "acces2": {
+  "titre": "Rôles et accès",
+  "sous": "Rôles livrés et personnalisés, droits par module et périmètre, comptes utilisateurs."
+ },
+ "ct2": {
+  "titre": "Contrats et échéances",
+  "sous": "Fins de période d’essai et de contrat à venir. Le détail et les avenants sont dans la fiche de chaque employé.",
+  "jours": "Horizon",
+  "jrs": "{{n}} jours"
+ },
+ "roleNoms": {
+  "super_admin": "Super-administrateur",
+  "administrateur": "Administrateur",
+  "rh": "Responsable RH",
+  "paie": "Gestionnaire de paie",
+  "manager": "Manager",
+  "employe": "Employé"
+ }
+}
