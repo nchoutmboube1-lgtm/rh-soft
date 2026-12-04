@@ -92,6 +92,20 @@ class EmployeController extends Controller
         };
     }
 
+    /** Vrai si $managerId est déjà, directement ou non, un subordonné de $employeId. */
+    private function creeUneBoucle(string $employeId, string $managerId): bool
+    {
+        $courant = $managerId; $vus = [];
+        while ($courant && ! isset($vus[$courant])) {
+            if ($courant === $employeId) {
+                return true;
+            }
+            $vus[$courant] = true;
+            $courant = Employe::where('id', $courant)->value('manager_id');
+        }
+        return false;
+    }
+
     private function uniteEtDescendants(string $id): array
     {
         $tous = [$id]; $front = [$id];
@@ -119,6 +133,7 @@ class EmployeController extends Controller
     {
         $e = $this->visibles($r)->findOrFail($id);
         $d = $this->valider($r, $e);
+        abort_if(! empty($d['manager_id']) && $this->creeUneBoucle($e->id, $d['manager_id']), 422, 'boucle_manager');
 
         DB::transaction(function () use ($e, $d) {
             $avant = $e->only(self::SUIVIS);

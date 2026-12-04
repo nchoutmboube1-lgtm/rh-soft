@@ -99,6 +99,20 @@ class Authentification
         return $this->ouvrirSession($user);
     }
 
+    /** Changement de mot de passe par l'utilisateur lui-même : les autres sessions sont fermées. */
+    public function changerMotDePasse(Utilisateur $user, string $ancien, string $nouveau): void
+    {
+        if (! Hash::check($ancien, $user->mot_de_passe)) {
+            throw new ErreurConnexion('ancien_mot_de_passe_invalide', 422);
+        }
+        if (Hash::check($nouveau, $user->mot_de_passe)) {
+            throw new ErreurConnexion('mot_de_passe_identique', 422);
+        }
+        $user->forceFill(['mot_de_passe' => $nouveau])->save();
+        $courant = $user->currentAccessToken()?->id;
+        $user->tokens()->when($courant, fn ($q) => $q->where('id', '!=', $courant))->delete();
+    }
+
     private function ouvrirSession(Utilisateur $user): array
     {
         $user->forceFill(['derniere_connexion' => now()])->saveQuietly();
@@ -115,7 +129,10 @@ class Authentification
             return $q->whereNull('entreprise_id')->first(); // super-administrateur éditeur
         }
 
-        $entreprise = Entreprise::where('code', $codeEntreprise)->first();
+        $entreprise = Entreprise::where('code', mb_strtolower(trim($codeEntreprise)))->first();
+        if ($entreprise?->statut === 'suspendu') {
+            throw new ErreurConnexion('entreprise_suspendue', 403);
+        }
         return $entreprise ? $q->where('entreprise_id', $entreprise->id)->first() : null;
     }
 

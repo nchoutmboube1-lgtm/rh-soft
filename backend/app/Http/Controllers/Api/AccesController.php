@@ -59,7 +59,53 @@ class AccesController extends Controller
 
     public function utilisateurs()
     {
-        return Utilisateur::with(['roles' => fn ($q) => $q->withoutGlobalScopes()])->orderBy('email')->paginate(50);
+        $page = Utilisateur::with(['roles' => fn ($q) => $q->withoutGlobalScopes()])->orderBy('email')->paginate(50);
+        $noms = \App\Models\Employe::whereIn('id', $page->getCollection()->pluck('employe_id')->filter())->get(['id', 'nom', 'prenoms'])->keyBy('id');
+        $page->getCollection()->transform(fn ($u) => $u->toArray() + [
+            'employe' => ($e = $noms[$u->employe_id] ?? null) ? ['id' => $e->id, 'nom' => trim($e->prenoms.' '.$e->nom)] : null,
+            'bloque' => $u->estBloque(),
+        ]);
+        return $page;
+    }
+
+    /** Active/désactive un compte, change sa langue ou la fiche employé liée. */
+    public function modifierUtilisateur(Request $r, string $id)
+    {
+        $user = Utilisateur::findOrFail($id);
+        $d = $r->validate([
+            'actif' => 'sometimes|boolean',
+            'langue' => 'sometimes|nullable|in:fr,en,es',
+            'employe_id' => ['sometimes', 'nullable', 'uuid', Rule::exists('employes', 'id')->where('entreprise_id', EntrepriseContext::id())->whereNull('deleted_at')],
+            'debloquer' => 'sometimes|boolean',
+        ]);
+        abort_if(($d['actif'] ?? true) === false && $user->id === $r->user()->id, 422, 'desactivation_soi_meme');
+        if (! empty($d['debloquer'])) {
+            $d['bloque_jusqu_a'] = null;
+            $d['tentatives_echouees'] = 0;
+        }
+        unset($d['debloquer']);
+        $user->forceFill($d)->save();
+        if (($d['actif'] ?? true) === false) {
+            $user->tokens()->delete(); // déconnexion immédiate
+        }
+        return $user->load(['roles' => fn ($q) => $q->withoutGlobalScopes()]);
+    }
+
+    /** Mot de passe provisoire fixé par l'administrateur ; la double authentification est remise à zéro si demandé. */
+    public function reinitialiserMotDePasse(Request $r, string $id)
+    {
+        $user = Utilisateur::findOrFail($id);
+        $d = $r->validate([
+            'mot_de_passe' => ['required', Password::min(12)->letters()->numbers()],
+            'reinitialiser_2fa' => 'sometimes|boolean',
+        ]);
+        $champs = ['mot_de_passe' => $d['mot_de_passe'], 'bloque_jusqu_a' => null, 'tentatives_echouees' => 0];
+        if (! empty($d['reinitialiser_2fa'])) {
+            $champs += ['deux_facteurs_actif' => false, 'deux_facteurs_secret' => null];
+        }
+        $user->forceFill($champs)->save();
+        $user->tokens()->delete();
+        return response()->noContent();
     }
 
     public function creerUtilisateur(Request $r)
@@ -68,7 +114,7 @@ class AccesController extends Controller
             'email' => ['required', 'email', Rule::unique('utilisateurs', 'email')->where('entreprise_id', EntrepriseContext::id())->whereNull('deleted_at')],
             'mot_de_passe' => ['required', Password::min(12)->letters()->numbers()],
             'langue' => 'nullable|in:fr,en,es',
-            'employe_id' => 'nullable|uuid',
+            'employe_id' => ['nullable', 'uuid', Rule::exists('employes', 'id')->where('entreprise_id', EntrepriseContext::id())->whereNull('deleted_at')],
             'roles' => 'required|array|min:1',
             'roles.*' => 'uuid',
         ]);

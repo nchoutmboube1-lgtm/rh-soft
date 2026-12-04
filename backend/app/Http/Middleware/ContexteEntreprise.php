@@ -30,6 +30,11 @@ class ContexteEntreprise
             return response()->json(['erreur' => 'entreprise_requise'], 400);
         }
 
+        // Entreprise suspendue : plus aucun accès, même avec un jeton encore valide.
+        if ($user && $user->entreprise_id !== null && Entreprise::where('id', $id)->value('statut') === 'suspendu') {
+            return response()->json(['erreur' => 'entreprise_suspendue'], 403);
+        }
+
         EntrepriseContext::set($id);
         try {
             return $next($request);

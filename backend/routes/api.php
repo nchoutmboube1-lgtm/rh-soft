@@ -17,12 +17,15 @@ Route::prefix('v1')->group(function () {
         Route::post('/connexion', [AuthController::class, 'connexion']);
         Route::post('/2fa/verifier', [AuthController::class, 'verifier2fa']);
         Route::get('/entreprise/{code}', [AuthController::class, 'entreprisePublique']);
+        Route::get('/entreprise/{code}/logo', [AuthController::class, 'logo']);
     });
 
     // Jeton restreint autorisé : configuration de la double authentification
     Route::middleware('auth:sanctum')->prefix('auth')->group(function () {
         Route::post('/2fa/preparer', [AuthController::class, 'preparer2fa']);
         Route::post('/2fa/confirmer', [AuthController::class, 'confirmer2fa']);
+        Route::put('/mot-de-passe', [AuthController::class, 'changerMotDePasse'])->middleware('jeton.complet');
+        Route::put('/preferences', [AuthController::class, 'preferences'])->middleware('jeton.complet');
         Route::post('/deconnexion', [AuthController::class, 'deconnexion']);
     });
 
@@ -33,6 +36,17 @@ Route::prefix('v1')->group(function () {
 
         Route::get('/plateforme/entreprises', [EntrepriseController::class, 'index']);
         Route::post('/plateforme/entreprises', [EntrepriseController::class, 'creer']);
+        Route::put('/plateforme/entreprises/{id}', [EntrepriseController::class, 'modifier']);
+        Route::get('/plateforme/pays', [\App\Http\Controllers\Api\ParametresController::class, 'pays']);
+
+        Route::controller(\App\Http\Controllers\Api\ParametresController::class)->prefix('entreprise')->group(function () {
+            Route::get('/', 'show');
+            Route::middleware('droit:parametres,ecriture')->group(function () {
+                Route::put('/', 'modifier');
+                Route::post('/logo', 'televerserLogo');
+                Route::delete('/logo', 'supprimerLogo');
+            });
+        });
 
         Route::prefix('acces')->group(function () {
             Route::get('/roles', [AccesController::class, 'roles'])->middleware('droit:acces,lecture');
@@ -41,6 +55,8 @@ Route::prefix('v1')->group(function () {
             Route::get('/utilisateurs', [AccesController::class, 'utilisateurs'])->middleware('droit:acces,lecture');
             Route::post('/utilisateurs', [AccesController::class, 'creerUtilisateur'])->middleware('droit:acces,ecriture');
             Route::put('/utilisateurs/{id}/roles', [AccesController::class, 'changerRoles'])->middleware('droit:acces,ecriture');
+            Route::put('/utilisateurs/{id}', [AccesController::class, 'modifierUtilisateur'])->middleware('droit:acces,ecriture');
+            Route::post('/utilisateurs/{id}/mot-de-passe', [AccesController::class, 'reinitialiserMotDePasse'])->middleware('droit:acces,ecriture');
         });
 
         Route::prefix('organisation')->controller(OrganisationController::class)->group(function () {
