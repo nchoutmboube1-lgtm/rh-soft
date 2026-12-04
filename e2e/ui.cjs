@@ -47,30 +47,38 @@ const fs = require('fs');
     eq(await txt('h1'), 'Double authentification');
     await page.fill('input[autocomplete=one-time-code]', totp(saSecret)); await page.click('button.primary');
     await page.waitForSelector('nav.side');
-    ok((await txt('.side .me')).includes('editeur'));
+    await page.selectOption('.top select.choix-langue', 'fr'); // la langue choisie est mémorisée sur le compte
+    ok((await txt('.side .me')).includes(SA.email));
   });
   await T.test('Le super-admin sans entreprise choisie ne voit que « Entreprises »', async () => {
-    const liens = await page.locator('nav.side a').allInnerTexts(); eq(liens, ['Entreprises', 'Tableau de bord']);
+    const liens = await page.locator('nav.side a:not(.me)').allInnerTexts(); eq(liens, ['Entreprises', 'Tableau de bord']);
   });
   await T.test('La liste des entreprises affiche les deux entreprises de test', async () => {
     await page.click('text=Entreprises'); await page.waitForSelector('table');
     const t = await page.locator('table').innerText(); ok(t.includes(`alpha${S}`) && t.includes(`beta${S}`), t);
   });
   await T.test('Créer une entreprise depuis l’interface', async () => {
-    const f = page.locator('form.card');
-    const uc = `ui${S}${Date.now() % 100000}`; await f.locator('input').nth(0).fill(uc); await f.locator('input').nth(1).fill(`TEST E2E UI ${uc}`);
-    await f.locator('input[type=email]').fill(`admin@${uc}.test`); await f.locator('input[type=password]').fill('Scenario-Test-2026x');
-    await f.locator('button.primary').click();
+    const uc = `ui${S}${Date.now() % 100000}`;
+    await page.click('button.primary:has-text("Installer une entreprise")');
+    await page.locator('.content input').nth(0).fill(`TEST E2E UI ${uc}`); await page.locator('.content input').nth(2).fill(uc);
+    await page.click('button.primary:has-text("Continuer")'); await page.waitForSelector('.opt.sel:has-text("Cameroun")');
+    ok(await page.locator('.opt:has-text("Sénégal")').isDisabled(), 'pays sans pack non sélectionnable');
+    await page.click('.opt:has-text("English")'); await page.click('button.primary:has-text("Continuer")');
+    await page.click('.opt:has-text("Vif")'); await page.click('button.primary:has-text("Continuer")');
+    await page.fill('.content input[type=email]', `admin@${uc}.test`); await page.fill('.content .mdp input', 'Scenario-Test-2026x');
+    await page.click('button.primary:has-text("Installer l’entreprise")'); await page.waitForSelector('h3:has-text("est installée")');
+    await page.click('button:has-text("Retour à la liste")');
     await page.waitForFunction((c) => document.querySelector('table')?.innerText.includes(c), uc);
+    const ligne = await page.locator(`tr:has-text("${uc}")`).innerText(); ok(ligne.includes('CM') && ligne.includes('EN') && ligne.includes('Vif'), ligne);
   });
   await T.test('Choisir une entreprise débloque les modules métier', async () => {
-    await page.selectOption('select[aria-label=entreprise]', `alpha${S}`);
+    await page.selectOption('select[aria-label="Choisir une entreprise"]', `alpha${S}`);
     await page.waitForSelector('nav.side a:has-text("Employés")');
     const liens = await page.locator('nav.side a').allInnerTexts();
     for (const l of ['Organigramme', 'Employés', 'Contrats', 'Rôles et accès', "Journal d'audit"]) ok(liens.includes(l), 'manque ' + l);
   });
   await T.test('Tableau de bord : 4 indicateurs, effectif par direction et écrans « Bientôt » dans le menu', async () => {
-    await page.click('nav.side a:text-is("Tableau de bord")'); await page.waitForSelector('.kpi b');
+    await page.click('nav.side a:has(.lbl:text-is("Tableau de bord"))'); await page.waitForSelector('.kpi b');
     eq(await page.locator('.kpi').count(), 4);
     await page.waitForSelector('.barre');
     const nav = await page.locator('nav.side a').allInnerTexts();
@@ -95,27 +103,34 @@ const fs = require('fs');
     ok((await page.locator('.pager').innerText()).includes('/'));
     await page.fill('.filtres input', 'ALICE'); await page.waitForFunction(() => document.querySelectorAll('tbody tr').length === 2);
     await page.click('button.primary:has-text("Nouvel employé")');
-    const f = page.locator('form.card').first();
-    await f.locator('input').nth(1).fill('NDONGO'); await f.locator('input').nth(2).fill('Marie'); await f.locator('button.primary').click();
-    await page.waitForSelector('form.card', { state: 'detached' });
-    await page.fill('.filtres input', 'NDONGO'); await page.waitForFunction(() => { const r = document.querySelectorAll('tbody tr'); return r.length === 1 && r[0].innerText.includes('NDONGO'); });
-    await page.click('tbody tr a'); await page.waitForSelector('h1:has-text("Marie NDONGO")');
+    const f = page.locator('dialog[open] form');
+    await f.locator('input').nth(0).fill('NDONGO'); await f.locator('input').nth(1).fill('Marie'); await f.locator('button.primary').click();
+    await page.waitForSelector('h1:has-text("Marie NDONGO")');
+  });
+  await T.test('Fiche : bouton Modifier, enregistrement et parcours (mutation)', async () => {
+    await page.click('.fiche-entete button:has-text("Modifier")'); await page.waitForSelector('dialog[open]');
+    await page.locator('dialog[open] input[type=tel]').fill('+237 699 00 11 22');
+    await page.locator('dialog[open] select').nth(4).selectOption({ index: 1 });
+    await page.click('dialog[open] button.primary'); await page.waitForSelector('dialog[open]', { state: 'detached' });
+    await page.waitForFunction(() => document.querySelector('.infos')?.innerText.includes('+237 699 00 11 22'));
   });
   await T.test('Fiche : contrat CDI créé, activé, avenant de salaire', async () => {
-    await page.click('role=tab[name="Contrats"]'); await page.waitForSelector('form.card');
-    const f = page.locator('form.card').first();
-    await f.locator('input[type=number]').fill('250000'); await f.locator('button.primary').click();
-    await page.waitForSelector('tbody button:has-text("Activer")'); await page.click('tbody button:has-text("Activer")');
-    await page.waitForSelector('tbody button:has-text("Avenant")'); await page.click('tbody button:has-text("Avenant")');
-    const a = page.locator('form.card').nth(1);
-    await a.locator('input').nth(0).fill('Augmentation'); await a.locator('input[type=number]').fill('275000'); await a.locator('button.primary').click();
-    await page.waitForFunction(() => /275/.test(document.querySelector('tbody')?.innerText ?? ''));
+    await page.click('role=tab[name="Contrats"]'); await page.click('button:has-text("Nouveau contrat")'); await page.waitForSelector('dialog[open]');
+    await page.locator('dialog[open] input[type=number]').nth(1).fill('250000'); await page.click('dialog[open] button.primary');
+    await page.waitForSelector('tbody tr:has-text("Actif")');
+    await page.click('tbody a:has-text("Ouvrir")'); await page.waitForSelector('h1:has-text("Contrat de travail")');
+    await page.click('button:has-text("Nouvel avenant")'); await page.waitForSelector('dialog[open]');
+    await page.locator('dialog[open] input').nth(0).fill('Augmentation'); await page.locator('dialog[open] input[type=number]').nth(0).fill('275000');
+    await page.click('dialog[open] button.primary'); await page.waitForSelector('dialog[open]', { state: 'detached' });
+    await page.waitForFunction(() => /275/.test(document.querySelector('td.changement')?.innerText ?? ''));
+    await page.goBack(); await page.waitForSelector('.fiche-entete');
   });
   await T.test('Parcours de l’employé affiche l’embauche', async () => {
     await page.click('role=tab[name="Parcours"]'); await page.waitForSelector('tbody tr'); ok((await txt('tbody')).includes('Embauche'));
   });
   await T.test('Alertes contrats : écran accessible', async () => {
-    await page.click('nav.side a:text-is("Contrats")'); await page.waitForSelector('table'); eq(await txt('h1'), 'Contrats et échéances');
+    await page.click('nav.side a:has-text("Contrats")'); await page.waitForSelector('table'); eq(await txt('h1'), 'Contrats');
+    await page.click('role=tab[name=/Échéances/]'); await page.waitForSelector('table');
   });
   await T.test('Rôles et accès : 6 rôles livrés et création d’un utilisateur', async () => {
     await page.click('nav.side >> text=Rôles et accès'); await page.waitForSelector('.card h2');
@@ -133,39 +148,41 @@ const fs = require('fs');
   });
   await T.test('Langues : navigation en anglais puis espagnol, persistante après rechargement', async () => {
     await page.selectOption('.top select[aria-label="Langue"]', 'en');
-    const nav = await page.locator('nav.side a').allInnerTexts(); for (const l of ['Dashboard', 'Companies', 'Org chart', 'Employees', 'Contracts', 'Roles and access', 'Audit log']) ok(nav.includes(l), 'manque ' + l);
+    const nav = await page.locator('nav.side a:not(.me) .lbl').allInnerTexts(); for (const l of ['Dashboard', 'Companies', 'Org chart', 'Employees', 'Contracts', 'Roles and access', 'Audit log']) ok(nav.includes(l), 'manque ' + l);
     await page.selectOption('.top select[aria-label="Language"]', 'es');
-    ok((await page.locator('nav.side a').allInnerTexts()).includes('Empleados'));
-    await page.reload(); await page.waitForSelector('nav.side'); ok((await page.locator('nav.side a').allInnerTexts()).includes('Empleados'));
+    ok((await page.locator('nav.side a .lbl').allInnerTexts()).includes('Empleados'));
+    await page.reload(); await page.waitForSelector('nav.side'); ok((await page.locator('nav.side a .lbl').allInnerTexts()).includes('Empleados'));
     await page.click('nav.side >> text=Empleados'); await page.waitForSelector('table'); eq(await txt('h1'), 'Empleados');
-    await page.selectOption('.top select >> nth=1', 'fr');
+    await page.selectOption('.top select.choix-langue', 'fr');
   });
   await T.test('Thèmes Corporate, Clair, Vif × clair/sombre : variables CSS appliquées', async () => {
     const lire = () => page.evaluate(() => ({ theme: document.documentElement.dataset.theme, mode: document.documentElement.dataset.mode, primary: getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim(), bg: getComputedStyle(document.body).backgroundColor }));
     const vus = new Set();
+    await page.goto(BASE + '/profil'); await page.waitForSelector('h1:has-text("Mon profil")');
+    const sel = (i) => page.locator('.content select').nth(i);
     for (const th of ['corporate', 'clair', 'vif']) for (const mode of ['light', 'dark']) {
-      await page.selectOption('.top select >> nth=2', th); await page.selectOption('.top select >> nth=3', mode);
+      await sel(2).selectOption(th); await sel(1).selectOption(mode);
       const v = await lire(); eq([v.theme, v.mode], [th, mode]); vus.add(v.primary + '|' + v.bg);
       await page.screenshot({ path: `shots/theme-${th}-${mode}.png` });
     }
     eq(vus.size, 6, 'les 6 combinaisons doivent avoir un rendu distinct');
-    await page.selectOption('.top select >> nth=2', 'corporate'); await page.selectOption('.top select >> nth=3', 'light');
+    await sel(2).selectOption('corporate'); await sel(1).selectOption('light');
   });
   await T.test('Thème conservé après rechargement', async () => {
-    await page.selectOption('.top select >> nth=2', 'vif'); await page.reload(); await page.waitForSelector('nav.side');
-    eq(await page.evaluate(() => document.documentElement.dataset.theme), 'vif'); await page.selectOption('.top select >> nth=2', 'corporate');
+    await page.locator('.content select').nth(2).selectOption('vif'); await page.reload(); await page.waitForSelector('nav.side');
+    eq(await page.evaluate(() => document.documentElement.dataset.theme), 'vif'); await page.locator('.content select').nth(2).selectOption('');
   });
   await T.test('Mobile 375 px : pas de défilement horizontal sur les écrans principaux', async () => {
     await page.setViewportSize({ width: 375, height: 800 });
     for (const lien of ['Organigramme', 'Employés', 'Rôles et accès', "Journal d'audit", 'Contrats']) {
-      await page.click(`nav.side a:text-is("${lien}")`); await page.waitForTimeout(400);
+      await page.click(`nav.side a:has(.lbl:text-is("${lien}"))`); await page.waitForTimeout(400);
       const d = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(d <= 1, `${lien}: débordement ${d}px`);
     }
     await page.screenshot({ path: 'shots/mobile-audit.png' });
     await page.setViewportSize({ width: 1280, height: 800 });
   });
   await T.test('Déconnexion : retour à la connexion, jeton supprimé', async () => {
-    await page.click('.top button'); await page.waitForSelector('input[type=email]');
+    await page.click('.profil-btn'); await page.click('role=menuitem[name=/Déconnexion/]'); await page.waitForSelector('input[type=email]');
     eq(await page.evaluate(() => sessionStorage.getItem('jeton')), null);
   });
   await T.test('Session expirée (jeton invalide) : retour à la connexion', async () => {

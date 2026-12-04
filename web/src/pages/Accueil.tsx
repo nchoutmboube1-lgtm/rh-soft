@@ -11,14 +11,14 @@ type Tdb = {
   a_venir: { type: string; date: string; employe: string; employe_id: string }[];
 };
 
-export default function Accueil({ lie, ent }: { lie: boolean; ent: any }) {
+export default function Accueil({ lie, ent, prenom }: { lie: boolean; ent: any; prenom?: string }) {
   const { t, i18n } = useTranslation();
   const { moi, peut } = useAuth();
   const lang = i18n.language;
   const d = useQuery({ queryKey: ['tdb'], queryFn: () => get<Tdb>('/tableau-de-bord'), enabled: lie && peut('employes') });
-  const emp = useQuery({ queryKey: ['moi-emp', moi?.utilisateur.employe_id], queryFn: () => get<any>(`/employes/${moi!.utilisateur.employe_id}`), enabled: !!moi?.utilisateur.employe_id && lie, retry: false });
-  const brut = emp.data?.prenoms ?? (moi?.utilisateur.email.split('@')[0] ?? '').split(/[._-]/)[0];
-  const nom = brut.charAt(0).toUpperCase() + brut.slice(1);
+  // Prénom de la fiche employé liée ; sinon le nom du rôle (jamais un morceau d'adresse e-mail).
+  const role = moi?.roles[0] ?? '';
+  const nom = prenom ?? (i18n.exists(`roleNoms.${role}`) ? t(`roleNoms.${role}`) : '');
   const dateLongue = new Intl.DateTimeFormat(({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES' } as any)[lang] ?? 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
   const t2 = d.data;
   const max = Math.max(1, ...(t2?.par_direction ?? []).map((x) => x.effectif));

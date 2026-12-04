@@ -33,11 +33,14 @@ class OrganisationController extends Controller
         $unites = UniteOrg::active($r->input('date'))->orderBy('code')->get();
         $parEnfants = $unites->groupBy('parent_id');
         $direct = \App\Models\Employe::where('statut', 'actif')->whereNotNull('unite_org_id')->selectRaw('unite_org_id, count(*) as n')->groupBy('unite_org_id')->pluck('n', 'unite_org_id');
-        $construire = function ($parentId) use (&$construire, $parEnfants, $direct) {
-            return ($parEnfants[$parentId] ?? collect())->map(function ($u) use (&$construire, $direct) {
+        $resp = \App\Models\Employe::whereIn('id', $unites->pluck('responsable_employe_id')->filter())->get(['id', 'nom', 'prenoms'])->keyBy('id');
+        $construire = function ($parentId) use (&$construire, $parEnfants, $direct, $resp) {
+            return ($parEnfants[$parentId] ?? collect())->map(function ($u) use (&$construire, $direct, $resp) {
                 $enfants = $construire($u->id);
                 $effectif = (int) ($direct[$u->id] ?? 0) + collect($enfants)->sum('effectif');
-                return $u->toArray() + ['enfants' => $enfants, 'effectif' => $effectif];
+                $r = $resp[$u->responsable_employe_id] ?? null;
+                return $u->toArray() + ['enfants' => $enfants, 'effectif' => $effectif,
+                    'responsable' => $r ? ['id' => $r->id, 'nom' => trim(mb_substr($r->prenoms, 0, 1).'. '.$r->nom)] : null];
             })->values();
         };
         return $construire(null);
@@ -77,7 +80,7 @@ class OrganisationController extends Controller
             'code' => ['required', 'string', 'max:30'],
             'libelle' => 'required|array',
             'libelle.fr' => 'required|string',
-            'responsable_employe_id' => 'nullable|uuid',
+            'responsable_employe_id' => ['nullable', 'uuid', Rule::exists('employes', 'id')->where('entreprise_id', \App\Support\EntrepriseContext::id())->whereNull('deleted_at')],
             'date_debut' => 'required|date',
             'date_fin' => 'nullable|date|after_or_equal:date_debut',
         ]);
@@ -112,7 +115,8 @@ class OrganisationController extends Controller
 
     public function etablissements()
     {
-        return Etablissement::orderBy('nom')->get();
+        $n = \App\Models\Employe::where('statut', 'actif')->selectRaw('etablissement_id, count(*) n')->groupBy('etablissement_id')->pluck('n', 'etablissement_id');
+        return Etablissement::orderBy('nom')->get()->map(fn ($e) => $e->toArray() + ['effectif' => (int) ($n[$e->id] ?? 0)]);
     }
 
     public function creerEtablissement(Request $r)
@@ -147,7 +151,8 @@ class OrganisationController extends Controller
 
     public function emplois()
     {
-        return Emploi::orderBy('code')->get();
+        $n = \App\Models\Employe::where('statut', 'actif')->selectRaw('emploi_id, count(*) n')->groupBy('emploi_id')->pluck('n', 'emploi_id');
+        return Emploi::orderBy('code')->get()->map(fn ($e) => $e->toArray() + ['postes' => (int) ($n[$e->id] ?? 0)]);
     }
 
     public function creerEmploi(Request $r)

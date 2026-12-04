@@ -21,6 +21,32 @@ class ContratController extends Controller
     /** Champs modifiables par avenant. */
     public const MODIFIABLES = ['salaire_base', 'temps_travail_hebdo', 'emploi_id', 'categorie', 'echelon', 'date_fin'];
 
+    /** Liste des contrats (filtres : statut, type, recherche sur l'employé). */
+    public function index(Request $r)
+    {
+        $q = $this->visibles($r)->with('employe:id,matricule,nom,prenoms,emploi_id,unite_org_id')
+            ->join('employes', 'employes.id', '=', 'contrats.employe_id')->select('contrats.*')
+            ->orderBy('employes.nom')->orderByDesc('contrats.date_debut');
+        $q->where('contrats.statut', $r->input('statut', 'actif') ?: 'actif');
+        if ($r->filled('type')) {
+            $q->where('contrats.type', $r->input('type'));
+        }
+        if ($r->filled('q')) {
+            $t = '%'.str_replace(['%', '_'], ['\\%', '\\_'], $r->input('q')).'%';
+            $q->where(fn ($w) => $w->where('employes.nom', 'like', $t)->orWhere('employes.prenoms', 'like', $t)->orWhere('employes.matricule', 'like', $t));
+        }
+        $page = $q->paginate(min((int) $r->input('par_page', 50), 200));
+        $emplois = \App\Models\Emploi::whereIn('id', $page->getCollection()->pluck('emploi_id')->merge($page->getCollection()->pluck('employe.emploi_id'))->filter()->unique())->get(['id', 'code', 'intitule'])->keyBy('id');
+        $page->getCollection()->transform(function ($c) use ($r, $emplois) {
+            $d = $this->presenter($r, $c);
+            $em = $emplois[$c->emploi_id ?? $c->employe?->emploi_id] ?? null;
+            $d['employe'] = $c->employe?->only(['id', 'matricule', 'nom', 'prenoms']);
+            $d['emploi'] = $em ? ['code' => $em->code, 'intitule' => $em->intitule] : null;
+            return $d;
+        });
+        return $page;
+    }
+
     public function parEmploye(Request $r, string $employeId)
     {
         $this->employeVisible($r, $employeId);
@@ -29,8 +55,18 @@ class ContratController extends Controller
 
     public function show(Request $r, string $id)
     {
-        $c = $this->visibles($r)->with('avenants')->findOrFail($id);
-        return $this->presenter($r, $c) + ['avenants' => $c->avenants->map(fn ($a) => $this->presenterAvenant($r, $c, $a))];
+        $c = $this->visibles($r)->with(['avenants' => fn ($q) => $q->orderByDesc('date_effet')->orderByDesc('created_at'), 'employe'])->findOrFail($id);
+        $e = $c->employe;
+        $em = \App\Models\Emploi::find($c->emploi_id ?? $e?->emploi_id);
+        $et = $e?->etablissement_id ? \App\Models\Etablissement::find($e->etablissement_id) : null;
+        $precedents = Contrat::where('employe_id', $c->employe_id)->where('id', '!=', $c->id)->where('date_debut', '<', $c->date_debut)->orderBy('date_debut')->get(['id', 'type', 'date_debut', 'date_fin', 'statut']);
+        return $this->presenter($r, $c) + [
+            'avenants' => $c->avenants->map(fn ($a) => $this->presenterAvenant($r, $c, $a)),
+            'employe' => $e?->only(['id', 'matricule', 'nom', 'prenoms', 'date_embauche']),
+            'emploi' => $em ? ['id' => $em->id, 'code' => $em->code, 'intitule' => $em->intitule, 'categorie' => $em->categorie, 'echelon' => $em->echelon] : null,
+            'etablissement' => $et ? ['nom' => $et->nom, 'ville' => $et->ville] : null,
+            'precedents' => $precedents,
+        ];
     }
 
     public function creer(Request $r, string $employeId)

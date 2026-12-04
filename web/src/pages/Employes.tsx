@@ -1,15 +1,15 @@
-import { useState, type FormEvent } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { get, post } from '../api';
+import { useQuery } from '@tanstack/react-query';
+import { get } from '../api';
+import EmployeForm from './EmployeForm';
 import { useAuth } from '../auth';
-import { Avatar, Champ, Entete, Icone, MessageErreur, Pastille, dateCourte, libelle, moisAnnee } from '../ui';
+import { Avatar, Entete, Icone, Pastille, dateCourte, libelle, moisAnnee } from '../ui';
 
 export default function Employes() {
   const { t, i18n } = useTranslation();
   const { peut } = useAuth();
-  const qc = useQueryClient();
   const lang = i18n.language;
   const [params] = useSearchParams();
   const [q, setQ] = useState(params.get('q') ?? '');
@@ -22,20 +22,13 @@ export default function Employes() {
     queryFn: () => get(`/employes?page=${page}&q=${encodeURIComponent(q)}${statut ? `&statut=${statut}` : ''}${direction ? `&unite_id=${direction}` : ''}${typeContrat ? `&type_contrat=${typeContrat}` : ''}`),
   });
   const unites = useQuery({ queryKey: ['unites'], queryFn: () => get<any[]>('/organisation/unites'), enabled: peut('organisation') });
-  const emplois = useQuery({ queryKey: ['emplois'], queryFn: () => get<any[]>('/organisation/emplois'), enabled: peut('organisation') });
   const toutes = unites.data ?? [];
   const racines = new Set(toutes.filter((u) => !u.parent_id).map((u) => u.id));
   const sous = toutes.filter((u) => u.parent_id && racines.has(u.parent_id));
   const directions = sous.length ? sous : toutes.filter((u) => !u.parent_id);
 
-  const vide = { matricule: '', nom: '', prenoms: '', email: '', telephone: '', date_embauche: new Date().toISOString().slice(0, 10), unite_org_id: '', emploi_id: '', n_cnps: '', niu: '' };
-  const [f, setF] = useState(vide);
   const [ouvert, setOuvert] = useState(params.get('nouveau') === '1');
-  const creer = useMutation({
-    mutationFn: () => post('/employes', Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v === '' ? null : v]))),
-    onSuccess: () => { void qc.invalidateQueries({ queryKey: ['employes'] }); void qc.invalidateQueries({ queryKey: ['tdb'] }); setF(vide); setOuvert(false); },
-  });
-  const set = (k: string) => (e: any) => setF({ ...f, [k]: e.target.value });
+  const navigate = useNavigate();
   const ecrire = peut('employes', 'ecriture');
   const total = liste.data?.total ?? 0;
 
@@ -54,28 +47,9 @@ export default function Employes() {
   return (
     <>
       <Entete titre={t('emp.titre')} sous={t('pers.sous', { n: total, d: directions.length })}>
-        {ecrire && <button className="btn primary" onClick={() => setOuvert(!ouvert)}><Icone nom="plus" />{t('emp.nouveau')}</button>}
+        {ecrire && <button className="btn primary" onClick={() => setOuvert(true)}><Icone nom="plus" />{t('emp.nouveau')}</button>}
       </Entete>
-      {ouvert && (
-        <form className="card" onSubmit={(e: FormEvent) => { e.preventDefault(); creer.mutate(); }}>
-          <div className="row">
-            <Champ label={t('emp.matricule')}><input value={f.matricule} onChange={set('matricule')} /></Champ>
-            <Champ label={t('emp.nom')}><input required value={f.nom} onChange={set('nom')} /></Champ>
-            <Champ label={t('emp.prenoms')}><input required value={f.prenoms} onChange={set('prenoms')} /></Champ>
-            <Champ label={t('emp.email')}><input type="email" value={f.email} onChange={set('email')} /></Champ>
-            <Champ label={t('emp.telephone')}><input value={f.telephone} onChange={set('telephone')} /></Champ>
-            <Champ label={t('emp.dateEmbauche')}><input type="date" required value={f.date_embauche} onChange={set('date_embauche')} /></Champ>
-          </div>
-          <div className="row" style={{ marginTop: 12 }}>
-            <Champ label={t('emp.unite')}><select value={f.unite_org_id} onChange={set('unite_org_id')}><option value="" />{(unites.data ?? []).map((u) => <option key={u.id} value={u.id}>{u.code} {libelle(u.libelle, lang)}</option>)}</select></Champ>
-            <Champ label={t('emp.emploi')}><select value={f.emploi_id} onChange={set('emploi_id')}><option value="" />{(emplois.data ?? []).map((u) => <option key={u.id} value={u.id}>{libelle(u.intitule, lang)}</option>)}</select></Champ>
-            <Champ label={t('emp.cnps')}><input value={f.n_cnps} onChange={set('n_cnps')} /></Champ>
-            <Champ label={t('emp.niu')}><input value={f.niu} onChange={set('niu')} /></Champ>
-          </div>
-          <MessageErreur erreur={creer.error} />
-          <p><button className="primary" disabled={creer.isPending}>{t('app.creer')}</button></p>
-        </form>
-      )}
+      {ouvert && <EmployeForm onFermer={() => setOuvert(false)} onEnregistre={(e) => navigate(`/employes/${e.id}`)} />}
       <div className="filtres">
         <input type="search" aria-label={t('app.rechercher')} placeholder={t('pers.rechercherPlaceholder')} value={q} onChange={(e) => { setQ(e.target.value); setPage(1); }} />
         {peut('organisation') && (

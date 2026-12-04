@@ -1,0 +1,247 @@
+{
+ "base": "http://127.0.0.1:8000",
+ "suffix": "r2",
+ "date": "2026-12-04T22:47:14.764Z",
+ "perf": {
+  "liste_ms": 64,
+  "recherche_ms": 29,
+  "manager_ms": 23
+ },
+ "resultats": [
+  {
+   "groupe": "1. Disponibilité et sécurité de base",
+   "nom": "L'API répond",
+   "ok": true
+  },
+  {
+   "groupe": "1. Disponibilité et sécurité de base",
+   "nom": "Route protégée sans jeton : 401",
+   "ok": true
+  },
+  {
+   "groupe": "1. Disponibilité et sécurité de base",
+   "nom": "Jeton invalide : 401",
+   "ok": true
+  },
+  {
+   "groupe": "1. Disponibilité et sécurité de base",
+   "nom": "Le journal et les rôles ne sont pas modifiables via l’API (pas de route PUT/DELETE audit)",
+   "ok": true
+  },
+  {
+   "groupe": "2. Connexion, blocage et double authentification",
+   "nom": "Super-administrateur : 2FA obligatoire à la première connexion",
+   "ok": true
+  },
+  {
+   "groupe": "2. Connexion, blocage et double authentification",
+   "nom": "Mauvais mot de passe : 401 sans révéler si le compte existe",
+   "ok": true
+  },
+  {
+   "groupe": "2. Connexion, blocage et double authentification",
+   "nom": "Connexion super-admin avec code 2FA valide",
+   "ok": true
+  },
+  {
+   "groupe": "2. Connexion, blocage et double authentification",
+   "nom": "Code 2FA erroné refusé",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Le super-admin crée l'entreprise alpha avec son administrateur",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Le super-admin crée l'entreprise beta avec son administrateur",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Code entreprise en double refusé",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Mot de passe de moins de 12 caractères refusé",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Administrateur : 2FA à configurer puis connexion",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Un administrateur de client ne peut ni lister ni créer d’entreprise",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Un compte d’une entreprise ne se connecte pas sur une autre",
+   "ok": true
+  },
+  {
+   "groupe": "3. Entreprises et séparation des clients",
+   "nom": "Un administrateur ne peut pas attribuer le rôle super-administrateur",
+   "ok": true
+  },
+  {
+   "groupe": "4. Organigramme et référentiels",
+   "nom": "Création d'une arborescence direction > département > service",
+   "ok": true
+  },
+  {
+   "groupe": "4. Organigramme et référentiels",
+   "nom": "Boucle dans l’organigramme refusée",
+   "ok": true
+  },
+  {
+   "groupe": "4. Organigramme et référentiels",
+   "nom": "Fermeture refusée tant que des sous-unités sont actives",
+   "ok": true
+  },
+  {
+   "groupe": "4. Organigramme et référentiels",
+   "nom": "Fermer une unité la retire de l’organigramme courant mais la garde dans l’historique",
+   "ok": true
+  },
+  {
+   "groupe": "4. Organigramme et référentiels",
+   "nom": "Établissement avec n° employeur CNPS, emploi unique par code, référentiel multilingue",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Création des employés (matricule unique, auto-généré si absent)",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Comptes RH, manager, employé, paie créés et connectés",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Le manager voit son équipe (directe et indirecte), pas les autres",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "L’employé ne voit que lui-même",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Données sensibles (CNPS, NIU, RIB) masquées au manager, visibles au RH et à l’employé concerné",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Droits d’écriture refusés : employé, manager (employés et organisation)",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Accès aux rôles et au journal d’audit : refusé au manager et à l’employé",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Mutation puis promotion alimentent le parcours",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Recherche par nom, filtre de statut et injection SQL sans effet",
+   "ok": true
+  },
+  {
+   "groupe": "5. Employés, rôles et périmètres",
+   "nom": "Référence vers une autre entreprise refusée",
+   "ok": true
+  },
+  {
+   "groupe": "6. Isolation entre les deux entreprises",
+   "nom": "La 2e entreprise ne voit aucune donnée de la 1re",
+   "ok": true
+  },
+  {
+   "groupe": "6. Isolation entre les deux entreprises",
+   "nom": "Accès direct par identifiant à une fiche d’une autre entreprise : 404",
+   "ok": true
+  },
+  {
+   "groupe": "6. Isolation entre les deux entreprises",
+   "nom": "Rôle personnalisé créé chez l’une invisible chez l’autre ; matricule identique autorisé",
+   "ok": true
+  },
+  {
+   "groupe": "6. Isolation entre les deux entreprises",
+   "nom": "Rôles livrés non modifiables",
+   "ok": true
+  },
+  {
+   "groupe": "7. Contrats, avenants et alertes",
+   "nom": "Un seul contrat actif par employé",
+   "ok": true
+  },
+  {
+   "groupe": "7. Contrats, avenants et alertes",
+   "nom": "CDD sans date de fin refusé ; CDI avec date de fin refusé",
+   "ok": true
+  },
+  {
+   "groupe": "7. Contrats, avenants et alertes",
+   "nom": "Avenant : avant/après conservés et contrat mis à jour ; modification directe d’un contrat actif refusée",
+   "ok": true
+  },
+  {
+   "groupe": "7. Contrats, avenants et alertes",
+   "nom": "Salaires : visibles pour la paie et l’employé concerné ; contrats interdits au manager",
+   "ok": true
+  },
+  {
+   "groupe": "7. Contrats, avenants et alertes",
+   "nom": "Alertes : fin d’essai et fin de CDD dans la période, contrat lointain ignoré",
+   "ok": true
+  },
+  {
+   "groupe": "7. Contrats, avenants et alertes",
+   "nom": "Sortie d’un employé : statut, contrat actif clos, nouveau contrat refusé",
+   "ok": true
+  },
+  {
+   "groupe": "8. Journal d’audit",
+   "nom": "Chaque création/modification est tracée avec avant et après, sans secrets",
+   "ok": true
+  },
+  {
+   "groupe": "8. Journal d’audit",
+   "nom": "Les connexions réussies et les échecs sont journalisés",
+   "ok": true
+  },
+  {
+   "groupe": "8. Journal d’audit",
+   "nom": "Aucune route ne permet de modifier ou supprimer le journal",
+   "ok": true
+  },
+  {
+   "groupe": "9. Blocage de compte",
+   "nom": "3 échecs bloquent le compte (423), même avec le bon mot de passe",
+   "ok": true
+  },
+  {
+   "groupe": "10. Déconnexion",
+   "nom": "Déconnexion invalide le jeton",
+   "ok": true
+  },
+  {
+   "groupe": "11. Volume et performance",
+   "nom": "Création de 250 employés puis liste en moins de 2 secondes",
+   "ok": true
+  }
+ ]
+}

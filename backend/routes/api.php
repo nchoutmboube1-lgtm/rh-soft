@@ -98,6 +98,7 @@ Route::prefix('v1')->group(function () {
 
         Route::controller(ContratController::class)->group(function () {
             Route::middleware('droit:contrats,lecture')->group(function () {
+                Route::get('/contrats', 'index');
                 Route::get('/contrats/alertes', 'alertes');
                 Route::get('/contrats/{id}', 'show');
                 Route::get('/employes/{employeId}/contrats', 'parEmploye');

@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ErreurApi } from './api';
 
@@ -58,6 +58,15 @@ const ICONES: Record<string, string> = {
   plus: 'M12 5v14 M5 12h14',
   download: 'M12 3v12 M7 10l5 5 5-5 M4 21h16',
   building: 'M4 21V4h10v17 M14 9h6v12 M8 8h2 M8 12h2 M8 16h2',
+  soleil: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10 M12 1v2 M12 21v2 M4.2 4.2l1.4 1.4 M18.4 18.4l1.4 1.4 M1 12h2 M21 12h2 M4.2 19.8l1.4-1.4 M18.4 5.6l1.4-1.4',
+  lune: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+  sortie: 'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9',
+  edit: 'M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',
+  upload: 'M12 21V9 M7 14l5-5 5 5 M4 3h16',
+  trash: 'M3 6h18 M8 6V4h8v2 M6 6l1 14h10l1-14',
+  check: 'M5 12l5 5L20 7',
+  print: 'M6 9V3h12v6 M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 14h12v7H6z',
+  key: 'M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7z',
 };
 export function Icone({ nom, taille = 18 }: { nom: string; taille?: number }) {
   return <svg className="ic" width={taille} height={taille} viewBox="0 0 24 24" aria-hidden="true">{(ICONES[nom] ?? ICONES.doc).split(' M').map((d, i) => <path key={i} d={(i ? 'M' : '') + d} />)}</svg>;
@@ -90,3 +99,30 @@ export const dateCourte = (iso: string | null | undefined, lang: string) =>
   iso ? new Intl.DateTimeFormat(({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES' } as any)[lang] ?? 'fr-FR', { day: 'numeric', month: 'short' }).format(new Date(iso + 'T00:00:00')) : '';
 export const moisAnnee = (iso: string | null | undefined, lang: string) =>
   iso ? new Intl.DateTimeFormat(({ fr: 'fr-FR', en: 'en-GB', es: 'es-ES' } as any)[lang] ?? 'fr-FR', { month: '2-digit', year: 'numeric' }).format(new Date(iso + 'T00:00:00')) : '';
+
+/** Fenêtre modale accessible (dialog natif) : Échap ou le bouton ferment. */
+export function Modale({ titre, onFermer, children, large }: { titre: ReactNode; onFermer: () => void; children: ReactNode; large?: boolean }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { const d = ref.current; if (d && !d.open) d.showModal(); return () => d?.close(); }, []);
+  return (
+    <dialog ref={ref} className={`modale${large ? ' large' : ''}`} onCancel={(e) => { e.preventDefault(); onFermer(); }}>
+      <div className="modale-tete"><h2>{titre}</h2><button type="button" className="fermer" aria-label="×" onClick={onFermer}>×</button></div>
+      <div className="modale-corps">{children}</div>
+    </dialog>
+  );
+}
+
+/** Demande de confirmation dans une modale (jamais de window.confirm). */
+export function Confirmation({ message, onOui, onNon, libelleOui, danger }: { message: ReactNode; onOui: () => void; onNon: () => void; libelleOui: string; danger?: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <Modale titre={message} onFermer={onNon}>
+      <div className="modale-pied">
+        <button type="button" onClick={onNon}>{t('app.annuler')}</button>
+        <button type="button" className={danger ? 'btn danger-plein' : 'btn primary'} onClick={onOui}>{libelleOui}</button>
+      </div>
+    </Modale>
+  );
+}
+
+export function Vide({ children }: { children: ReactNode }) { return <div className="vide">{children}</div>; }

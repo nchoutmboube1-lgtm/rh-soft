@@ -34,3 +34,29 @@ export const get = <T = any>(c: string) => api<T>('GET', c);
 export const post = <T = any>(c: string, b?: unknown) => api<T>('POST', c, b ?? {});
 export const put = <T = any>(c: string, b?: unknown) => api<T>('PUT', c, b ?? {});
 export const del = <T = any>(c: string) => api<T>('DELETE', c);
+
+/** Envoi de fichier (multipart) : logo, documents, imports. */
+export async function envoyerFichier<T = any>(chemin: string, champ: string, fichier: File, extra: Record<string, string> = {}): Promise<T> {
+  const fd = new FormData();
+  fd.append(champ, fichier);
+  Object.entries(extra).forEach(([k, v]) => fd.append(k, v));
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (jeton) headers.Authorization = `Bearer ${jeton}`;
+  if (entrepriseActive) headers['X-Entreprise'] = entrepriseActive;
+  const r = await fetch(BASE + chemin, { method: 'POST', headers, body: fd });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new ErreurApi(r.status, data.erreur ?? data.message ?? 'erreur', data.errors);
+  return data as T;
+}
+
+/** Téléchargement authentifié (PDF, Excel) : ouvre le fichier reçu. */
+export async function telecharger(chemin: string, nom: string): Promise<void> {
+  const headers: Record<string, string> = {};
+  if (jeton) headers.Authorization = `Bearer ${jeton}`;
+  if (entrepriseActive) headers['X-Entreprise'] = entrepriseActive;
+  const r = await fetch(BASE + chemin, { headers });
+  if (!r.ok) throw new ErreurApi(r.status, 'erreur');
+  const url = URL.createObjectURL(await r.blob());
+  const a = document.createElement('a'); a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}

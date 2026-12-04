@@ -3,19 +3,59 @@ import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { del, get, post } from '../api';
 import { useAuth } from '../auth';
-import { Champ, Entete, Icone, MessageErreur, Tableau, libelle } from '../ui';
+import { Champ, Confirmation, Entete, Icone, MessageErreur, Tableau, libelle } from '../ui';
 
-function Noeud({ n, lang, peutEcrire, onFermer }: { n: any; lang: string; peutEcrire: boolean; onFermer: (id: string) => void }) {
+/** Sous-unités d'une direction, aplaties en étiquettes (comme la maquette). */
+function SousUnites({ n, lang, prof, peutEcrire, onFermer }: { n: any; lang: string; prof: number; peutEcrire: boolean; onFermer: (u: any) => void }) {
   const { t } = useTranslation();
   return (
-    <li>
-      <div className={`org-noeud type-${n.type}`}>
-        <strong>{libelle(n.libelle, lang)}</strong>
-        <small>{n.effectif} · <span className="mono">{n.code}</span></small>
-        {peutEcrire && <button className="mini danger" title={t('org.fermer')} aria-label={`${t('org.fermer')} ${n.code}`} onClick={() => onFermer(n.id)}>×</button>}
-      </div>
-      {n.enfants?.length > 0 && <ul>{n.enfants.map((e: any) => <Noeud key={e.id} n={e} lang={lang} peutEcrire={peutEcrire} onFermer={onFermer} />)}</ul>}
-    </li>
+    <>
+      {(n.enfants ?? []).map((e: any) => (
+        <div key={e.id} className="oc-pile">
+          <span className={`oc-sous${prof > 1 ? ' n3' : ''}`} title={e.code}>
+            {libelle(e.libelle, lang)} · {e.effectif}
+            {peutEcrire && <button type="button" className="mini danger" aria-label={`${t('org.fermer')} ${e.code}`} onClick={() => onFermer(e)}>×</button>}
+          </span>
+          <SousUnites n={e} lang={lang} prof={prof + 1} peutEcrire={peutEcrire} onFermer={onFermer} />
+        </div>
+      ))}
+    </>
+  );
+}
+
+function Carte({ n, lang, racine, peutEcrire, onFermer }: { n: any; lang: string; racine?: boolean; peutEcrire: boolean; onFermer: (u: any) => void }) {
+  const { t } = useTranslation();
+  return (
+    <div className={racine ? 'oc-racine' : 'oc-carte'}>
+      <strong>{libelle(n.libelle, lang)}</strong>
+      <small>{n.effectif}{n.responsable ? ` · ${n.responsable.nom}` : ''} · {n.code}</small>
+      {peutEcrire && <button type="button" className="mini danger" aria-label={`${t('org.fermer')} ${n.code}`} onClick={() => onFermer(n)}>×</button>}
+    </div>
+  );
+}
+
+function Organigramme({ racines, lang, peutEcrire, onFermer }: { racines: any[]; lang: string; peutEcrire: boolean; onFermer: (u: any) => void }) {
+  return (
+    <>
+      {racines.map((r) => (
+        <div className="oc" key={r.id}>
+          <Carte n={r} lang={lang} racine peutEcrire={peutEcrire} onFermer={onFermer} />
+          {r.enfants?.length > 0 && (
+            <>
+              <div className="oc-tige" />
+              <div className="oc-rang">
+                {r.enfants.map((d: any) => (
+                  <div className="oc-col" key={d.id}>
+                    <Carte n={d} lang={lang} peutEcrire={peutEcrire} onFermer={onFermer} />
+                    <SousUnites n={d} lang={lang} prof={1} peutEcrire={peutEcrire} onFermer={onFermer} />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+    </>
   );
 }
 
@@ -37,18 +77,20 @@ export default function Organisation() {
     mutationFn: () => post('/organisation/unites', { type: u.type, code: u.code, libelle: { [i18n.language]: u.libelle, fr: u.libelle }, parent_id: u.parent_id || null, date_debut: u.date_debut }),
     onSuccess: () => { void inval(); setU({ ...u, code: '', libelle: '' }); setOuvert(''); },
   });
-  const fermer = useMutation({ mutationFn: (id: string) => post(`/organisation/unites/${id}/fermer`), onSuccess: inval });
+  const fermer = useMutation({ mutationFn: (id: string) => post(`/organisation/unites/${id}/fermer`), onSuccess: () => { setAFermer(null); void inval(); }, onError: () => setAFermer(null) });
+  const [aFermer, setAFermer] = useState<any>(null);
+  const [aSupprimer, setASupprimer] = useState<{ type: 'etab' | 'emploi'; x: any } | null>(null);
 
   const [e, setE] = useState({ nom: '', ville: '', n_employeur_cnps: '' });
   const creerE = useMutation({ mutationFn: () => post('/organisation/etablissements', e), onSuccess: () => { void inval(); setE({ nom: '', ville: '', n_employeur_cnps: '' }); setOuvert(''); } });
-  const supprE = useMutation({ mutationFn: (id: string) => del(`/organisation/etablissements/${id}`), onSuccess: inval });
+  const supprE = useMutation({ mutationFn: (id: string) => del(`/organisation/etablissements/${id}`), onSuccess: () => { setASupprimer(null); void inval(); }, onError: () => setASupprimer(null) });
 
   const [j, setJ] = useState({ code: '', intitule: '', categorie: '', echelon: '', salaire_minimum: '' });
   const creerJ = useMutation({
     mutationFn: () => post('/organisation/emplois', { code: j.code, intitule: { fr: j.intitule, [i18n.language]: j.intitule }, categorie: j.categorie || null, echelon: j.echelon || null, salaire_minimum: j.salaire_minimum || null }),
     onSuccess: () => { void inval(); setJ({ code: '', intitule: '', categorie: '', echelon: '', salaire_minimum: '' }); setOuvert(''); },
   });
-  const supprJ = useMutation({ mutationFn: (id: string) => del(`/organisation/emplois/${id}`), onSuccess: inval });
+  const supprJ = useMutation({ mutationFn: (id: string) => del(`/organisation/emplois/${id}`), onSuccess: () => { setASupprimer(null); void inval(); }, onError: () => setASupprimer(null) });
 
   const sub = (f: () => void) => (ev: FormEvent) => { ev.preventDefault(); f(); };
   const lang = i18n.language;
@@ -83,7 +125,7 @@ export default function Organisation() {
 
       <div className="card tree">
         <h3>{t('org2.chart', { n: total })}</h3>
-        {arbre.data?.length ? <ul className="orgchart">{arbre.data.map((n) => <Noeud key={n.id} n={n} lang={lang} peutEcrire={ecrire} onFermer={(id) => fermer.mutate(id)} />)}</ul> : <span className="muted">{t('app.aucun')}</span>}
+        {arbre.data?.length ? <Organigramme racines={arbre.data} lang={lang} peutEcrire={ecrire} onFermer={setAFermer} /> : <span className="muted">{t('app.aucun')}</span>}
         {fermer.error && <MessageErreur erreur={fermer.error} />}
       </div>
 
@@ -102,8 +144,8 @@ export default function Organisation() {
             </form>
           )}
           <Tableau>
-            <thead><tr><th>{t('org.nom')}</th><th>{t('org.ville')}</th><th>{t('org2.cnps')}</th>{ecrire && <th />}</tr></thead>
-            <tbody>{(etabs.data ?? []).map((x) => <tr key={x.id}><td>{x.nom}</td><td>{x.ville}</td><td className="mono">{x.n_employeur_cnps}</td>{ecrire && <td><button className="mini danger" aria-label={`${t('app.annuler')} ${x.nom}`} onClick={() => supprE.mutate(x.id)}>×</button></td>}</tr>)}</tbody>
+            <thead><tr><th>{t('org.nom')}</th><th>{t('org.ville')}</th><th>{t('org2.cnps')}</th><th className="droite">{t('org3.effectif')}</th>{ecrire && <th />}</tr></thead>
+            <tbody>{(etabs.data ?? []).map((x) => <tr key={x.id}><td>{x.nom}</td><td>{x.ville}</td><td className="mono">{x.n_employeur_cnps}</td><td className="droite">{x.effectif}</td>{ecrire && <td className="droite"><button className="mini danger" aria-label={`${t('org3.supprimer')} ${x.nom}`} onClick={() => setASupprimer({ type: 'etab', x })}><Icone nom="trash" taille={14} /></button></td>}</tr>)}</tbody>
           </Tableau>
         </div>
         <div className="card flush">
@@ -121,12 +163,16 @@ export default function Organisation() {
             </form>
           )}
           <Tableau>
-            <thead><tr><th>{t('org.code')}</th><th>{t('org.intitule')}</th><th>{t('org.categorie')}</th>{ecrire && <th />}</tr></thead>
-            <tbody>{(emplois.data ?? []).map((x) => <tr key={x.id}><td><span className="code">{x.code}</span></td><td>{libelle(x.intitule, lang)}</td><td>{x.categorie}{x.echelon ? ` · ${x.echelon}` : ''}</td>{ecrire && <td><button className="mini danger" aria-label={`${t('app.annuler')} ${x.code}`} onClick={() => supprJ.mutate(x.id)}>×</button></td>}</tr>)}</tbody>
+            <thead><tr><th>{t('org.code')}</th><th>{t('org.intitule')}</th><th>{t('org.categorie')}</th><th className="droite">{t('org3.postes')}</th>{ecrire && <th />}</tr></thead>
+            <tbody>{(emplois.data ?? []).map((x) => <tr key={x.id}><td><span className="code">{x.code}</span></td><td>{libelle(x.intitule, lang)}</td><td>{x.categorie ? t('org3.cat', { c: x.categorie, e: x.echelon ?? '—' }) : '—'}</td><td className="droite">{x.postes}</td>{ecrire && <td className="droite"><button className="mini danger" aria-label={`${t('org3.supprimer')} ${x.code}`} onClick={() => setASupprimer({ type: 'emploi', x })}><Icone nom="trash" taille={14} /></button></td>}</tr>)}</tbody>
           </Tableau>
         </div>
       </div>
+      <MessageErreur erreur={supprE.error ?? supprJ.error} />
       <p className="note">{t('org2.autres')}</p>
+      {aFermer && <Confirmation danger message={t('org3.confirmerFermer', { nom: libelle(aFermer.libelle, lang) })} libelleOui={t('org.fermer')} onNon={() => setAFermer(null)} onOui={() => fermer.mutate(aFermer.id)} />}
+      {aSupprimer && <Confirmation danger message={t('org3.confirmerSupprimer', { nom: aSupprimer.type === 'etab' ? aSupprimer.x.nom : libelle(aSupprimer.x.intitule, lang) })} libelleOui={t('org3.supprimer')} onNon={() => setASupprimer(null)}
+        onOui={() => (aSupprimer.type === 'etab' ? supprE.mutate(aSupprimer.x.id) : supprJ.mutate(aSupprimer.x.id))} />}
     </>
   );
 }

@@ -28,7 +28,7 @@ export const MENU: { groupe: string; entrees: Entree[] }[] = [
     { cle: 'acces', chemin: '/acces', icone: 'lock', module: 'acces' },
     { cle: 'audit', chemin: '/audit', icone: 'list', module: 'audit' },
     { cle: 'imports', chemin: '/imports', icone: 'swap', bientot: 6 },
-    { cle: 'parametres', chemin: '/parametres', icone: 'sliders', bientot: 6 },
+    { cle: 'parametres', chemin: '/parametres', icone: 'sliders', module: 'parametres' },
   ] },
 ];
 export const BIENTOT = MENU.flatMap((g) => g.entrees).filter((e) => e.bientot);

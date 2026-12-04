@@ -56,6 +56,7 @@ class EmployeController extends Controller
         $emplois = \App\Models\Emploi::whereIn('id', $ids('emploi_id'))->get(['id', 'code', 'intitule', 'categorie', 'echelon'])->keyBy('id');
         $etabs = \App\Models\Etablissement::whereIn('id', $ids('etablissement_id'))->get(['id', 'nom', 'ville'])->keyBy('id');
         $managers = Employe::whereIn('id', $ids('manager_id'))->get(['id', 'nom', 'prenoms'])->keyBy('id');
+        $banques = \App\Models\Referentiel::whereIn('id', $ids('banque_id'))->get(['id', 'libelle'])->keyBy('id');
         $contrats = \App\Models\Contrat::where('statut', 'actif')->whereIn('employe_id', array_column($lignes, 'id'))->get(['employe_id', 'type', 'date_debut', 'date_fin', 'fin_essai'])->keyBy('employe_id');
         $dir = $this->directions();
         foreach ($lignes as &$l) {
@@ -69,6 +70,7 @@ class EmployeController extends Controller
             $l['emploi'] = $em ? ['id' => $em->id, 'code' => $em->code, 'intitule' => $em->intitule, 'categorie' => $em->categorie, 'echelon' => $em->echelon] : null;
             $l['etablissement'] = $et ? ['nom' => $et->nom, 'ville' => $et->ville] : null;
             $l['manager'] = $m ? ['id' => $m->id, 'nom' => trim($m->prenoms.' '.$m->nom)] : null;
+            $l['banque'] = isset($l['banque_id']) && isset($banques[$l['banque_id']]) ? ['id' => $l['banque_id'], 'libelle' => $banques[$l['banque_id']]->libelle] : null;
             $l['contrat'] = $c ? ['type' => $c->type, 'date_debut' => $c->date_debut?->toDateString(), 'date_fin' => $c->date_fin?->toDateString(), 'fin_essai' => $c->fin_essai?->toDateString()] : null;
         }
         return $lignes;
@@ -120,6 +122,7 @@ class EmployeController extends Controller
     {
         $d = $this->valider($r);
         $d['matricule'] = $d['matricule'] ?? $this->prochainMatricule();
+        $d['nb_enfants'] = $d['nb_enfants'] ?? 0;
 
         $e = DB::transaction(function () use ($d) {
             $e = Employe::create($d);
@@ -133,6 +136,7 @@ class EmployeController extends Controller
     {
         $e = $this->visibles($r)->findOrFail($id);
         $d = $this->valider($r, $e);
+        if (array_key_exists('nb_enfants', $d) && $d['nb_enfants'] === null) $d['nb_enfants'] = 0;
         abort_if(! empty($d['manager_id']) && $this->creeUneBoucle($e->id, $d['manager_id']), 422, 'boucle_manager');
 
         DB::transaction(function () use ($e, $d) {
