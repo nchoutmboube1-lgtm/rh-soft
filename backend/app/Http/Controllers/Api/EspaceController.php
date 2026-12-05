@@ -38,7 +38,7 @@ class EspaceController extends Controller
         return [
             'employe' => $e->only(['id', 'matricule', 'nom', 'prenoms', 'date_embauche', 'email', 'telephone']) + [
                 'emploi' => $e->emploi_id ? Emploi::find($e->emploi_id)?->intitule : null,
-                'unite' => $e->unite_org_id ? UniteOrg::find($e->unite_org_id)?->nom : null,
+                'unite' => $e->unite_org_id ? UniteOrg::find($e->unite_org_id)?->libelle : null,
                 'manager' => $manager ? trim($manager->prenoms.' '.$manager->nom) : null,
             ],
             'solde' => Soldes::pour($e),
@@ -48,8 +48,26 @@ class EspaceController extends Controller
             'feuille' => ['semaine' => $lundi->toDateString(), 'statut' => $feuille?->statut ?? 'nouvelle', 'total' => $feuille?->total ?? 0],
             'pointage' => Pointage::where('employe_id', $e->id)->whereDate('jour', now()->toDateString())->first(['arrivee', 'depart']),
             'documents' => Document::where('employe_id', $e->id)->where('dossier', '!=', 'medical')->orderByDesc('created_at')->limit(4)->get(['id', 'nom', 'dossier', 'created_at']),
+            'planning' => $this->planning($e),
             'notifications' => Notification::where('utilisateur_id', $u->id)->whereNull('lue_le')->count(),
         ];
+    }
+
+    /** Les 14 prochains jours : horaires affectés et congés. */
+    private function planning(Employe $e): array
+    {
+        $auj = now()->toDateString();
+        $fin = now()->addDays(13)->toDateString();
+        $h = config('temps.horaires');
+        $l = \App\Models\Affectation::where('employe_id', $e->id)->whereBetween('jour', [$auj, $fin])->orderBy('jour')->get()
+            ->filter(fn ($a) => $a->horaire !== 'repos')
+            ->map(fn ($a) => ['jour' => $a->jour->toDateString(), 'horaire' => $a->horaire,
+                'debut' => $a->debut ? substr($a->debut, 0, 5) : $h[$a->horaire][0] ?? null, 'fin' => $a->fin ? substr($a->fin, 0, 5) : $h[$a->horaire][1] ?? null])->values()->all();
+        foreach (Conge::where('employe_id', $e->id)->where('statut', 'valide')->where('date_fin', '>=', $auj)->where('date_debut', '<=', $fin)->get() as $c) {
+            $l[] = ['jour' => max($auj, $c->date_debut->toDateString()), 'conge' => $c->type, 'jusqu_au' => $c->date_fin->toDateString()];
+        }
+        usort($l, fn ($a, $b) => strcmp($a['jour'], $b['jour']));
+        return array_slice($l, 0, 6);
     }
 
     public function equipe(Request $r)
@@ -106,6 +124,9 @@ class EspaceController extends Controller
         $langue = in_array($r->input('langue'), ['fr', 'en', 'es'], true) ? $r->input('langue') : ($u->langue ?: $ent->langue_defaut ?: 'fr');
         $contrat = Contrat::where('employe_id', $e->id)->orderByDesc('date_debut')->first();
         $emploi = $contrat?->emploi_id ? Emploi::find($contrat->emploi_id)?->intitule : ($e->emploi_id ? Emploi::find($e->emploi_id)?->intitule : null);
+        if (is_array($emploi)) {
+            $emploi = $emploi[$langue] ?? $emploi['fr'] ?? (reset($emploi) ?: null);
+        }
         $nom = trim(($e->prenoms ?? '').' '.mb_strtoupper($e->nom));
         $date = fn ($d) => $d ? \Carbon\Carbon::parse($d)->locale($langue)->isoFormat('LL') : '-';
         $actif = $e->statut !== 'sorti';

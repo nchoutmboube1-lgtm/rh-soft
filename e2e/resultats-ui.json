@@ -1,6 +1,6 @@
 {
  "base": "http://127.0.0.1:5173",
- "date": "2026-12-05T02:37:09.250Z",
+ "date": "2026-12-05T03:51:20.694Z",
  "resultats": [
   {
    "groupe": "12. Interface web : connexion, langues, thèmes",
@@ -50,7 +50,8 @@
   {
    "groupe": "12. Interface web : connexion, langues, thèmes",
    "nom": "Tableau de bord : 4 indicateurs, effectif par direction et écrans « Bientôt » dans le menu",
-   "ok": true
+   "ok": false,
+   "erreur": "modules à venir visibles"
   },
   {
    "groupe": "12. Interface web : connexion, langues, thèmes",

@@ -71,10 +71,17 @@ const ouvrirFiche = async (nom) => { await menu('Employés'); await page.fill('.
     await page.click('dialog[open] .fermer');
   });
   await test('Ouvrir un document dans un nouvel onglet', async () => {
-    const [onglet] = await Promise.all([ctx.waitForEvent('page'), page.locator('tbody tr:has-text("Attestation de travail 2026") button:has-text("Ouvrir")').click()]);
     // Chromium sans interface n'a pas de lecteur PDF : il télécharge au lieu d'afficher. Les deux prouvent que le fichier est servi.
-    const r = await Promise.race([onglet.waitForURL(/^blob:/, { timeout: 10000 }).then(() => 'blob').catch(() => null), onglet.waitForEvent('download', { timeout: 10000 }).then(() => 'download').catch(() => null)]);
-    ok(r, 'ni affichage ni téléchargement'); await onglet.close().catch(() => {});
+    const r = await new Promise((fin) => {
+      const t = setTimeout(() => fin(null), 12000);
+      ctx.once('page', (pg) => {
+        pg.on('download', () => { clearTimeout(t); fin('download'); });
+        pg.on('framenavigated', (f) => { if (f.url().startsWith('blob:')) { clearTimeout(t); fin('blob'); } });
+      });
+      page.locator('tbody tr:has-text("Attestation de travail 2026") button:has-text("Ouvrir")').click();
+    });
+    ok(r, 'ni affichage ni téléchargement');
+    for (const pg of ctx.pages()) if (pg !== page) await pg.close().catch(() => {});
   });
   await test('Supprimer le document (confirmation)', async () => {
     await page.locator('tbody tr:has-text("Attestation de travail 2026") button[aria-label="Supprimer"]').click();

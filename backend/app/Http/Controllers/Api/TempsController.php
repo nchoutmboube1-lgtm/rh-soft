@@ -13,6 +13,7 @@ use App\Models\Employe;
 use App\Models\FeuilleTemps;
 use App\Models\Pointage;
 use App\Models\UniteOrg;
+use App\Services\Soldes;
 use App\Services\Workflow;
 use App\Support\Calendrier;
 use Carbon\CarbonImmutable;
@@ -95,7 +96,7 @@ class TempsController extends Controller
         abort_if($f->total <= 0, 422, 'feuille_vide');
         $type = $f->heures_sup > 0 ? 'heures_sup' : 'feuille_temps';
         $f->update(['statut' => 'soumise']);
-        $resume = sprintf('%s · %s h%s', $f->semaine->toDateString(), $this->nb($f->total), $f->heures_sup > 0 ? ' · +'.$this->nb($f->heures_sup).' h sup' : '');
+        $resume = implode('|', [$f->semaine->toDateString(), $this->nb($f->total), $this->nb($f->heures_sup)]);
         $dem = Workflow::creer($type, $e, $f->id, $resume);
         $f->update(['demande_id' => $dem->id]);
         return $f->fresh();
@@ -127,7 +128,7 @@ class TempsController extends Controller
             ->when($r->filled('unite_org_id'), fn ($q) => $q->where('unite_org_id', $r->input('unite_org_id')))
             ->when($r->filled('q'), fn ($q) => $q->where(fn ($w) => $w->where('nom', 'like', '%'.$r->input('q').'%')->orWhere('prenoms', 'like', '%'.$r->input('q').'%')->orWhere('matricule', 'like', '%'.$r->input('q').'%')))
             ->orderBy('nom')->limit(200);
-        $emps = $q->get(['id', 'matricule', 'nom', 'prenoms', 'unite_org_id']);
+        $emps = $q->get(['id', 'matricule', 'nom', 'prenoms', 'unite_org_id', 'date_embauche', 'date_sortie']);
         $eIds = $emps->pluck('id');
         $aff = Affectation::whereIn('employe_id', $eIds)->whereBetween('jour', [$jours[0], $jours[6]])->get()->groupBy('employe_id');
         $pts = Pointage::whereIn('employe_id', $eIds)->whereBetween('jour', [$jours[0], $jours[6]])->get()->groupBy('employe_id');
@@ -175,6 +176,27 @@ class TempsController extends Controller
             return ['employe' => $e->only(['id', 'matricule', 'nom', 'prenoms', 'unite_org_id']), 'jours' => $cases];
         })->values();
 
+        // Compteurs du mois de la semaine affichée : congés, heures sup. validées, retards.
+        $m1 = $lundi->startOfMonth()->toDateString();
+        $m2 = $lundi->endOfMonth()->toDateString();
+        $supMois = FeuilleTemps::whereIn('employe_id', $eIds)->where('statut', 'validee')->whereBetween('semaine', [$m1, $m2])
+            ->selectRaw('employe_id, sum(heures_sup) h')->groupBy('employe_id')->pluck('h', 'employe_id');
+        $affM = Affectation::whereIn('employe_id', $eIds)->whereBetween('jour', [$m1, $m2])->get()->keyBy(fn ($x) => $x->employe_id.'|'.$x->jour->toDateString());
+        $retardsMois = [];
+        foreach (Pointage::whereIn('employe_id', $eIds)->whereBetween('jour', [$m1, $m2])->whereNotNull('arrivee')->get() as $pt) {
+            $af = $affM[$pt->employe_id.'|'.$pt->jour->toDateString()] ?? null;
+            $debut = $af ? ($af->debut ? substr($af->debut, 0, 5) : ($horaires[$af->horaire][0] ?? null)) : null;
+            if ($debut && substr($pt->arrivee, 0, 5) > CarbonImmutable::parse($debut)->addMinutes(10)->format('H:i')) {
+                $retardsMois[$pt->employe_id] = ($retardsMois[$pt->employe_id] ?? 0) + 1;
+            }
+        }
+        $lignes = $lignes->map(function ($l) use ($emps, $supMois, $retardsMois, $lundi) {
+            $s = Soldes::pour($emps->firstWhere('id', $l['employe']['id']), $lundi->year, $lundi->addDays(6)->toDateString());
+            $l['compteurs'] = ['acquis' => $s['acquis'], 'pris' => $s['pris'], 'solde' => $s['solde'],
+                'heures_sup_mois' => (float) ($supMois[$l['employe']['id']] ?? 0), 'retards_mois' => $retardsMois[$l['employe']['id']] ?? 0];
+            return $l;
+        });
+
         // Alerte : trop d'absents le même jour dans une même unité.
         $seuil = (int) config('temps.seuil_absences_equipe', 3);
         $alertes = [];
@@ -182,7 +204,7 @@ class TempsController extends Controller
             $parUnite = $lignes->filter(fn ($l) => $l['jours'][$i]['conge'])->groupBy(fn ($l) => $l['employe']['unite_org_id'] ?? '-');
             foreach ($parUnite as $u => $ls) {
                 if ($ls->count() >= $seuil) {
-                    $alertes[] = ['jour' => $j, 'unite' => UniteOrg::find($u)?->nom, 'nb' => $ls->count()];
+                    $alertes[] = ['jour' => $j, 'unite' => UniteOrg::find($u)?->libelle, 'nb' => $ls->count()];
                 }
             }
         }

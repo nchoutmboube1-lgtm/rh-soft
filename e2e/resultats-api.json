@@ -1,11 +1,11 @@
 {
  "base": "http://127.0.0.1:8000",
- "suffix": "r2",
- "date": "2026-12-04T22:47:14.764Z",
+ "suffix": "r8",
+ "date": "2026-12-05T03:49:51.238Z",
  "perf": {
-  "liste_ms": 64,
-  "recherche_ms": 29,
-  "manager_ms": 23
+  "liste_ms": 126,
+  "recherche_ms": 54,
+  "manager_ms": 44
  },
  "resultats": [
   {

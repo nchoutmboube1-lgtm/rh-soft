@@ -77,12 +77,12 @@ const fs = require('fs');
     const liens = await page.locator('nav.side a').allInnerTexts();
     for (const l of ['Organigramme', 'Employés', 'Contrats', 'Rôles et accès', "Journal d'audit"]) ok(liens.includes(l), 'manque ' + l);
   });
-  await T.test('Tableau de bord : 4 indicateurs, effectif par direction et écrans « Bientôt » dans le menu', async () => {
+  await T.test('Tableau de bord : 4 indicateurs, effectif par direction et menu complet', async () => {
     await page.click('nav.side a:has(.lbl:text-is("Tableau de bord"))'); await page.waitForSelector('.kpi b');
     eq(await page.locator('.kpi').count(), 4);
     await page.waitForSelector('.barre');
     const nav = await page.locator('nav.side a').allInnerTexts();
-    ok(nav.filter((x) => x.includes('Bientôt')).length >= 10, 'modules à venir visibles');
+    ok(nav.length >= 12, 'menu complet'); // les modules livrés perdent leur mention « Bientôt » au fil des livraisons
     await page.click('nav.side a:has-text("Feuilles de temps")'); await page.waitForSelector('.card.bientot');
     ok((await txt('.head')).includes('Livraison 7'));
   });

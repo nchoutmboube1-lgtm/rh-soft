@@ -24,6 +24,14 @@ import Bientot from './pages/Bientot';
 import Documents from './pages/Documents';
 import Competences, { CvPage } from './pages/Cv';
 import Imports from './pages/Imports';
+import Conges from './pages/Conges';
+import FeuillesTemps from './pages/FeuillesTemps';
+import Presence from './pages/Presence';
+import Circuits from './pages/Circuits';
+import Equipe from './pages/Equipe';
+import Espace from './pages/Espace';
+import Notifications from './pages/Notifications';
+import type { Entree } from './modules';
 
 const lire = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 export const NOMS_LANGUES: Record<Langue, string> = { fr: 'Français', en: 'English', es: 'Español' };
@@ -111,6 +119,10 @@ export default function App() {
   const ent = ctx.data?.entreprise ?? (moi as any)?.entreprise ?? null;
   const empMoi = useQuery({ queryKey: ['moi-emp', moi?.utilisateur.employe_id], queryFn: () => get<any>(`/employes/${moi!.utilisateur.employe_id}`), enabled: !!moi?.utilisateur.employe_id && lie, retry: false });
   const pays = useQuery({ queryKey: ['pays'], queryFn: () => get<any[]>('/plateforme/pays'), enabled: !!moi, staleTime: Infinity });
+  const notifs = useQuery({ queryKey: ['notif-compte', entreprise], queryFn: () => get<{ non_lues: number }>('/notifications/compte'), enabled: !!moi && lie, refetchInterval: 60000 });
+  const valider = useQuery({ queryKey: ['a-valider'], queryFn: () => get<any[]>('/demandes/a-valider'), enabled: !!moi && lie && peut('conges', 'validation'), refetchInterval: 120000 });
+  const nbNotifs = notifs.data?.non_lues ?? 0;
+  const nbValider = valider.data?.length ?? 0;
   useThemeEntreprise(ent?.theme);
   useEffect(() => { setRecherche(''); }, [lieu.pathname]);
 
@@ -118,7 +130,15 @@ export default function App() {
   if (!moi) return <Routes><Route path="*" element={<Connexion />} /></Routes>;
 
   const moiEmp = empMoi.data ?? null;
-  const visible = (e: { module?: string; bientot?: number; cle: string }) => (e.cle === 'accueil' ? true : lie && (e.bientot ? true : peut(e.module!)));
+  const visible = (e: Entree) => {
+    if (e.cle === 'accueil') return true;
+    if (!lie) return false;
+    if (e.bientot || e.toujours) return true;
+    if (e.employe) return !!moi.utilisateur.employe_id;
+    if (e.equipe && moi.droits[e.module!]?.perimetre === 'soi') return false;
+    return peut(e.module!, e.niveau);
+  };
+  const aVoir = (chemin: string) => { const e = MENU.flatMap((g) => g.entrees).find((x) => x.chemin === chemin); return !!e && visible(e); };
   const lancer = (ev: FormEvent) => { ev.preventDefault(); navigate(`/employes?q=${encodeURIComponent(recherche)}`); };
   const nomEntreprise = ent?.raison_sociale ?? t('app.nom');
   const roleCode = moi.roles[0];
@@ -153,6 +173,8 @@ export default function App() {
                   className={({ isActive }) => (isActive ? 'actif' : '') + (e.bientot ? ' bientot' : '')}>
                   <Icone nom={e.icone} /><span className="lbl">{t(`nav.${e.cle}`)}</span>
                   {e.bientot && <span className="tag">{t('nav.bientot')}</span>}
+                  {e.cle === 'notifications' && nbNotifs > 0 && <span className="compte">{nbNotifs}</span>}
+                  {e.cle === 'equipe' && nbValider > 0 && <span className="compte">{nbValider}</span>}
                 </NavLink>
               ))}
             </div>
@@ -173,7 +195,8 @@ export default function App() {
           {estSuperAdmin && <ChoixEntreprise valeur={entreprise} onChange={setEntreprise} />}
           {ent && <span className="pill"><i />{paysEnt ? libelle(paysEnt.nom, i18n.language) : ent.pays_code} · {ent.devise}</span>}
           <ChoixLangue />
-          <span className="cloche" title={t('tb.notifications')} aria-label={t('tb.notifications')}><Icone nom="bell" /></span>
+          {lie ? <NavLink to="/notifications" className="cloche" title={t('tb.notifications')} aria-label={nbNotifs ? `${t('tb.notifications')} · ${nbNotifs}` : t('tb.notifications')}><Icone nom="bell" />{nbNotifs > 0 && <b>{nbNotifs > 99 ? '99+' : nbNotifs}</b>}</NavLink>
+            : <span className="cloche" title={t('tb.notifications')} aria-label={t('tb.notifications')}><Icone nom="bell" /></span>}
           <MenuProfil nom={nom} prenoms={prenoms} sousTitre={moi.utilisateur.email} onSortir={quitter} />
         </header>
         <main className="content">
@@ -193,6 +216,13 @@ export default function App() {
             {lie && peut('cv') && <Route path="/cv" element={<Competences />} />}
             {lie && peut('cv') && <Route path="/cv/:id" element={<CvPage />} />}
             {lie && peut('employes') && <Route path="/imports" element={<Imports />} />}
+            {aVoir('/conges') && <Route path="/conges" element={<Conges />} />}
+            {aVoir('/feuilles-de-temps') && <Route path="/feuilles-de-temps" element={<FeuillesTemps />} />}
+            {aVoir('/presence') && <Route path="/presence" element={<Presence />} />}
+            {aVoir('/circuits') && <Route path="/circuits" element={<Circuits />} />}
+            {aVoir('/equipe') && <Route path="/equipe" element={<Equipe />} />}
+            {aVoir('/espace') && <Route path="/espace" element={<Espace />} />}
+            {lie && <Route path="/notifications" element={<Notifications />} />}
             {lie && BIENTOT.map((e) => <Route key={e.cle} path={e.chemin} element={<Bientot cle={e.cle} />} />)}
             <Route path="/alertes" element={<Navigate to="/contrats" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />

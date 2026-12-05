@@ -87,7 +87,8 @@ class CongeController extends Controller
             'employe_id' => $e->id, 'type' => $d['type'], 'date_debut' => $d['date_debut'], 'date_fin' => $d['date_fin'],
             'nb_jours' => $dec['jours'], 'commentaire' => $d['commentaire'] ?? null, 'statut' => 'en_attente',
         ]);
-        $resume = sprintf('%s · %s → %s · %s j', $d['type'], $d['date_debut'], $d['date_fin'], rtrim(rtrim(number_format($dec['jours'], 1, '.', ''), '0'), '.'));
+        // Résumé structuré (type|début|fin|jours) : l'interface le met en forme dans la langue de chacun.
+        $resume = implode('|', [$d['type'], $d['date_debut'], $d['date_fin'], (float) $dec['jours']]);
         $dem = Workflow::creer('conge', $e, $c->id, $resume, ['jours' => $dec['jours']]);
         $c->update(['demande_id' => $dem->id]);
         return response()->json($c->fresh()->toArray() + ['demande' => $dem], 201);

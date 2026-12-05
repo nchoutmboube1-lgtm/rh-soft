@@ -1,3 +1,5 @@
+import { ListeConges, TON_STATUT } from './Conges';
+import { nombre } from '../temps';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -48,8 +50,50 @@ function OngletContrats({ employeId, sorti, devise }: { employeId: string; sorti
 }
 
 type Onglet = 'identite' | 'contrats' | 'parcours' | 'conges' | 'paie' | 'documents' | 'cv' | 'feuilles';
-const ONGLETS_BIENTOT: Onglet[] = ['conges', 'paie', 'feuilles'];
-const LIVRAISON: Record<string, number> = { conges: 7, paie: 8, feuilles: 7 };
+const ONGLETS_BIENTOT: Onglet[] = ['paie'];
+const LIVRAISON: Record<string, number> = { paie: 8 };
+
+function OngletConges({ employeId }: { employeId: string }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const s = useQuery({ queryKey: ['conge-solde', employeId], queryFn: () => get<any>(`/conges/solde?employe_id=${employeId}`) });
+  const n = (v: number) => `${nombre(v, lang)} ${t('cg.j')}`;
+  return (
+    <>
+      {s.data && (
+        <div className="g4">
+          <div className="card kpi"><div className="t">{t('pr.acquis')} {s.data.annee}</div><b>{n(s.data.acquis)}</b><small>{s.data.dont_anciennete ? t('cg.dontAnciennete', { n: nombre(s.data.dont_anciennete, lang) }) : t('cg.moisService', { n: s.data.mois_service })}</small></div>
+          <div className="card kpi"><div className="t">{t('pr.pris')}</div><b>{n(s.data.pris)}</b><small>{t('cg.enAttenteN', { n: nombre(s.data.en_attente, lang) })}</small></div>
+          <div className="card kpi"><div className="t">{t('pr.solde')}</div><b>{n(s.data.solde)}</b><small>{t('cg.disponibleN', { n: nombre(s.data.disponible, lang) })}</small></div>
+          <div className="card kpi"><div className="t">{t('cg.report')}</div><b>{n(s.data.report)}</b><small>{t('cg.ajustementN', { n: nombre(s.data.ajustement, lang) })}</small></div>
+        </div>
+      )}
+      <ListeConges employeId={employeId} titre={t('fiche.conges')} />
+      <p><Link className="btn sec" to={`/conges?employe=${employeId}`}>{t('cg.titre')}</Link></p>
+    </>
+  );
+}
+
+function OngletFeuilles({ employeId }: { employeId: string }) {
+  const { t, i18n } = useTranslation();
+  const q = useQuery({ queryKey: ['feuilles', 'emp', employeId], queryFn: () => get<any[]>(`/temps/feuilles?employe_id=${employeId}`) });
+  return (
+    <div className="card flush">
+      {(q.data ?? []).length === 0 ? <div style={{ padding: 16 }}><Vide>{t('ft.aucuneFeuille')}</Vide></div> : (
+        <Tableau>
+          <thead><tr><th>{t('ft.semaine')}</th><th>{t('ft.total')}</th><th>{t('ft.heuresSup')}</th><th>{t('cg.statut')}</th></tr></thead>
+          <tbody>{(q.data ?? []).map((f) => (
+            <tr key={f.id}>
+              <td><Link to={`/feuilles-de-temps?employe=${employeId}&semaine=${f.semaine}`}>{t('ft.semaineDuCourt', { date: dateLocale(f.semaine, i18n.language) })}</Link></td>
+              <td>{nombre(f.total, i18n.language, 2)} h</td><td>{nombre(f.heures_sup, i18n.language, 2)} h</td>
+              <td><Pastille ton={TON_STATUT[f.statut]}>{t(`ft.statuts.${f.statut}`)}</Pastille></td>
+            </tr>
+          ))}</tbody>
+        </Tableau>
+      )}
+    </div>
+  );
+}
 
 export default function EmployeFiche() {
   const { id = '' } = useParams();
@@ -86,6 +130,8 @@ export default function EmployeFiche() {
     ['parcours', t('emp.parcours')],
     ...(peut('documents') ? ([['documents', t('fiche.documents')]] as [Onglet, string][]) : []),
     ...(peut('cv') ? ([['cv', t('fiche.cv')]] as [Onglet, string][]) : []),
+    ...(peut('conges') ? ([['conges', t('fiche.conges')]] as [Onglet, string][]) : []),
+    ...(peut('temps') ? ([['feuilles', t('fiche.feuilles')]] as [Onglet, string][]) : []),
     ...ONGLETS_BIENTOT.map((o) => [o, t(`fiche.${o}`)] as [Onglet, string]),
   ];
   const evenement = (p: any) => t(`emp.evenements.${p.evenement}`);
@@ -162,6 +208,8 @@ export default function EmployeFiche() {
       )}
       {onglet === 'documents' && <DossierDocuments employeId={id} />}
       {onglet === 'cv' && <CvEmploye employeId={id} />}
+      {onglet === 'conges' && <OngletConges employeId={id} />}
+      {onglet === 'feuilles' && <OngletFeuilles employeId={id} />}
       {onglet === 'contrats' && <OngletContrats employeId={id} sorti={e.statut === 'sorti'} devise={devise} />}
       {nouveauContrat && <NouveauContrat employeId={id} onFermer={() => setNouveauContrat(false)} />}
       {ONGLETS_BIENTOT.includes(onglet) && (
