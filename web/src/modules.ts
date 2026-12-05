@@ -11,10 +11,10 @@ export const MENU: { groupe: string; entrees: Entree[] }[] = [
   { groupe: 'g_personnel', entrees: [
     { cle: 'employes', chemin: '/employes', icone: 'users', module: 'employes' },
     { cle: 'contrats', chemin: '/contrats', icone: 'doc', module: 'contrats' },
-    { cle: 'documents', chemin: '/documents', icone: 'folder', bientot: 6 },
+    { cle: 'documents', chemin: '/documents', icone: 'folder', module: 'documents' },
     { cle: 'presence', chemin: '/presence', icone: 'clipboard', bientot: 7 },
     { cle: 'feuilles', chemin: '/feuilles-de-temps', icone: 'clock', bientot: 7 },
-    { cle: 'cv', chemin: '/cv', icone: 'id', bientot: 6 },
+    { cle: 'cv', chemin: '/cv', icone: 'id', module: 'cv' },
     { cle: 'conges', chemin: '/conges', icone: 'calendar', bientot: 7 },
   ] },
   { groupe: 'g_paie', entrees: [
@@ -27,7 +27,7 @@ export const MENU: { groupe: string; entrees: Entree[] }[] = [
     { cle: 'organisation', chemin: '/organisation', icone: 'sitemap', module: 'organisation' },
     { cle: 'acces', chemin: '/acces', icone: 'lock', module: 'acces' },
     { cle: 'audit', chemin: '/audit', icone: 'list', module: 'audit' },
-    { cle: 'imports', chemin: '/imports', icone: 'swap', bientot: 6 },
+    { cle: 'imports', chemin: '/imports', icone: 'swap', module: 'employes' },
     { cle: 'parametres', chemin: '/parametres', icone: 'sliders', module: 'parametres' },
   ] },
 ];

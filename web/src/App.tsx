@@ -21,6 +21,9 @@ import Entreprises from './pages/Entreprises';
 import Parametres from './pages/Parametres';
 import Profil from './pages/Profil';
 import Bientot from './pages/Bientot';
+import Documents from './pages/Documents';
+import Competences, { CvPage } from './pages/Cv';
+import Imports from './pages/Imports';
 
 const lire = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 export const NOMS_LANGUES: Record<Langue, string> = { fr: 'Français', en: 'English', es: 'Español' };
@@ -186,6 +189,10 @@ export default function App() {
             {lie && peut('acces') && <Route path="/acces" element={<Acces />} />}
             {lie && peut('audit') && <Route path="/audit" element={<Audit />} />}
             {lie && peut('parametres') && <Route path="/parametres" element={<Parametres />} />}
+            {lie && peut('documents') && <Route path="/documents" element={<Documents />} />}
+            {lie && peut('cv') && <Route path="/cv" element={<Competences />} />}
+            {lie && peut('cv') && <Route path="/cv/:id" element={<CvPage />} />}
+            {lie && peut('employes') && <Route path="/imports" element={<Imports />} />}
             {lie && BIENTOT.map((e) => <Route key={e.cle} path={e.chemin} element={<Bientot cle={e.cle} />} />)}
             <Route path="/alertes" element={<Navigate to="/contrats" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />

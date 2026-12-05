@@ -112,6 +112,44 @@ Route::prefix('v1')->group(function () {
             });
         });
 
+        // Livraison 6 : documents, CV, imports et exports
+        Route::controller(\App\Http\Controllers\Api\DocumentController::class)->group(function () {
+            Route::middleware('droit:documents,lecture')->group(function () {
+                Route::get('/employes/{employeId}/documents', 'parEmploye');
+                Route::get('/documents/echeances', 'echeances');
+                Route::get('/documents/{id}/versions', 'versions');
+                Route::get('/documents/{id}/fichier', 'fichier');
+            });
+            Route::middleware('droit:documents,ecriture')->group(function () {
+                Route::post('/employes/{employeId}/documents', 'televerser');
+                Route::post('/documents/{id}/versions', 'nouvelleVersion');
+                Route::put('/documents/{id}', 'modifier');
+                Route::delete('/documents/{id}', 'supprimer');
+            });
+        });
+
+        Route::controller(\App\Http\Controllers\Api\CvController::class)->group(function () {
+            Route::middleware('droit:cv,lecture')->group(function () {
+                Route::get('/cv/recherche', 'recherche');
+                Route::get('/employes/{employeId}/cv', 'show');
+            });
+            Route::middleware('droit:cv,ecriture')->group(function () {
+                Route::put('/employes/{employeId}/cv', 'modifierEntete');
+                Route::post('/employes/{employeId}/cv/lignes', 'ajouterLigne');
+                Route::put('/cv/lignes/{id}', 'modifierLigne');
+                Route::delete('/cv/lignes/{id}', 'supprimerLigne');
+            });
+        });
+
+        Route::controller(\App\Http\Controllers\Api\ImportController::class)->group(function () {
+            Route::get('/exports/employes', 'exportEmployes')->middleware('droit:employes,lecture');
+            Route::middleware('droit:employes,ecriture')->group(function () {
+                Route::get('/imports', 'historique');
+                Route::get('/imports/modele/employes', 'modele');
+                Route::post('/imports/employes', 'employes');
+            });
+        });
+
         Route::get('/audit', [AuditController::class, 'index'])->middleware('droit:audit,lecture');
     });
 });

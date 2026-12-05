@@ -7,6 +7,8 @@ import { useAuth } from '../auth';
 import { Avatar, Champ, Confirmation, Icone, MessageErreur, Modale, Pastille, Tableau, Vide, argent, dateLocale, libelle } from '../ui';
 import EmployeForm from './EmployeForm';
 import NouveauContrat from './NouveauContrat';
+import { DossierDocuments } from './Documents';
+import { CvEmploye } from './Cv';
 
 function OngletContrats({ employeId, sorti, devise }: { employeId: string; sorti: boolean; devise: string }) {
   const { t, i18n } = useTranslation();
@@ -46,8 +48,8 @@ function OngletContrats({ employeId, sorti, devise }: { employeId: string; sorti
 }
 
 type Onglet = 'identite' | 'contrats' | 'parcours' | 'conges' | 'paie' | 'documents' | 'cv' | 'feuilles';
-const ONGLETS_BIENTOT: Onglet[] = ['conges', 'paie', 'documents', 'cv', 'feuilles'];
-const LIVRAISON: Record<string, number> = { conges: 7, paie: 8, documents: 6, cv: 6, feuilles: 7 };
+const ONGLETS_BIENTOT: Onglet[] = ['conges', 'paie', 'feuilles'];
+const LIVRAISON: Record<string, number> = { conges: 7, paie: 8, feuilles: 7 };
 
 export default function EmployeFiche() {
   const { id = '' } = useParams();
@@ -82,6 +84,8 @@ export default function EmployeFiche() {
     ['identite', t('fiche.identite')],
     ...(peut('contrats') ? ([['contrats', t('emp.contrats')]] as [Onglet, string][]) : []),
     ['parcours', t('emp.parcours')],
+    ...(peut('documents') ? ([['documents', t('fiche.documents')]] as [Onglet, string][]) : []),
+    ...(peut('cv') ? ([['cv', t('fiche.cv')]] as [Onglet, string][]) : []),
     ...ONGLETS_BIENTOT.map((o) => [o, t(`fiche.${o}`)] as [Onglet, string]),
   ];
   const evenement = (p: any) => t(`emp.evenements.${p.evenement}`);
@@ -156,6 +160,8 @@ export default function EmployeFiche() {
           </Tableau>
         </div>
       )}
+      {onglet === 'documents' && <DossierDocuments employeId={id} />}
+      {onglet === 'cv' && <CvEmploye employeId={id} />}
       {onglet === 'contrats' && <OngletContrats employeId={id} sorti={e.statut === 'sorti'} devise={devise} />}
       {nouveauContrat && <NouveauContrat employeId={id} onFermer={() => setNouveauContrat(false)} />}
       {ONGLETS_BIENTOT.includes(onglet) && (

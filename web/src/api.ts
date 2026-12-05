@@ -10,7 +10,7 @@ export const getJeton = () => jeton;
 export const setEntrepriseActive = (c: string | null) => { entrepriseActive = c; };
 
 export class ErreurApi extends Error {
-  constructor(public statut: number, public code: string, public champs?: Record<string, string[]>) { super(code); }
+  constructor(public statut: number, public code: string, public champs?: Record<string, string[]>, public donnees?: any) { super(code); }
 }
 
 let surSessionExpiree: (() => void) | null = null;
@@ -59,4 +59,17 @@ export async function telecharger(chemin: string, nom: string): Promise<void> {
   const url = URL.createObjectURL(await r.blob());
   const a = document.createElement('a'); a.href = url; a.download = nom; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+/** Ouvre un fichier servi par l'API dans un nouvel onglet (le jeton ne peut pas passer dans un lien). */
+export async function ouvrirFichier(chemin: string): Promise<void> {
+  const onglet = window.open('', '_blank');
+  const headers: Record<string, string> = {};
+  if (jeton) headers.Authorization = `Bearer ${jeton}`;
+  if (entrepriseActive) headers['X-Entreprise'] = entrepriseActive;
+  const r = await fetch(BASE + chemin, { headers });
+  if (!r.ok) { onglet?.close(); throw new ErreurApi(r.status, 'erreur'); }
+  const url = URL.createObjectURL(await r.blob());
+  if (onglet) onglet.location.href = url; else window.location.href = url;
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
