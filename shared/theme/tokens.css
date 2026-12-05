@@ -3,23 +3,34 @@
    Le thème est choisi par entreprise à l'installation ; les couleurs du client peuvent
    surcharger --c-primary et --c-accent (entreprises.theme_couleurs). */
 
+/* Corporate (défaut) — refonte 2026-12 : fond bleu pâle, cadre blanc arrondi, menu clair,
+   bleu vif pour l'action, étiquettes pastel. Les autres thèmes gardent leurs couleurs. */
 :root, [data-theme="corporate"] {
-  --c-primary: #1f3a5f; --c-primary-contrast: #ffffff; --c-accent: #2f80ed;
-  --c-bg: #f3f5f8; --c-surface: #ffffff; --c-surface-2: #eaeef4; --c-border: #d5dbe5;
-  --c-text: #17202e; --c-muted: #5d6b82; --c-danger: #c0392b; --c-success: #1e8e5a; --c-warning: #b7791f;
-  --radius: 8px; --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
-  /* Cadre applicatif : menu latéral et boutons d'action */
-  --c-nav: #0f2a4a; --c-nav-2: #163a63; --c-nav-ink: #c4d1e3; --c-nav-strong: #ffffff; --c-nav-mute: #7f93b0; --c-nav-mark: #3ecf8e; --c-nav-line: #1d3d63;
-  --c-action: #0b7a52; --c-action-ink: #ffffff; --c-action-soft: #e4f3ec;
-  --c-warn-soft: #fdf1e2; --c-bad-soft: #fdecea; --c-info: #1d4ed8; --c-info-soft: #e8eefc;
+  --c-primary: #1d4ed8; --c-primary-contrast: #ffffff; --c-accent: #3b7bff;
+  --c-bg: #f4f7fc; --c-surface: #ffffff; --c-surface-2: #f0f4fa; --c-border: #e3e9f2;
+  --c-text: #182436; --c-muted: #6a778c; --c-danger: #e0444b; --c-success: #12a07a; --c-warning: #d48a14;
+  --radius: 14px; --font: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  /* Encre de marque (bandeaux, en-têtes de bulletin, CV) */
+  --c-nav: #172a57; --c-nav-2: #213a75; --c-nav-ink: #c9d5ee; --c-nav-strong: #ffffff; --c-nav-mute: #8798bd; --c-nav-mark: #5b8cff; --c-nav-line: #263f78;
+  /* Menu latéral */
+  --c-side: #ffffff; --c-side-2: #eaf1ff; --c-side-ink: #4b5970; --c-side-strong: #182436; --c-side-mute: #9aa5b8; --c-side-mark: #1f5eff; --c-side-line: #edf1f7;
+  --c-action: #1f5eff; --c-action-ink: #ffffff; --c-action-soft: #e8efff;
+  --c-warn-soft: #fff3dd; --c-bad-soft: #fdeced; --c-info: #1f5eff; --c-info-soft: #e8efff;
+  --c-ok: #12a07a; --c-ok-soft: #e2f6ef; --c-violet: #7b61e8; --c-violet-soft: #efebfd; --c-teal: #1b9aaa; --c-teal-soft: #e1f4f6;
+  --c-page: linear-gradient(140deg, #dde9fb 0%, #eef3fc 45%, #e4f2f4 100%);
+  --shadow: 0 1px 2px rgba(20, 40, 80, .04), 0 4px 16px rgba(20, 40, 80, .04);
 }
 [data-theme="corporate"][data-mode="dark"] {
-  --c-primary: #6ea8fe; --c-primary-contrast: #0b1626; --c-accent: #8ab4ff;
-  --c-bg: #0e141d; --c-surface: #161e2b; --c-surface-2: #1d2736; --c-border: #2a3649;
-  --c-text: #e6ebf3; --c-muted: #9aa8bf; --c-danger: #ff7b6e; --c-success: #4cc38a; --c-warning: #e0b050;
-  --c-nav: #0a1624; --c-nav-2: #14243a; --c-nav-ink: #b7c4d8; --c-nav-strong: #ffffff; --c-nav-mute: #70829e; --c-nav-mark: #3ecf8e; --c-nav-line: #1a2c44;
-  --c-action: #2fa878; --c-action-ink: #04150e; --c-action-soft: #12301f;
-  --c-warn-soft: #33260f; --c-bad-soft: #3a1815; --c-info: #8ab4ff; --c-info-soft: #16284a;
+  --c-primary: #6f9bff; --c-primary-contrast: #0b1426; --c-accent: #8ab0ff;
+  --c-bg: #0f1522; --c-surface: #161e2e; --c-surface-2: #1c2638; --c-border: #263247;
+  --c-text: #e7ecf5; --c-muted: #9aa7bd; --c-danger: #ff7b7f; --c-success: #43c79c; --c-warning: #f0b24a;
+  --c-nav: #0c1a38; --c-nav-2: #172a55; --c-nav-ink: #b9c6e0; --c-nav-strong: #ffffff; --c-nav-mute: #7486ab; --c-nav-mark: #6f9bff; --c-nav-line: #1c2f5c;
+  --c-side: #131b2a; --c-side-2: #1d2b4a; --c-side-ink: #b4c0d4; --c-side-strong: #ffffff; --c-side-mute: #6f7d95; --c-side-mark: #7aa3ff; --c-side-line: #222c3e;
+  --c-action: #4f86ff; --c-action-ink: #ffffff; --c-action-soft: #1a2a4d;
+  --c-warn-soft: #33270f; --c-bad-soft: #3a1b1e; --c-info: #8ab0ff; --c-info-soft: #172550;
+  --c-ok: #43c79c; --c-ok-soft: #12302a; --c-violet: #a996ff; --c-violet-soft: #261f47; --c-teal: #4cc3d1; --c-teal-soft: #11303a;
+  --c-page: linear-gradient(140deg, #0a1020 0%, #0d1424 50%, #0a1a20 100%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .25);
 }
 
 [data-theme="clair"] {
