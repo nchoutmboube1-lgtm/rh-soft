@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+backend/vendor/
+backend/.env
+.env
+access-user.txt
+*.log
