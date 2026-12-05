@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 
 // Sur l'hébergement Business, une tâche planifiée Hostinger lance `schedule:run` chaque minute.
 \Illuminate\Support\Facades\Schedule::command('rhsoft:appliquer-avenants')->dailyAt('00:10');
+\Illuminate\Support\Facades\Schedule::command('rhsoft:deploiement')->everyMinute()->withoutOverlapping(10);
