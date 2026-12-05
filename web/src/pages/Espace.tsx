@@ -7,6 +7,7 @@ import { useAuth } from '../auth';
 import { Entete, Icone, MessageErreur, Pastille, Vide, libelle } from '../ui';
 import { jourCourt, jourMois, nombre } from '../temps';
 import { TON_STATUT } from './Conges';
+import { montant, nomMois } from '../paie';
 
 export default function Espace() {
   const { t, i18n } = useTranslation();
@@ -14,6 +15,10 @@ export default function Espace() {
   const qc = useQueryClient();
   const { peut } = useAuth();
   const q = useQuery({ queryKey: ['espace'], queryFn: () => get<any>('/espace') });
+  const bul = useQuery({ queryKey: ['mes-bulletins'], queryFn: () => get<any[]>('/paie/mes-bulletins') });
+  const dernier = bul.data?.[0];
+  const [erreurPdf, setErreurPdf] = useState<unknown>(null);
+  const pdf = (id: string) => { setErreurPdf(null); ouvrirFichier(`/paie/bulletins/${id}/pdf?langue=${lang}`).catch(setErreurPdf); };
   const pointer = useMutation({ mutationFn: (m: 'arrivee' | 'depart') => post('/temps/pointages', { maintenant: m }), onSuccess: () => void qc.invalidateQueries({ queryKey: ['espace'] }) });
   const [erreurAttest, setErreurAttest] = useState<unknown>(null);
   // Appel direct dans le clic : le nouvel onglet doit s'ouvrir pendant le geste de l'utilisateur.
@@ -34,16 +39,17 @@ export default function Espace() {
           </div>
         )}
       </Entete>
-      <MessageErreur erreur={pointer.error ?? erreurAttest} />
+      <MessageErreur erreur={pointer.error ?? erreurAttest ?? erreurPdf} />
       <div className="g4">
         <div className="card kpi"><div className="t">{t('es.solde')}<i><Icone nom="calendar" /></i></div><b>{nombre(d.solde.disponible, lang)} {t('cg.j')}</b><small>{d.solde.en_attente > 0 ? t('es.dontDemandes', { n: nombre(d.solde.en_attente, lang) }) : t('es.acquisAnnee', { n: nombre(d.solde.acquis, lang), a: d.solde.annee })}</small></div>
-        <div className="card kpi"><div className="t">{t('es.bulletin')}<i><Icone nom="wallet" /></i></div><b>—</b><small>{t('es.bulletinBientot')}</small></div>
+        <div className="card kpi"><div className="t">{t('es.bulletin')}<i><Icone nom="wallet" /></i></div><b>{dernier ? nomMois(dernier.periode, lang).split(' ')[0] : '—'}</b><small>{dernier ? <><button className="lien" onClick={() => pdf(dernier.id)}>{t('es.telechargerPdf')}</button> · {t('es.netMontant', { n: montant(dernier.net, lang) })}</> : t('es.aucunBulletin')}</small></div>
         <div className="card kpi"><div className="t">{t('es.semaine')}<i><Icone nom="clock" /></i></div><b>{nombre(d.feuille.total, lang, 2)} h</b><small><Link to="/feuilles-de-temps">{t(`es.feuille.${d.feuille.statut}`)}</Link></small></div>
         <div className="card kpi"><div className="t">{t('es.demandes')}<i><Icone nom="flow" /></i></div><b>{d.demandes_en_cours}</b><small>{d.demandes_en_cours ? t('es.enAttente') : t('es.aucuneDemande')}</small></div>
       </div>
       <div className="qa-grille">
         {peut('conges', 'ecriture') && <Link className="qa" to="/conges"><i><Icone nom="calendar" /></i><b>{t('es.demanderConge')}</b><span>{t('es.demanderCongeSous')}</span></Link>}
         <button className="qa" onClick={attestation}><i><Icone nom="doc" /></i><b>{t('es.attestation')}</b><span>{t('es.attestationSous')}</span></button>
+        {dernier && <Link className="qa" to={`/bulletins/${dernier.id}`}><i><Icone nom="wallet" /></i><b>{t('es.monBulletin')}</b><span>{t('es.monBulletinSous', { mois: nomMois(dernier.periode, lang) })}</span></Link>}
         {peut('cv', 'ecriture') && <Link className="qa" to={`/cv/${e.id}`}><i><Icone nom="id" /></i><b>{t('es.cv')}</b><span>{t('es.cvSous')}</span></Link>}
       </div>
       <div className="g2 egal">

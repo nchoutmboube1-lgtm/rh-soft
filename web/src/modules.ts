@@ -19,9 +19,9 @@ export const MENU: { groupe: string; entrees: Entree[] }[] = [
     { cle: 'conges', chemin: '/conges', icone: 'calendar', module: 'conges' },
   ] },
   { groupe: 'g_paie', entrees: [
-    { cle: 'bulletins', chemin: '/bulletins', icone: 'wallet', bientot: 8 },
-    { cle: 'simulation', chemin: '/simulation', icone: 'calc', bientot: 8 },
-    { cle: 'rubriques', chemin: '/rubriques', icone: 'sigma', bientot: 8 },
+    { cle: 'bulletins', chemin: '/bulletins', icone: 'wallet', module: 'paie' },
+    { cle: 'simulation', chemin: '/simulation', icone: 'calc', module: 'remuneration' },
+    { cle: 'rubriques', chemin: '/rubriques', icone: 'sigma', module: 'paie' },
   ] },
   { groupe: 'g_config', entrees: [
     { cle: 'circuits', chemin: '/circuits', icone: 'flow', module: 'parametres' },

@@ -11,8 +11,10 @@ export function MessageErreur({ erreur }: { erreur: unknown }) {
   if (!erreur) return null;
   if (erreur instanceof ErreurApi) {
     if (erreur.champs) return <div className="erreur" role="alert">{Object.values(erreur.champs).flat().join(' ')}</div>;
-    const cle = `erreurs.${erreur.code}`;
-    return <div className="erreur" role="alert">{i18n.exists(cle) ? t(cle) : t('app.erreur')}</div>;
+    // Code éventuellement suivi d'un détail : « formule_invalide:formule:variable_inconnue:X »
+    const [base, ...reste] = String(erreur.code ?? '').split(':');
+    const cle = `erreurs.${base}`;
+    return <div className="erreur" role="alert">{i18n.exists(cle) ? t(cle, { detail: reste.filter((x) => !['formule', 'base_formule', 'taux_formule'].includes(x)).join(' ').replace('variable_inconnue', '?').replace('fonction_inconnue', '?').replace('formule_invalide', '').trim() }) : t('app.erreur')}</div>;
   }
   return <div className="erreur" role="alert">{t('app.erreur')}</div>;
 }

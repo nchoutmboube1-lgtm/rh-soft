@@ -21,6 +21,10 @@ import Entreprises from './pages/Entreprises';
 import Parametres from './pages/Parametres';
 import Profil from './pages/Profil';
 import Bientot from './pages/Bientot';
+import Paie from './pages/Paie';
+import BulletinVue from './pages/BulletinVue';
+import Simulation from './pages/Simulation';
+import Rubriques from './pages/Rubriques';
 import Documents from './pages/Documents';
 import Competences, { CvPage } from './pages/Cv';
 import Imports from './pages/Imports';
@@ -223,6 +227,10 @@ export default function App() {
             {aVoir('/equipe') && <Route path="/equipe" element={<Equipe />} />}
             {aVoir('/espace') && <Route path="/espace" element={<Espace />} />}
             {lie && <Route path="/notifications" element={<Notifications />} />}
+            {aVoir('/bulletins') && <Route path="/bulletins" element={<Paie />} />}
+            {lie && <Route path="/bulletins/:id" element={<BulletinVue />} />}
+            {aVoir('/simulation') && <Route path="/simulation" element={<Simulation />} />}
+            {aVoir('/rubriques') && <Route path="/rubriques" element={<Rubriques />} />}
             {lie && BIENTOT.map((e) => <Route key={e.cle} path={e.chemin} element={<Bientot cle={e.cle} />} />)}
             <Route path="/alertes" element={<Navigate to="/contrats" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />

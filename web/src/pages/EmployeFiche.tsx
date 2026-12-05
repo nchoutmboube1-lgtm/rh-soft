@@ -1,5 +1,6 @@
 import { ListeConges, TON_STATUT } from './Conges';
 import { nombre } from '../temps';
+import { montant, nomMois } from '../paie';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -50,8 +51,32 @@ function OngletContrats({ employeId, sorti, devise }: { employeId: string; sorti
 }
 
 type Onglet = 'identite' | 'contrats' | 'parcours' | 'conges' | 'paie' | 'documents' | 'cv' | 'feuilles';
-const ONGLETS_BIENTOT: Onglet[] = ['paie'];
+const ONGLETS_BIENTOT: Onglet[] = [];
 const LIVRAISON: Record<string, number> = { paie: 8 };
+
+function OngletPaie({ employeId }: { employeId: string }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const navigate = useNavigate();
+  const q = useQuery({ queryKey: ['bulletins-employe', employeId], queryFn: () => get<any[]>(`/paie/employes/${employeId}/bulletins`) });
+  return (
+    <div className="card flush">
+      <h3 style={{ padding: '14px 16px 0' }}>{t('pa.historique')}</h3>
+      {q.data && q.data.length === 0 ? <Vide>{t('pa.aucunBulletinEmploye')}</Vide> : (
+        <div className="tablewrap"><table>
+          <thead><tr><th>{t('pa.periode')}</th><th className="n">{t('pa.brut')}</th><th className="n">{t('pa.net')}</th><th>{t('pa.statut')}</th><th /></tr></thead>
+          <tbody>{(q.data ?? []).map((b) => (
+            <tr key={b.id} className="cliquable" onClick={() => navigate(`/bulletins/${b.id}`)}>
+              <td>{nomMois(b.periode, lang)}</td><td className="n">{montant(b.brut, lang)}</td><td className="n"><b>{montant(b.net, lang)}</b></td>
+              <td><Pastille ton={b.statut === 'cloturee' ? 'vert' : 'ambre'}>{t(`pa.statuts.${b.statut}`)}</Pastille></td><td><button className="sm sec">{t('pa.voir')}</button></td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      )}
+      <div style={{ padding: '0 16px' }}><MessageErreur erreur={q.error} /></div>
+    </div>
+  );
+}
 
 function OngletConges({ employeId }: { employeId: string }) {
   const { t, i18n } = useTranslation();
@@ -132,6 +157,7 @@ export default function EmployeFiche() {
     ...(peut('cv') ? ([['cv', t('fiche.cv')]] as [Onglet, string][]) : []),
     ...(peut('conges') ? ([['conges', t('fiche.conges')]] as [Onglet, string][]) : []),
     ...(peut('temps') ? ([['feuilles', t('fiche.feuilles')]] as [Onglet, string][]) : []),
+    ...(peut('paie') ? ([['paie', t('fiche.paie')]] as [Onglet, string][]) : []),
     ...ONGLETS_BIENTOT.map((o) => [o, t(`fiche.${o}`)] as [Onglet, string]),
   ];
   const evenement = (p: any) => t(`emp.evenements.${p.evenement}`);
@@ -210,6 +236,7 @@ export default function EmployeFiche() {
       {onglet === 'cv' && <CvEmploye employeId={id} />}
       {onglet === 'conges' && <OngletConges employeId={id} />}
       {onglet === 'feuilles' && <OngletFeuilles employeId={id} />}
+      {onglet === 'paie' && <OngletPaie employeId={id} />}
       {onglet === 'contrats' && <OngletContrats employeId={id} sorti={e.statut === 'sorti'} devise={devise} />}
       {nouveauContrat && <NouveauContrat employeId={id} onFermer={() => setNouveauContrat(false)} />}
       {ONGLETS_BIENTOT.includes(onglet) && (

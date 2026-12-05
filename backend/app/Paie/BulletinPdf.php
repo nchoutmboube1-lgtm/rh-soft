@@ -7,10 +7,10 @@ use App\Models\Entreprise;
 use App\Support\Pdf;
 use Carbon\Carbon;
 
-/** Bulletin de paie PDF, modèles « standard » (base, taux, gains, retenues, patronal) et « compact » (sans charges patronales). */
+/** Bulletin de paie PDF, modèles « standard » (base, taux, gains, retenues) et « detaille » (avec la colonne des charges patronales). */
 class BulletinPdf
 {
-    public const MODELES = ['standard', 'compact'];
+    public const MODELES = ['standard', 'detaille'];
 
     public static function generer(Bulletin $b, Entreprise $ent, string $langue = 'fr', ?string $modele = null): string
     {
@@ -51,7 +51,7 @@ class BulletinPdf
         $pdf->texte($g, 128, $T['cnps'].' '.($e['n_cnps'] ?: '-').'  ·  '.$T['paiement'].' '.($T[$e['mode_paiement'] ?? 'virement'] ?? ''), 7.5, false, 'g', $gris);
 
         // Tableau
-        $compact = $modele === 'compact';
+        $compact = $modele !== 'detaille';
         $x = $compact
             ? ['rub' => $g + 8, 'base' => 330, 'taux' => 390, 'gain' => 470, 'ret' => $dr - 8]
             : ['rub' => $g + 8, 'base' => 290, 'taux' => 340, 'gain' => 410, 'ret' => 470, 'pat' => $dr - 8];
@@ -94,7 +94,7 @@ class BulletinPdf
         foreach (array_filter($lignes, fn ($l) => $l['type'] === 'gain') as $l) $ligne($l);
         $total($T['brut'], ['gain' => $tot['brut']]);
         foreach (array_filter($lignes, fn ($l) => $l['type'] === 'retenue' || ($l['type'] === 'patronale' && ! $compact)) as $l) $ligne($l);
-        $total($T['totaux'], ['ret' => $tot['retenues'], 'pat' => $tot['patronales']]);
+        $total($compact ? $T['total_ret'] : $T['totaux'], ['ret' => $tot['retenues'], 'pat' => $tot['patronales']]);
 
         // Bas de bulletin
         $y += 16;
@@ -125,7 +125,7 @@ class BulletinPdf
             'categorie' => 'Emploi et catégorie', 'anciennete' => 'Ancienneté', 'ans' => ':n an(s)', 'cat' => 'cat.', 'ech' => 'éch.',
             'cnps' => 'N° CNPS', 'paiement' => 'Mode de paiement', 'virement' => 'Virement', 'especes' => 'Espèces',
             'rubrique' => 'Rubrique', 'base' => 'Base', 'taux' => 'Taux', 'gain' => 'Gain', 'retenue' => 'Retenue', 'patronal' => 'Patronal',
-            'j' => 'j', 'bareme' => 'barème', 'brut' => 'Salaire brut', 'totaux' => 'Total des retenues et charges',
+            'j' => 'j', 'bareme' => 'barème', 'brut' => 'Salaire brut', 'totaux' => 'Total des retenues et charges', 'total_ret' => 'Total des retenues',
             'brut_fiscal' => 'Brut fiscal (imposable)', 'brut_cotisable' => 'Brut cotisable CNPS', 'cumul' => 'Cumul brut fiscal :a',
             'charges' => 'Charges patronales', 'net' => 'Net à payer',
             'pied' => 'Calculé par RH Soft, pack de paie Cameroun :v.', 'conserver' => 'Conservez ce bulletin sans limitation de durée.',
@@ -135,7 +135,7 @@ class BulletinPdf
             'categorie' => 'Job and category', 'anciennete' => 'Seniority', 'ans' => ':n year(s)', 'cat' => 'cat.', 'ech' => 'step',
             'cnps' => 'CNPS no.', 'paiement' => 'Payment method', 'virement' => 'Bank transfer', 'especes' => 'Cash',
             'rubrique' => 'Item', 'base' => 'Base', 'taux' => 'Rate', 'gain' => 'Earnings', 'retenue' => 'Deductions', 'patronal' => 'Employer',
-            'j' => 'd', 'bareme' => 'scale', 'brut' => 'Gross salary', 'totaux' => 'Total deductions and charges',
+            'j' => 'd', 'bareme' => 'scale', 'brut' => 'Gross salary', 'totaux' => 'Total deductions and charges', 'total_ret' => 'Total deductions',
             'brut_fiscal' => 'Taxable gross', 'brut_cotisable' => 'CNPS contributory gross', 'cumul' => 'Taxable gross :a to date',
             'charges' => 'Employer charges', 'net' => 'Net pay',
             'pied' => 'Calculated by RH Soft, Cameroon payroll pack :v.', 'conserver' => 'Keep this payslip with no time limit.',
@@ -145,7 +145,7 @@ class BulletinPdf
             'categorie' => 'Puesto y categoría', 'anciennete' => 'Antigüedad', 'ans' => ':n año(s)', 'cat' => 'cat.', 'ech' => 'esc.',
             'cnps' => 'N.º CNPS', 'paiement' => 'Forma de pago', 'virement' => 'Transferencia', 'especes' => 'Efectivo',
             'rubrique' => 'Concepto', 'base' => 'Base', 'taux' => 'Tipo', 'gain' => 'Devengo', 'retenue' => 'Deducción', 'patronal' => 'Empresa',
-            'j' => 'd', 'bareme' => 'baremo', 'brut' => 'Salario bruto', 'totaux' => 'Total deducciones y cargas',
+            'j' => 'd', 'bareme' => 'baremo', 'brut' => 'Salario bruto', 'totaux' => 'Total deducciones y cargas', 'total_ret' => 'Total deducciones',
             'brut_fiscal' => 'Bruto imponible', 'brut_cotisable' => 'Bruto cotizable CNPS', 'cumul' => 'Bruto imponible acumulado :a',
             'charges' => 'Cargas patronales', 'net' => 'Neto a pagar',
             'pied' => 'Calculado por RH Soft, paquete de nómina Camerún :v.', 'conserver' => 'Conserve esta nómina sin límite de tiempo.',
