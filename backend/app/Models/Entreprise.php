@@ -12,5 +12,5 @@ class Entreprise extends Model
     use HasUuid, SoftDeletes, Audite;
 
     protected $guarded = [];
-    protected $casts = ['theme_couleurs' => 'array'];
+    protected $casts = ['theme_couleurs' => 'array', 'parametres_paie' => 'array'];
 }

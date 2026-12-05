@@ -202,6 +202,47 @@ Route::prefix('v1')->group(function () {
             Route::post('/{id}/lire', 'lire');
         });
 
+        // Livraison 8 : paie multi-pays
+        Route::controller(\App\Http\Controllers\Api\PaieController::class)->prefix('paie')->group(function () {
+            Route::middleware('droit:paie,lecture')->group(function () {
+                Route::get('/rubriques', 'rubriques');
+                Route::post('/rubriques/tester', 'tester');
+                Route::get('/parametres', 'parametres');
+                Route::get('/periodes', 'periodes');
+                Route::get('/periodes/{periode}', 'showPeriode');
+                Route::get('/periodes/{periode}/variables', 'variables');
+                Route::get('/periodes/{periode}/conges', 'congesAvance');
+                Route::get('/employes/{employeId}/bulletins', 'bulletinsEmploye');
+            });
+            Route::middleware('droit:paie,ecriture')->group(function () {
+                Route::post('/rubriques', 'creerRubrique');
+                Route::put('/rubriques/{id}', 'modifierRubrique');
+                Route::delete('/rubriques/{id}', 'supprimerRubrique');
+                Route::post('/periodes/{periode}/calculer', 'calculer');
+                Route::post('/periodes/{periode}/variables', 'enregistrerVariable');
+                Route::post('/periodes/{periode}/avance-conge', 'avanceConge');
+                Route::delete('/variables/{id}', 'supprimerVariable');
+                Route::post('/bulletins/{id}/envoyer', 'envoyer');
+            });
+            Route::middleware('droit:paie,validation')->group(function () {
+                Route::put('/parametres', 'modifierParametres');
+                Route::post('/periodes/{periode}/cloturer', 'cloturer');
+                Route::post('/periodes/{periode}/rouvrir', 'rouvrir');
+            });
+            Route::middleware('droit:remuneration,lecture')->group(function () {
+                Route::get('/elements', 'elements');
+                Route::post('/simulation', 'simuler');
+            });
+            Route::middleware('droit:remuneration,ecriture')->group(function () {
+                Route::put('/elements/{employeId}', 'modifierElements');
+                Route::post('/simulation/appliquer', 'appliquer');
+            });
+            // Bulletin : gestionnaire de paie, ou l'employé lui-même une fois la période clôturée
+            Route::get('/bulletins/{id}', 'showBulletin');
+            Route::get('/bulletins/{id}/pdf', 'pdf');
+            Route::get('/mes-bulletins', 'mesBulletins');
+        });
+
         Route::get('/audit', [AuditController::class, 'index'])->middleware('droit:audit,lecture');
     });
 });
