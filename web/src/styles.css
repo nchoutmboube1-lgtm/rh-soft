@@ -524,3 +524,4 @@ i.s1 { background: var(--serie-1); } i.s2 { background: var(--serie-2); }
 .note-sel button.on { color: #e0a100; } .note-sel button:disabled { cursor: default; } .note-sel button:not(:disabled):hover { transform: scale(1.15); }
 .ev-synthese .t { font-size: 13px; color: var(--c-muted); } .ev-synthese > b { font-size: 40px; font-weight: 700; display: block; line-height: 1.1; margin: 4px 0; } .ev-synthese > b small { font-size: 16px; color: var(--c-muted); font-weight: 500; }
 @media (max-width: 900px) { .kanban { grid-template-columns: repeat(6, 160px); } }
+.wl > span:first-child { min-width: 0; flex: 1; } .wl > span:first-child b, .wl > span:first-child small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
