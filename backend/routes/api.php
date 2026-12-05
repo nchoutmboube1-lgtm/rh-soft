@@ -243,6 +243,55 @@ Route::prefix('v1')->group(function () {
             Route::get('/mes-bulletins', 'mesBulletins');
         });
 
+        // Livraison 9 : rapports, recrutement, formation, évaluation
+        Route::controller(\App\Http\Controllers\Api\RapportController::class)->prefix('rapports')->middleware('droit:rapports,lecture')->group(function () {
+            Route::get('/effectifs', 'effectifs');
+            Route::get('/absences', 'absences');
+            Route::get('/paie', 'paie');
+            Route::get('/talents', 'talents');
+            Route::get('/export/{type}', 'export');
+        });
+        Route::controller(\App\Http\Controllers\Api\RecrutementController::class)->prefix('recrutement')->group(function () {
+            Route::middleware('droit:recrutement,lecture')->group(function () {
+                Route::get('/offres', 'offres');
+                Route::get('/offres/{id}/candidats', 'candidats');
+                Route::get('/candidats/{id}', 'show');
+                Route::get('/candidats/{id}/cv', 'cv');
+                Route::post('/candidats/{id}/avis', 'avis');
+            });
+            Route::middleware('droit:recrutement,ecriture')->group(function () {
+                Route::post('/offres', 'creerOffre');
+                Route::put('/offres/{id}', 'modifierOffre');
+                Route::post('/offres/{id}/candidats', 'creerCandidat');
+                Route::put('/candidats/{id}/etape', 'changerEtape');
+            });
+            Route::post('/candidats/{id}/embaucher', 'embaucher')->middleware('droit:recrutement,validation');
+        });
+        Route::controller(\App\Http\Controllers\Api\FormationController::class)->prefix('formations')->group(function () {
+            Route::middleware('droit:formation,lecture')->group(function () {
+                Route::get('/', 'index');
+                Route::get('/employes/{employeId}', 'parEmploye');
+                Route::get('/{id}', 'show');
+                Route::post('/{id}/demander', 'demander');
+            });
+            Route::middleware('droit:formation,ecriture')->group(function () {
+                Route::post('/', 'creer');
+                Route::put('/{id}', 'modifier');
+                Route::post('/{id}/inscriptions', 'inscrire');
+                Route::put('/inscriptions/{id}', 'modifierInscription');
+                Route::delete('/inscriptions/{id}', 'retirer');
+            });
+        });
+        Route::controller(\App\Http\Controllers\Api\EvaluationController::class)->prefix('evaluations')->middleware('droit:evaluation,lecture')->group(function () {
+            Route::get('/campagnes', 'campagnes');
+            Route::post('/campagnes', 'creerCampagne')->middleware('droit:evaluation,validation');
+            Route::post('/campagnes/{id}/cloturer', 'cloturerCampagne')->middleware('droit:evaluation,validation');
+            Route::get('/campagnes/{id}', 'evaluations');
+            Route::get('/{id}', 'show');
+            Route::put('/{id}', 'enregistrer');
+            Route::post('/{id}/etape', 'etape');
+        });
+
         Route::get('/audit', [AuditController::class, 'index'])->middleware('droit:audit,lecture');
     });
 });

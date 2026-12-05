@@ -38,6 +38,10 @@ class RolesLivres
                     M::TEMPS => ['validation', 'entreprise'],
                     M::CONGES => ['validation', 'entreprise'],
                     M::PAIE => ['aucun', 'entreprise'],
+                    M::RECRUTEMENT => ['validation', 'entreprise'],
+                    M::FORMATION => ['validation', 'entreprise'],
+                    M::EVALUATION => ['validation', 'entreprise'],
+                    M::RAPPORTS => ['lecture', 'entreprise'],
                 ],
             ],
             'paie' => [
@@ -50,6 +54,7 @@ class RolesLivres
                     M::TEMPS => ['lecture', 'entreprise'],
                     M::CONGES => ['lecture', 'entreprise'],
                     M::PAIE => ['validation', 'entreprise'],
+                    M::RAPPORTS => ['lecture', 'entreprise'],
                 ],
             ],
             'manager' => [
@@ -61,6 +66,10 @@ class RolesLivres
                     M::CV => ['lecture', 'equipe'],
                     M::TEMPS => ['validation', 'equipe'],
                     M::CONGES => ['validation', 'equipe'],
+                    M::RECRUTEMENT => ['lecture', 'entreprise'],
+                    M::FORMATION => ['lecture', 'equipe'],
+                    M::EVALUATION => ['validation', 'equipe'],
+                    M::RAPPORTS => ['lecture', 'equipe'],
                 ],
             ],
             'employe' => [
@@ -72,6 +81,8 @@ class RolesLivres
                     M::DOCUMENTS => ['lecture', 'soi'],
                     M::TEMPS => ['ecriture', 'soi'],
                     M::CONGES => ['ecriture', 'soi'],
+                    M::FORMATION => ['lecture', 'soi'],
+                    M::EVALUATION => ['ecriture', 'soi'],
                 ],
             ],
         ];

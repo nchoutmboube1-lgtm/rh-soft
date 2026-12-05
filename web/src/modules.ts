@@ -7,7 +7,7 @@ export const MENU: { groupe: string; entrees: Entree[] }[] = [
     { cle: 'equipe', chemin: '/equipe', icone: 'users', module: 'conges', niveau: 'validation' },
     { cle: 'espace', chemin: '/espace', icone: 'user', employe: true },
     { cle: 'notifications', chemin: '/notifications', icone: 'bell', toujours: true },
-    { cle: 'rapports', chemin: '/rapports', icone: 'chart', bientot: 9 },
+    { cle: 'rapports', chemin: '/rapports', icone: 'chart', module: 'rapports' },
   ] },
   { groupe: 'g_personnel', entrees: [
     { cle: 'employes', chemin: '/employes', icone: 'users', module: 'employes' },
@@ -22,6 +22,11 @@ export const MENU: { groupe: string; entrees: Entree[] }[] = [
     { cle: 'bulletins', chemin: '/bulletins', icone: 'wallet', module: 'paie' },
     { cle: 'simulation', chemin: '/simulation', icone: 'calc', module: 'remuneration' },
     { cle: 'rubriques', chemin: '/rubriques', icone: 'sigma', module: 'paie' },
+  ] },
+  { groupe: 'g_talents', entrees: [
+    { cle: 'recrutement', chemin: '/recrutement', icone: 'search', module: 'recrutement' },
+    { cle: 'formations', chemin: '/formations', icone: 'calendar', module: 'formation' },
+    { cle: 'evaluations', chemin: '/evaluations', icone: 'check', module: 'evaluation' },
   ] },
   { groupe: 'g_config', entrees: [
     { cle: 'circuits', chemin: '/circuits', icone: 'flow', module: 'parametres' },

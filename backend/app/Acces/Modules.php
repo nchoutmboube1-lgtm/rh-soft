@@ -17,10 +17,15 @@ class Modules
     public const TEMPS = 'temps';
     public const CONGES = 'conges';
     public const PAIE = 'paie';
+    public const RECRUTEMENT = 'recrutement';
+    public const FORMATION = 'formation';
+    public const EVALUATION = 'evaluation';
+    public const RAPPORTS = 'rapports';
 
     public const TOUS = [
         self::PARAMETRES, self::ORGANISATION, self::EMPLOYES, self::REMUNERATION, self::CV,
         self::CONTRATS, self::DOCUMENTS, self::ACCES, self::AUDIT, self::TEMPS, self::CONGES, self::PAIE,
+        self::RECRUTEMENT, self::FORMATION, self::EVALUATION, self::RAPPORTS,
     ];
 
     /** Ordre croissant : plus l'indice est grand, plus le droit est large. */

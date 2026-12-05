@@ -36,4 +36,9 @@ class Employe extends Model
     {
         return $this->hasMany(Parcours::class)->orderBy('date_effet')->orderBy('created_at');
     }
+
+    public function emploi()
+    {
+        return $this->belongsTo(Emploi::class);
+    }
 }

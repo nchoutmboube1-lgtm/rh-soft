@@ -469,3 +469,58 @@ table.elements input { width: 110px; text-align: right; padding: 6px 8px; min-he
 @media (max-width: 700px) { .slip .ids { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 details.detail-sim { margin-top: 10px; font-size: 13px; } details.detail-sim summary { cursor: pointer; color: var(--c-action); font-weight: 500; }
 details.detail-sim table { width: 100%; margin-top: 6px; } details.detail-sim td { padding: 4px 0; border-bottom: 1px solid var(--c-border); }
+
+/* ---------- Livraison 9 : graphiques (palette catégorielle validée : bleu #257de0, orange #f47230) ---------- */
+:root { --serie-1: #257de0; --serie-2: #f47230; }
+[data-mode="dark"] { --serie-1: #338ced; --serie-2: #e76624; }
+.gx-legende { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--c-muted); margin-bottom: 8px; }
+.gx-legende i, .gx-info i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+i.s1 { background: var(--serie-1); } i.s2 { background: var(--serie-2); }
+.gx-barres { display: flex; flex-direction: column; gap: 8px; }
+.gx-ligne { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.gx-lib { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gx-piste { display: flex; gap: 2px; height: 12px; }
+.gx-piste i { display: block; height: 100%; min-width: 2px; } .gx-piste i:first-child { border-radius: 4px 0 0 4px; } .gx-piste i:last-child { border-radius: 0 4px 4px 0; } .gx-piste i:only-child { border-radius: 0 4px 4px 0; }
+.gx-val { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; white-space: nowrap; } .gx-val small { display: block; font-weight: 400; color: var(--c-muted); font-size: 11.5px; }
+.gx-colonnes { position: relative; display: flex; align-items: stretch; gap: 4px; height: 170px; padding-top: 8px; border-bottom: 1px solid var(--c-border); }
+.gx-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; outline: none; }
+.gx-col-barres { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 2px; }
+.gx-col-barres i { display: block; width: min(16px, 40%); border-radius: 4px 4px 0 0; min-height: 0; }
+.gx-col small { font-size: 11px; color: var(--c-muted); white-space: nowrap; transform: translateY(18px); height: 0; }
+.gx-col.survol { background: var(--c-surface-2); border-radius: 4px; }
+.gx-col-bloc { padding-bottom: 22px; }
+.gx-info { position: absolute; top: -6px; transform: translate(-50%, -100%); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 6px; padding: 6px 9px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 2px; white-space: nowrap; pointer-events: none; z-index: 2; }
+.gx-tableau { margin-top: 34px; font-size: 13px; } .gx-tableau summary { cursor: pointer; color: var(--c-action); font-weight: 500; } .gx-tableau table { width: 100%; margin-top: 6px; } .gx-tableau td, .gx-tableau th { padding: 4px 6px; border-bottom: 1px solid var(--c-border); }
+.export-li { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--c-border); } .export-li:first-of-type { border-top: 0; }
+.export-li .x { flex: 1; } .export-li .x b { display: block; } .export-li .x span { color: var(--c-muted); font-size: 13px; }
+/* Livraison 9 : recrutement, formation, évaluation */
+.wl-droite { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.etoiles { color: #e0a100; letter-spacing: 1px; font-size: 13px; white-space: nowrap; } .etoiles s { text-decoration: none; color: var(--c-border); }
+.kanban { display: grid; grid-template-columns: repeat(6, minmax(112px, 1fr)); gap: 8px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; }
+.kb-col { background: var(--c-surface-2); border-radius: 8px; padding: 8px; min-height: 140px; display: flex; flex-direction: column; gap: 6px; border-top: 3px solid var(--c-border); }
+.kb-entretien, .kb-offre { border-top-color: var(--c-info); } .kb-embauche { border-top-color: var(--c-action); } .kb-refuse { border-top-color: var(--c-danger); opacity: .85; }
+.kb-titre { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--c-muted); padding: 0 2px 2px; }
+.kb-titre span { background: var(--c-surface); border-radius: 10px; padding: 0 7px; color: var(--c-text); }
+.kb-carte { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: 6px; padding: 8px 9px; cursor: pointer; font-weight: 400; min-height: 0; width: 100%; color: var(--c-text); }
+.kb-carte:hover { border-color: var(--c-action); } .kb-carte b { font-size: 13px; font-weight: 600; } .kb-carte small { font-size: 11.5px; color: var(--c-muted); }
+.ligne-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; } .ligne-form input:not([type=date]) { flex: 1; min-width: 200px; }
+.ev-avance { display: flex; gap: 2px; height: 10px; margin: 12px 0 8px; background: var(--c-surface-2); border-radius: 5px; overflow: hidden; }
+.ev-seg { display: block; } .ev-avance .ev-seg:first-child { border-radius: 5px 0 0 5px; } .ev-avance .ev-seg:last-child { border-radius: 0 5px 5px 0; }
+.ev-auto { background: var(--c-muted); opacity: .45; } .ev-cle i.ev-auto { opacity: .6; } .ev-manager { background: var(--c-warning); } .ev-a_signer { background: var(--c-info); } .ev-signee { background: var(--c-action); }
+.ev-legende { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.ev-cle { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 400; background: none; border: 1px solid var(--c-border); border-radius: 14px; padding: 2px 10px; min-height: 0; color: var(--c-text); cursor: pointer; }
+.ev-cle.actif { border-color: var(--c-action); background: var(--c-action-soft); } .ev-cle i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+.ev-etapes { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 14px; flex-wrap: wrap; }
+.ev-etapes li { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--c-muted); padding: 6px 12px 6px 6px; border-radius: 16px; background: var(--c-surface); border: 1px solid var(--c-border); }
+.ev-etapes li span { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--c-surface-2); }
+.ev-etapes li.fait { color: var(--c-text); } .ev-etapes li.fait span { background: var(--c-action); color: #fff; }
+.ev-etapes li.cours { color: var(--c-text); font-weight: 600; border-color: var(--c-action); } .ev-etapes li.cours span { background: var(--c-action-soft); color: var(--c-action); }
+.ev-obj { border: 1px solid var(--c-border); border-radius: 8px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+.ev-obj-t { display: flex; gap: 8px; align-items: center; } .ev-obj-t > input { flex: 1; font-weight: 600; }
+.ev-poids { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--c-muted); white-space: nowrap; } .ev-poids input { width: 64px; }
+.ev-obj-note { display: flex; align-items: center; gap: 10px; }
+.note-sel { display: inline-flex; gap: 1px; }
+.note-sel button { background: none; border: 0; padding: 0 2px; min-height: 0; font-size: 18px; line-height: 1; color: var(--c-border); cursor: pointer; }
+.note-sel button.on { color: #e0a100; } .note-sel button:disabled { cursor: default; } .note-sel button:not(:disabled):hover { transform: scale(1.15); }
+.ev-synthese .t { font-size: 13px; color: var(--c-muted); } .ev-synthese > b { font-size: 40px; font-weight: 700; display: block; line-height: 1.1; margin: 4px 0; } .ev-synthese > b small { font-size: 16px; color: var(--c-muted); font-weight: 500; }
+@media (max-width: 900px) { .kanban { grid-template-columns: repeat(6, 160px); } }

@@ -46,6 +46,11 @@ class Utilisateur extends Authenticatable
         return $this->mot_de_passe;
     }
 
+    public function employe()
+    {
+        return $this->belongsTo(Employe::class);
+    }
+
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'utilisateur_role', 'utilisateur_id', 'role_id')->withPivot('unite_org_id');
