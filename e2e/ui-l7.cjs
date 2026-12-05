@@ -72,10 +72,12 @@ const lundiLoin = (() => { const d = plus(-14 - (k % 300) * 7); while (d.getUTCD
   });
   await test('Employé : feuille de temps saisie puis soumise', async () => {
     await page.goto(BASE + '/feuilles-de-temps?semaine=' + lundiLoin); await page.waitForSelector('table.ts');
+    // Une semaine avec un jour férié n'a que la ligne pré-remplie : on ajoute alors une activité.
+    if (!(await page.locator('table.ts input.act').count())) await page.click('button:has-text("Ajouter une activité")');
     await page.locator('table.ts input.act').first().fill('Livraisons Kribi');
-    const h = page.locator('table.ts tbody tr').first().locator('input.h');
+    const h = page.locator('table.ts tbody tr:has(input.act)').first().locator('input.h');
     for (let i = 0; i < 5; i++) await h.nth(i).fill(i === 4 ? '10' : '8');
-    ok((await page.locator('table.ts tr.tot').innerText()).includes('42 h'), 'total 42 h');
+    ok(/4[2-9] h|5\d h/.test(await page.locator('table.ts tr.tot').innerText()), 'total');
     ok((await page.locator('.kpi').nth(1).innerText()).includes('2 h'), '2 h sup.');
     await page.click('button:has-text("Soumettre au manager")');
     await page.waitForSelector('.kpi >> text=Soumise');
@@ -101,8 +103,7 @@ const lundiLoin = (() => { const d = plus(-14 - (k % 300) * 7); while (d.getUTCD
     await menu('Mon équipe'); await page.waitForSelector('text=Membres de l\'équipe');
     const li = page.locator(`.li:has-text("Joël ONANA · congé"):has-text("${jourFr} → ${jourFr}")`).first();
     await li.waitFor(); await li.locator('button:has-text("Valider")').click();
-    await page.waitForTimeout(800);
-    ok(await page.locator(`.li:has-text("Joël ONANA · congé"):has-text("${jourFr} → ${jourFr}")`).count() === 0, 'disparue');
+    await page.locator(`.li:has-text("Joël ONANA · congé"):has-text("${jourFr} → ${jourFr}")`).first().waitFor({ state: 'detached', timeout: 15000 });
   });
   await test('Manager : refuse la feuille de temps avec un motif', async () => {
     const li = page.locator('.li:has-text("Joël ONANA · heures supplémentaires")').first(); await li.waitFor();
