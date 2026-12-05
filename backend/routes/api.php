@@ -150,6 +150,58 @@ Route::prefix('v1')->group(function () {
             });
         });
 
+        // Livraison 7 : congés, temps, workflows, notifications, espaces
+        Route::controller(\App\Http\Controllers\Api\CongeController::class)->group(function () {
+            Route::middleware('droit:conges,lecture')->group(function () {
+                Route::get('/conges/types', 'types');
+                Route::get('/conges/solde', 'solde');
+                Route::get('/conges/feries', 'feries');
+                Route::post('/conges/simuler', 'simuler');
+                Route::get('/conges', 'index');
+            });
+            Route::middleware('droit:conges,ecriture')->group(function () {
+                Route::post('/conges', 'creer');
+                Route::post('/conges/{id}/annuler', 'annuler');
+            });
+        });
+        Route::controller(\App\Http\Controllers\Api\TempsController::class)->prefix('temps')->group(function () {
+            Route::middleware('droit:temps,lecture')->group(function () {
+                Route::get('/feuille', 'feuille');
+                Route::get('/feuilles', 'feuilles');
+                Route::get('/planning', 'planning');
+            });
+            Route::middleware('droit:temps,ecriture')->group(function () {
+                Route::put('/feuille', 'enregistrer');
+                Route::post('/feuilles/{id}/soumettre', 'soumettre');
+                Route::post('/pointages', 'pointer');
+            });
+            Route::put('/affectations', 'affecter')->middleware('droit:temps,validation');
+        });
+        Route::controller(\App\Http\Controllers\Api\DemandeController::class)->group(function () {
+            Route::get('/demandes/a-valider', 'aValider');
+            Route::get('/demandes/miennes', 'miennes');
+            Route::get('/demandes/historique', 'historique');
+            Route::get('/demandes/{id}', 'show');
+            Route::post('/demandes/{id}/valider', 'valider');
+            Route::post('/demandes/{id}/refuser', 'refuser');
+            Route::get('/circuits', 'circuits')->middleware('droit:parametres,lecture');
+            Route::get('/circuits/{type}/apercu', 'apercu')->middleware('droit:parametres,lecture');
+            Route::put('/circuits/{type}', 'modifierCircuit')->middleware('droit:parametres,lecture');
+        });
+        Route::controller(\App\Http\Controllers\Api\EspaceController::class)->group(function () {
+            Route::get('/espace', 'espace');
+            Route::get('/espace/attestation', 'attestation');
+            Route::get('/equipe', 'equipe')->middleware('droit:conges,validation');
+        });
+        Route::controller(\App\Http\Controllers\Api\NotificationController::class)->prefix('notifications')->group(function () {
+            Route::get('/', 'index');
+            Route::get('/compte', 'compte');
+            Route::post('/tout-lire', 'toutLire');
+            Route::get('/preferences', 'preferences');
+            Route::put('/preferences', 'modifierPreferences');
+            Route::post('/{id}/lire', 'lire');
+        });
+
         Route::get('/audit', [AuditController::class, 'index'])->middleware('droit:audit,lecture');
     });
 });

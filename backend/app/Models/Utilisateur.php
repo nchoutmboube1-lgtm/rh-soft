@@ -22,6 +22,7 @@ class Utilisateur extends Authenticatable
     {
         return [
             'mot_de_passe' => 'hashed',
+            'preferences_notif' => 'array',
             'deux_facteurs_secret' => 'encrypted',
             'deux_facteurs_actif' => 'boolean',
             'actif' => 'boolean',
